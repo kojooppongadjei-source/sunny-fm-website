@@ -82,6 +82,10 @@ h2{font-family:var(--display);font-weight:800;color:var(--evergreen);font-size:c
 .pack li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
 .pack .btn{width:100%;padding:12px}
 .pack.foodcourt{border-top:5px solid #D9822B}
+.pack.soldout h3,.pack.soldout .price,.pack.soldout ul{opacity:.5}
+.pack.soldout .btn{pointer-events:none;opacity:.6}
+.pack .stamp{top:16px;bottom:auto}
+.packpick input:disabled+label{opacity:.5;cursor:not-allowed;text-decoration:line-through}
 .pack.bronze{border-top:5px solid #A86B3C}
 .pack.silver{border-top:5px solid #9AA3A8}
 .pack.gold{border-top:5px solid var(--gold-soft)}
@@ -315,6 +319,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     const order = ["foodcourt","bronze","silver","gold","platinum"];
     $("packList").innerHTML = order.map(k => {
       const p = state.packs[k];
+      if(p.soldOut) return `<div class="pack ${k} soldout"><span class="stamp">Sold out</span><h3>${p.name}</h3>
+        <div class="price"><span>GH₵</span>${p.price.toLocaleString("en-GH")}</div>
+        <ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+        <span class="btn btn-ghost" aria-disabled="true">Sold out</span></div>`;
       return `<div class="pack ${k}"><h3>${p.name}</h3>
         <div class="price"><span>GH₵</span>${p.price.toLocaleString("en-GH")}</div>
         <ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
@@ -322,7 +330,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     }).join("");
     $("packPick").innerHTML = order.map(k => {
       const p = state.packs[k];
-      return `<input type="radio" name="pack" id="pk-${k}" value="${k}"><label for="pk-${k}">${p.name}<small>${cedi(p.price)}</small></label>`;
+      return `<input type="radio" name="pack" id="pk-${k}" value="${k}" ${p.soldOut?"disabled":""}><label for="pk-${k}">${p.name}<small>${p.soldOut?"Sold out":cedi(p.price)}</small></label>`;
     }).join("");
     $("packList").querySelectorAll("[data-pack]").forEach(a => a.addEventListener("click", () => pickPack(a.dataset.pack)));
     $("packPick").addEventListener("change", updateTotal);
