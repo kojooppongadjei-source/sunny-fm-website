@@ -9,17 +9,17 @@ summary: >-
   Sunny 88.7 FM and Sunny TV present a morning of free breakfast and early
   Christmas deals from vendors across food, fashion, beauty, home, tech and
   services. Saturday 5th December 2026 at Activa Square. Vendor stands are
-  limited per category — book yours at sunnygh.com/fair.
+  now fully booked.
 past: false
 image: /assets/uploads/free-breakfast-christmas-fair-2026.jpg
 ---
 Join **Sunny 88.7 FM** and **Sunny TV** for the **Free Breakfast & Early Christmas Discount Fair** on **Saturday, 5th December 2026** at **Activa Square**. Come for free breakfast and shop early Christmas discounts from vendors across food, fashion, beauty, home, tech and services.
 
-### Book a vendor stand
+### Vendor stands: fully booked
 
-Places in each category are limited, and categories close once they are fully booked. See which categories are still open and book your stand online:
+All vendor stands are now fully booked and registration is closed. Thank you to every vendor who signed up! Everyone is welcome to come for free breakfast and early Christmas deals on the day.
 
-**[Book your vendor stand at sunnygh.com/fair →](/fair/)**
+**[See the fair page at sunnygh.com/fair →](/fair/)**
 
 ### Vendor packs
 

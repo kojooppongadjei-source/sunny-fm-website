@@ -13,6 +13,9 @@ export const config = { path: "/api/fair" };
 
 const PAYEE = "Sky Broadcasting Ltd (Sunny 88.7 FM)";
 
+// Fair is fully booked: registration locked regardless of the admin toggle.
+const REGISTRATION_CLOSED = true;
+
 const PACKS = {
   foodcourt:{ name: "Food Court", price: 800, items: ["A space in the food court", "For Food & Drink vendors only"], section: "Food & Drink", soldOut: true },
   bronze:   { name: "Bronze",   price: 1200, items: ["A table", "Two chairs"] },
@@ -117,7 +120,9 @@ async function readBookings(s) {
   return r ? { list: r.data.list || [], etag: r.etag } : { list: [], etag: null };
 }
 async function readSettings(s) {
-  return (await s.get("settings", { type: "json" })) || { caps: {}, open: true };
+  const st = (await s.get("settings", { type: "json" })) || { caps: {}, open: true };
+  if (REGISTRATION_CLOSED) st.open = false;
+  return st;
 }
 function capFor(id, settings) {
   return settings.caps?.[id] ?? CAPS[id] ?? DEFAULT_CAP;
@@ -195,7 +200,7 @@ export default async (req) => {
   // ---- vendor registration
   if (body.action === "register") {
     const settings = await readSettings(s);
-    if (settings.open === false) return json({ error: "Vendor registration is closed. Call 0545 22 33 24." }, 403);
+    if (settings.open === false) return json({ error: "We are fully booked. Vendor registration is closed. Thank you!" }, 403);
     if (clean(body.website)) return json({ ok: true, ref: newRef() }); // honeypot
 
     const b = {

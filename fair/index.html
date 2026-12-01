@@ -192,10 +192,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div>
     <p class="presenters">Sunny 88.7 FM and Sunny TV present</p>
     <h1>Free Breakfast &amp; Early Christmas Discount Fair<small>Saturday 5 December 2026, Activa Square</small></h1>
-    <p class="lede">A morning of free breakfast for everyone who comes, and early Christmas deals from vendors across food, fashion, beauty, home, tech and services. Book your stand now — each category has a limited number of places.</p>
+    <p class="lede">A morning of free breakfast for everyone who comes, and early Christmas deals from vendors across food, fashion, beauty, home, tech and services. <strong>All vendor stands are now fully booked.</strong> Thank you to every vendor who signed up. Come for breakfast and the Christmas deals!</p>
     <div class="btns">
-      <a class="btn btn-primary" href="#book">Book a vendor stand</a>
-      <a class="btn btn-ghost" href="#categories">See open categories</a>
+      <span class="btn btn-primary" aria-disabled="true" style="pointer-events:none">Vendor stands fully booked</span>
+      <a class="btn btn-ghost" href="#packs">See the vendor packs</a>
     </div>
   </div>
   <img class="flyer" src="/fair/flyer.jpg" width="771" height="1080" alt="Flyer: Free Breakfast and Early Christmas Discount Fair, 5th December 2026 at Activa Square. To sign up as a vendor call or WhatsApp 0545 22 33 24.">
@@ -221,8 +221,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <section id="categories" style="background:var(--band)">
   <div class="wrap">
-    <h2>Open categories</h2>
-    <p class="intro">We keep the number of vendors in each category small so every stand gets real buyers. When a category's places are taken it closes. Tap a category to book it.</p>
+    <h2>Vendor categories</h2>
+    <p class="intro">We keep the number of vendors in each category small so every stand gets real buyers. Registration is now closed — the fair is fully booked.</p>
     <div class="board-head">
       <div class="chips" id="chips" role="group" aria-label="Filter by section"></div>
       <input class="search" id="search" type="search" placeholder="Search, e.g. shito, wigs, solar" aria-label="Search categories">
@@ -235,7 +235,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section id="book">
   <div class="wrap formwrap">
     <div class="formside">
-      <h2>Book your stand</h2>
+      <h2>Vendor registration</h2>
       <p>Your place is held as soon as you register. Pay with <strong>RPay</strong> by dialling <strong>*887*11#</strong>. Payments go to <strong>Sky Broadcasting Ltd (Sunny 88.7 FM)</strong>.</p>
       <ol class="steps">
         <li>Choose your pack and category.</li>
@@ -246,7 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
 
     <div>
-      <div id="closed" class="closed" hidden>Online vendor registration is closed. Call or WhatsApp 0545 22 33 24 to ask about remaining space.</div>
+      <div id="closed" class="closed" hidden><span style="display:block;font-size:22px;color:var(--navy,inherit);margin-bottom:6px">We are fully booked</span>Vendor registration is closed. Thank you to everyone who booked a stand. Registered vendors with questions can call or WhatsApp 0545 22 33 24. See you on Saturday 5 December at Activa Square!</div>
 
       <form id="form" novalidate>
         <div class="field">
@@ -352,7 +352,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     const cats = state.categories;
     const open = cats.filter(c => c.taken < c.cap);
     const left = cats.reduce((n,c)=>n + Math.max(0,c.cap-c.taken),0);
-    $("summary").innerHTML = `<b>${left}</b> places left across <b>${open.length}</b> open categories. <b>${cats.length-open.length}</b> fully booked.`;
+    $("summary").innerHTML = !state.open ? `<b>All vendor stands are fully booked.</b> Registration is closed.` : `<b>${left}</b> places left across <b>${open.length}</b> open categories. <b>${cats.length-open.length}</b> fully booked.`;
     const q = query.toLowerCase();
     const shown = cats.filter(c => (section==="All"||c.section===section) && (!q || (c.name+" "+c.desc+" "+c.section).toLowerCase().includes(q)));
     if(!shown.length){ $("board").innerHTML = `<p class="empty">No category matches “${esc(query)}”. Pick the closest one or call 0545 22 33 24.</p>`; return; }
