@@ -51,6 +51,12 @@ h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;color:var(--navy);margin:0 0
 .card h2{font-size:19px;margin:0 0 4px;color:var(--navy)}.card .p{font-weight:800;font-size:22px;color:var(--navy)}.card .tag{font-size:14px;color:var(--muted)}
 .sell{background:var(--navy);color:#fff;border-radius:18px;padding:28px;margin-bottom:72px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .sell h2{margin:0 0 4px;font-size:22px}.sell p{margin:0;color:#C9D6EA}.sell .btn{background:var(--lime);color:var(--navy)}
+.dealer{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,#0B2545,#13407F 70%,#1F6FEB);color:#fff;border-radius:22px;padding:30px 32px;margin:10px 0 6px}
+.dealer .eyebrow{color:var(--lime);margin-bottom:6px}.dealer h2{margin:0 0 8px;font-size:clamp(24px,3.2vw,32px);line-height:1.15}.dealer p{margin:0;color:#C9D6EA}
+.dealer .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:#C9D6EA}.dealer .facts b{display:block;font-size:22px;color:#fff}
+.dealer .acts{display:flex;flex-direction:column;gap:10px}.dealer .acts .btn{justify-content:center}.dealer .btn-lime{background:var(--lime);color:var(--navy)}
+.sec-h{font-size:22px;color:var(--navy);margin:34px 0 0}.sec-h small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:2px}
+@media (max-width:760px){.dealer{grid-template-columns:1fr;padding:24px}}
 footer{background:var(--navy);font-size:14px;color:#C9D6EA;padding-bottom:22px}footer a{color:#fff}footer .wrap{display:flex;justify-content:space-between;padding-top:20px;padding-bottom:20px;flex-wrap:wrap;gap:10px}
 .sticky-wa{display:none}
 @media (max-width:860px){.detail{grid-template-columns:1fr}.panel{position:static}.sticky-wa{display:flex;position:fixed;left:14px;right:14px;bottom:14px;justify-content:center;z-index:5;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}body.has-sticky{padding-bottom:84px}.top nav a.hide-m{display:none}}
@@ -60,6 +66,21 @@ footer{background:var(--navy);font-size:14px;color:#C9D6EA;padding-bottom:22px}f
 <header class="top"><div class="wrap"><a href="/">Sunny <span>88.7 FM</span></a><nav><a href="/for-sale/">For Sale</a><a class="hide-m" href="/listen-live/">Listen Live</a><a class="hide-m" href="/advertise/">Advertise</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><span class="eyebrow">Sunny Marketplace</span><h1>For Sale</h1><p>Cars and items for sale in Accra, as advertised on Sunny 88.7 FM and Sunny TV. Contact sellers directly on WhatsApp.</p></section>
+<section class="dealer" id="transqu" aria-label="Featured dealer: Transqu Ghana">
+<div><span class="eyebrow">Featured dealer</span><h2>Transqu Ghana: brand-new cars with clear cash prices</h2><p>Electric, hybrid and petrol cars from GAC, Geely, BYD, Peugeot, Toyota, Honda and more. Compare models, check prices and book a test drive.</p>
+<div class="facts"><div><b>40</b>new models</div><div><b>GH₵246,884</b>starting price</div><div><b>Accra</b>showroom</div></div></div>
+<div class="acts"><a class="btn btn-lime" href="https://transqugh.com/?utm_source=sunnygh&utm_medium=referral&utm_campaign=for-sale" target="_blank" rel="noopener">Browse the Transqu showroom</a><a class="btn btn-wa" href="https://wa.me/233244065656?text=Hello%20Transqu%2C%20I%20saw%20your%20cars%20on%20sunnygh.com" target="_blank" rel="noopener">WhatsApp 024 406 5656</a></div>
+</section>
+<h2 class="sec-h">New cars from Transqu Ghana<small>A few picks from the showroom. See all 40 at transqugh.com.</small></h2>
+<div class="grid" style="padding-bottom:10px">
+<a class="card" href="https://transqugh.com/?utm_source=sunnygh&utm_medium=referral&utm_campaign=for-sale#cars" target="_blank" rel="noopener"><img src="https://transqugh.com/img/18-gac-aion-v.webp" alt="Brand-new GAC Aion V" loading="lazy"><div class="body"><h2>GAC Aion V</h2><div class="p">GH₵439,945</div><div class="tag">Brand new · Electric SUV · Transqu Ghana</div></div></a>
+<a class="card" href="https://transqugh.com/?utm_source=sunnygh&utm_medium=referral&utm_campaign=for-sale#cars" target="_blank" rel="noopener"><img src="https://transqugh.com/img/08-byd-yuan-up.webp" alt="Brand-new BYD Yuan Up" loading="lazy"><div class="body"><h2>BYD Yuan Up</h2><div class="p">GH₵352,000</div><div class="tag">Brand new · Electric SUV · Transqu Ghana</div></div></a>
+<a class="card" href="https://transqugh.com/?utm_source=sunnygh&utm_medium=referral&utm_campaign=for-sale#cars" target="_blank" rel="noopener"><img src="https://transqugh.com/img/20-toyota-corolla-hybrid.webp" alt="Brand-new Toyota Corolla Hybrid" loading="lazy"><div class="body"><h2>Toyota Corolla Hybrid</h2><div class="p">GH₵533,500</div><div class="tag">Brand new · Hybrid sedan · Transqu Ghana</div></div></a>
+<a class="card" href="https://transqugh.com/?utm_source=sunnygh&utm_medium=referral&utm_campaign=for-sale#cars" target="_blank" rel="noopener"><img src="https://transqugh.com/img/05-peugeot-408.webp" alt="Brand-new Peugeot 408" loading="lazy"><div class="body"><h2>Peugeot 408</h2><div class="p">GH₵329,890</div><div class="tag">Brand new · Petrol crossover · Transqu Ghana</div></div></a>
+<a class="card" href="https://transqugh.com/?utm_source=sunnygh&utm_medium=referral&utm_campaign=for-sale#cars" target="_blank" rel="noopener"><img src="https://transqugh.com/img/40-geely-galaxy-starship-ev-7.webp" alt="Brand-new Geely Galaxy Starship 7 EV" loading="lazy"><div class="body"><h2>Geely Galaxy Starship 7 EV</h2><div class="p">GH₵390,000</div><div class="tag">Brand new · Electric SUV · Transqu Ghana</div></div></a>
+<a class="card" href="https://transqugh.com/?utm_source=sunnygh&utm_medium=referral&utm_campaign=for-sale#cars" target="_blank" rel="noopener"><img src="https://transqugh.com/img/01-livan-x3-pro.webp" alt="Brand-new Livan X3 Pro" loading="lazy"><div class="body"><h2>Livan X3 Pro</h2><div class="p">GH₵246,884</div><div class="tag">Brand new · Petrol SUV · Transqu Ghana</div></div></a>
+</div>
+<h2 class="sec-h">Used cars<small>Listed by sellers and announced on Sunny 88.7 FM and Sunny TV.</small></h2>
 <div class="grid">
 <a class="card" href="/for-sale/nissan-sentra-2017-black/"><img src="/for-sale/nissan-sentra-2017-black/front.jpg" alt="2017 Nissan Sentra SV — Black" loading="lazy"><div class="body"><h2>2017 Nissan Sentra SV — Black</h2><div class="p">GH₵155,000</div><div class="tag">Accra · 124,470 miles · Photos</div></div></a>
 <a class="card" href="/for-sale/nissan-sentra-2017-grey/"><img src="/for-sale/nissan-sentra-2017-grey/front.jpg" alt="2017 Nissan Sentra — Grey" loading="lazy"><div class="body"><h2>2017 Nissan Sentra — Grey</h2><div class="p">GH₵155,000</div><div class="tag">Accra · 108,877 miles · Photos + video</div></div></a>
