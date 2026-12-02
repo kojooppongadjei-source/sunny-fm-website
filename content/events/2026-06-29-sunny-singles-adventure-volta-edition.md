@@ -14,7 +14,7 @@ summary: >-
   & snack, a mingle hangout, and a Singles Lounge Conversation with Kobina
   Jackson. 31st October–1st November 2026. Single occupancy GHC 2,850,
   double occupancy GHC 4,770.
-past: false
+past: true
 image: /assets/uploads/sunny-singles-adventure-volta-edition-oct2026.jpg
 ---
 Ready for a weekend that's equal parts adventure and connection? **Sunny Singles Adventure — Volta Edition** takes singles to some of Ghana's most beautiful natural sights for a getaway built around fun, fitness, and meeting new people.
