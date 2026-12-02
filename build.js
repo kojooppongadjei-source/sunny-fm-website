@@ -1726,6 +1726,7 @@ const STATIC_PAGES = [
   { loc: 'https://sunnygh.com/for-sale/', changefreq: 'daily', priority: '0.7' },
   { loc: 'https://sunnygh.com/for-sale/nissan-sentra-2017-black/', changefreq: 'weekly', priority: '0.6' },
   { loc: 'https://sunnygh.com/for-sale/nissan-sentra-2017-grey/', changefreq: 'weekly', priority: '0.6' },
+  { loc: 'https://sunnygh.com/for-sale/renault-samsung-qm3-grey/', changefreq: 'weekly', priority: '0.6' },
   { loc: 'https://sunnygh.com/directory/add.html', changefreq: 'monthly', priority: '0.5' },
   { loc: 'https://sunnygh.com/advertise/', changefreq: 'monthly', priority: '0.5' },
   { loc: 'https://sunnygh.com/self-service-advert/', changefreq: 'monthly', priority: '0.5' },
