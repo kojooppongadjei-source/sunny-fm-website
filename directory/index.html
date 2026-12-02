@@ -283,12 +283,12 @@ window.addEventListener('popstate', () => { const b = readURL(); load(); b ? ope
 /* ---------- platinum partners strip ---------- */
 async function loadPlatinum() {
   const { data, error } = await sb.from('businesses').select(COLS)
-    .eq('status', 'approved').eq('featured', true).not('logo_url', 'is', null)
+    .eq('status', 'approved').eq('featured', true)
     .order('name').limit(24);
   if (error || !data || !data.length) return;
   window._rows = Object.assign(window._rows || {}, Object.fromEntries(data.map(b => [b.slug, b])));
   $('platStrip').innerHTML = data.map(b => `<button type="button" class="plat-logo" data-open="${esc(b.slug)}" title="${esc(b.name)}">
-      <img src="${esc(b.logo_url)}" alt="${esc(b.name)}" loading="lazy" width="96" height="96"><span>${esc(b.name)}</span></button>`).join('');
+      ${b.logo_url ? `<img src="${esc(b.logo_url)}" alt="${esc(b.name)}" loading="lazy" width="96" height="96">` : `<span class="plat-ini" aria-hidden="true">${esc(S.initials(b.name))}</span>`}<span>${esc(b.name)}</span></button>`).join('');
   $('platinum').hidden = false;
 }
 loadPlatinum();

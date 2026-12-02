@@ -726,6 +726,14 @@ function closeShowModal(e) {
 .cccb-btn.primary{background:var(--gold-dark);color:#fff;}
 .cccb-btn.ghost{border:1px solid var(--rose-dark);color:var(--ink);background:#fff;}
 .cccb-btn:hover{opacity:.9;}
+.cccb-plat{max-width:1200px;margin:20px auto 0;padding-top:16px;border-top:1px dashed var(--rose-dark);}
+.cccb-plat-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:10px;}
+.cccb-plat-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory;}
+.cccb-plat-logo{flex:0 0 104px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:1px solid var(--rose-dark);border-radius:10px;background:#fff;text-decoration:none;color:var(--ink);scroll-snap-align:start;transition:transform .15s,box-shadow .15s;}
+.cccb-plat-logo:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.06);}
+.cccb-plat-logo img{width:72px;height:72px;object-fit:contain;border-radius:8px;}
+.cccb-plat-ini{width:72px;height:72px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#F4F6F9;color:var(--gold-dark);font:700 24px/1 'Playfair Display',serif;}
+.cccb-plat-name{font-size:12px;font-weight:600;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 </style>
 <div class="cccb-band">
   <div class="cccb-inner">
@@ -739,7 +747,33 @@ function closeShowModal(e) {
       <a href="/directory/add.html" class="cccb-btn ghost">Add your listing free</a>
     </div>
   </div>
+  <div class="cccb-plat" id="cccbPlat" hidden>
+    <div class="cccb-plat-label">Platinum partners</div>
+    <div class="cccb-plat-row" id="cccbPlatRow"></div>
+  </div>
 </div>
+<script>
+/* CCC&B Platinum partners: approved listings with featured=true, loaded after the page is idle */
+(function () {
+  var URL_ = 'https://rtfaoqxxdrdeulpvrder.supabase.co/rest/v1/businesses?select=slug,name,logo_url&status=eq.approved&featured=eq.true&order=name&limit=24';
+  var KEY = 'sb_publishable_VgKANGgHBIqNZNR5Igx_oA_6VLTiLxH';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function initials(n) { var w = String(n || '').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
+  function run() {
+    fetch(URL_, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        if (!rows || !rows.length) return;
+        document.getElementById('cccbPlatRow').innerHTML = rows.map(function (b) {
+          var pic = b.logo_url ? '<img src="' + esc(b.logo_url) + '" alt="" loading="lazy" width="72" height="72">' : '<span class="cccb-plat-ini">' + esc(initials(b.name)) + '</span>';
+          return '<a class="cccb-plat-logo" href="/directory/?b=' + encodeURIComponent(b.slug) + '" title="' + esc(b.name) + '">' + pic + '<span class="cccb-plat-name">' + esc(b.name) + '</span></a>';
+        }).join('');
+        document.getElementById('cccbPlat').hidden = false;
+      }).catch(function () {});
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 3000 }); else setTimeout(run, 1500);
+})();
+</script>
 
 <!-- FOR SALE -->
 <style>

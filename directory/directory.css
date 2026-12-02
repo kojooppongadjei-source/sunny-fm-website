@@ -152,3 +152,5 @@ dialog.sheet::backdrop{background:rgba(15,35,64,.45)}
   .plat-logo{flex:0 0 112px;scroll-snap-align:start}
   .plat-logo img{width:80px;height:80px}
 }
+.plat-ini{width:96px;height:96px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#F1F4F8;color:var(--ink);font:700 30px/1 var(--display)}
+@media (max-width:640px){.plat-ini{width:80px;height:80px;font-size:26px}}
