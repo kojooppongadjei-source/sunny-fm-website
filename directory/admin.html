@@ -119,12 +119,12 @@ function card(b) {
   const btns = [];
   if (b.status !== 'approved') btns.push(`<button class="btn btn-ok btn-sm" data-act="approve" data-id="${b.id}">Approve</button>`);
   if (b.status !== 'rejected') btns.push(`<button class="btn btn-bad btn-sm" data-act="reject" data-id="${b.id}">Reject</button>`);
-  if (b.status === 'approved') btns.push(`<button class="btn btn-sun btn-sm" data-act="feature" data-id="${b.id}">${b.featured ? 'Remove featured' : 'Make featured'}</button>`);
+  if (b.status === 'approved') btns.push(`<button class="btn btn-sun btn-sm" data-act="feature" data-id="${b.id}">${b.featured ? 'Remove Platinum' : 'Make Platinum'}</button>`);
   btns.push(`<button class="btn btn-ghost btn-sm" data-act="edit" data-id="${b.id}">Edit</button>`);
   if (b.status === 'approved') btns.push(`<a class="btn btn-ghost btn-sm" target="_blank" href="/directory/?b=${encodeURIComponent(b.slug)}">View live</a>`);
   btns.push(`<button class="btn btn-bad btn-sm" data-act="delete" data-id="${b.id}">Delete</button>`);
   return `<article class="row adm${b.featured ? ' featured' : ''}">${logo}<div>
-    <h3>${esc(b.name)}${b.featured ? '<span class="tag-feat">Featured</span>' : ''}</h3>
+    <h3>${esc(b.name)}${b.featured ? '<span class="tag-feat">Platinum</span>' : ''}</h3>
     <div class="meta"><span>Submitted ${new Date(b.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</span></div>
     <p style="margin:0;white-space:pre-line;font-size:15px">${esc(b.description)}</p>
     <dl class="kv">${kv}</dl>

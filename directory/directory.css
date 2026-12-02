@@ -135,3 +135,20 @@ dialog.sheet::backdrop{background:rgba(15,35,64,.45)}
   .searchbar{grid-template-columns:1fr}
   .topbar .btn-label-long{display:none}
 }
+
+/* Platinum partners logo strip (home page of CCC&B). A listing is Platinum when "featured" is on. */
+.platinum{background:linear-gradient(180deg,#FFFFFF,#F6F8FB);border-bottom:1px solid var(--line);padding:22px 0 18px}
+.plat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.plat-head h2{margin:0;font:700 20px/1.2 var(--display);display:flex;align-items:center;gap:8px}
+.plat-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0F2340;background:linear-gradient(135deg,#F4F6F9,#D9DFE8 45%,#FFFFFF 55%,#C9D1DD);border:1px solid #C5CFDD}
+.plat-cta{font-size:14px;font-weight:700;color:var(--blue);text-decoration:none}.plat-cta:hover{text-decoration:underline}
+.plat-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.plat-logo{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;font:600 12.5px/1.25 var(--body);color:var(--ink);text-align:center;transition:transform .15s,box-shadow .15s,border-color .15s}
+.plat-logo:hover,.plat-logo:focus-visible{transform:translateY(-2px);border-color:#C5CFDD;box-shadow:0 6px 18px rgba(15,35,64,.08)}
+.plat-logo img{width:96px;height:96px;object-fit:contain;border-radius:10px}
+.plat-logo span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:640px){
+  .plat-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .plat-logo{flex:0 0 112px;scroll-snap-align:start}
+  .plat-logo img{width:80px;height:80px}
+}

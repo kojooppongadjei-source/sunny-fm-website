@@ -35,6 +35,16 @@
   </div>
 </section>
 
+<section class="platinum" id="platinum" hidden aria-labelledby="platTitle">
+  <div class="wrap">
+    <div class="plat-head">
+      <h2 id="platTitle"><span class="plat-badge">Platinum</span> partners</h2>
+      <a class="plat-cta" href="/advertise/">Become a Platinum partner</a>
+    </div>
+    <div class="plat-strip" id="platStrip"></div>
+  </div>
+</section>
+
 <div class="wrap main">
   <aside class="side">
     <h2 id="catLabel">Categories</h2>
@@ -189,7 +199,7 @@ function rowHTML(b) {
   return `<article class="row${b.featured ? ' featured' : ''}">
     ${logoHTML(b)}
     <div>
-      <h3><button type="button" data-open="${esc(b.slug)}">${esc(b.name)}</button>${b.featured ? '<span class="tag-feat">Featured</span>' : ''}</h3>
+      <h3><button type="button" data-open="${esc(b.slug)}">${esc(b.name)}</button>${b.featured ? '<span class="tag-feat">Platinum</span>' : ''}</h3>
       <div class="meta"><span>${ICON.tag}${esc(b.category)}</span><span>${ICON.pin}${esc(place(b))}</span></div>
       ${b.description ? `<p class="desc">${esc(b.description)}</p>` : ''}
       <div class="actions">${actionsHTML(b)}</div>
@@ -268,6 +278,20 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-share]'); if (s) share(s.dataset.share);
 });
 window.addEventListener('popstate', () => { const b = readURL(); load(); b ? openDetail(b, false) : closeDetail(false); });
+
+
+/* ---------- platinum partners strip ---------- */
+async function loadPlatinum() {
+  const { data, error } = await sb.from('businesses').select(COLS)
+    .eq('status', 'approved').eq('featured', true).not('logo_url', 'is', null)
+    .order('name').limit(24);
+  if (error || !data || !data.length) return;
+  window._rows = Object.assign(window._rows || {}, Object.fromEntries(data.map(b => [b.slug, b])));
+  $('platStrip').innerHTML = data.map(b => `<button type="button" class="plat-logo" data-open="${esc(b.slug)}" title="${esc(b.name)}">
+      <img src="${esc(b.logo_url)}" alt="${esc(b.name)}" loading="lazy" width="96" height="96"><span>${esc(b.name)}</span></button>`).join('');
+  $('platinum').hidden = false;
+}
+loadPlatinum();
 
 const initial = readURL(); load(); if (initial) openDetail(initial, false);
 })();
