@@ -1,7 +1,7 @@
 ---
 category: Health
 title: 'The Art of Living Longer: 10 Wellness Habits That Could Transform Your Life'
-date: 2026-11-20T10:00:00.000+00:00
+date: 2026-11-18T10:00:00.000+00:00
 image: /assets/uploads/dr-naa-nova-wellness-centre-sunny-fm.jpg
 image_position: center 25%
 summary: 'Dr. Naa of Nova Wellness Centre shares 10 simple habits for a longer, healthier life on Sunny 88.7 FM, from sleep, morning sunlight and water to strong friendships, breathwork and prayer, plus Nova Viva''s Christmas wellness packages.'
