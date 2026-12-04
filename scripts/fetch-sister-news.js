@@ -7,6 +7,10 @@ const fs = require('fs');
 const path = require('path');
 
 const SOURCE = 'https://spiritgh.com/news.html';
+// Fallback: the same page straight from the spiritgh.com GitHub repo. Used when
+// spiritgh.com can't be reached from the Netlify build machine (this happened
+// silently for weeks, leaving the feed stuck on October stories).
+const FALLBACK = 'https://raw.githubusercontent.com/kojooppongadjei-source/spiritgh-website/main/news.html';
 const OUT = path.join(__dirname, '..', 'content', 'sister', 'spirit-news.json');
 
 function get(url, redirects = 3) {
@@ -52,10 +56,23 @@ function parse(html) {
   return items;
 }
 
-get(SOURCE)
-  .then(html => {
-    const items = parse(html);
-    if (!items.length) throw new Error('no news cards found');
+async function fetchItems() {
+  const errors = [];
+  for (const url of [SOURCE, FALLBACK]) {
+    try {
+      const items = parse(await get(url));
+      if (!items.length) throw new Error('no news cards found');
+      if (url !== SOURCE) console.log(`Sister news: used fallback ${url}`);
+      return items;
+    } catch (err) {
+      errors.push(`${url}: ${err.message}`);
+    }
+  }
+  throw new Error(errors.join(' | '));
+}
+
+fetchItems()
+  .then(items => {
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
     fs.writeFileSync(OUT, JSON.stringify(items, null, 2));
     console.log(`Sister news: saved ${items.length} Spirit 88.3 FM headline(s).`);
