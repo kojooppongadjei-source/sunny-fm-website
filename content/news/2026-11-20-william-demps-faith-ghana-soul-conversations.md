@@ -1,7 +1,7 @@
 ---
 category: News
 title: 'William Demps: When Disappointment Becomes Part of God''s Greater Plan'
-date: 2026-12-04T10:00:00.000+00:00
+date: 2026-11-20T18:00:00.000+00:00
 image: /assets/uploads/william-demps-sunny-fm-sunset-drive.jpg
 image_position: center 25%
 summary: 'Billboard-charting American gospel artist William Demps joined Vickie Amoah on Sunny 88.7 FM''s Sunset Drive to talk about rejection on BET''s Sunday Best, a 2 a.m. call from John P. Kee, growing up a pastor''s kid, his love for Ghana and his album Soul Conversations.'
