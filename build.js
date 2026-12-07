@@ -77,6 +77,8 @@ const COLLECTIONS = {
   'gospel-countdown': {
     urlPath: 'gospel-countdown',
     label: 'Sunny TCA Top 10 Gospel Countdown',
+    seoTitle: 'Ghana Gospel Top 10 Songs This Week — Top 10 Gospel Countdown | Sunny FM',
+    seoDescription: "This week's top 10 gospel songs in Ghana, counted down every week on Sunny 88.7 FM — new entries, climbers and the No. 1 song, plus every past edition of the chart.",
   },
   'worship-chart': {
     urlPath: 'worship-chart',
@@ -172,7 +174,7 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function pageShell({ title, description, bodyHtml, ogImage, jsonLd, wide, url, noindex }) {
+function pageShell({ title, seoTitle, description, bodyHtml, ogImage, jsonLd, wide, url, noindex }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -180,7 +182,7 @@ ${GA_SNIPPET}
 ${ADSENSE_SNIPPET}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)} — Sunny 88.7 FM</title>
+<title>${escapeHtml(seoTitle || `${title} — Sunny 88.7 FM`)}</title>
 <meta name="description" content="${escapeHtml(description)}">
 ${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
 ${url ? `<link rel="canonical" href="https://sunnygh.com${url}">` : ''}
@@ -563,7 +565,8 @@ function buildCollection(collectionFolder, config) {
 
   const listHtml = pageShell({
     title: config.label,
-    description: getCollectionTagline(config.urlPath),
+    seoTitle: config.seoTitle,
+    description: config.seoDescription || getCollectionTagline(config.urlPath),
     bodyHtml: listBody,
     wide: true,
     url: `/${config.urlPath}/`,
@@ -721,14 +724,14 @@ function buildResourcePages() {
     {
       name: 'Spirit 88.3 FM',
       location: 'Kumasi, Ashanti Region',
-      desc: 'A Christian radio station broadcasting gospel music and faith-based programming to the Ashanti Region from Kumasi.',
+      desc: "Sunny FM's sister station in the Starcom Group, broadcasting gospel music and faith-based programming to the Ashanti Region from Kumasi.",
       url: 'https://spiritgh.com',
       cta: 'Visit Spirit FM →',
     },
     {
       name: 'Shaft FM 98.1',
       location: 'Obuasi, Ashanti Region',
-      desc: 'A radio station broadcasting on 98.1 FM to Obuasi and the surrounding Ashanti Region.',
+      desc: 'A Starcom Group sister station broadcasting on 98.1 FM to Obuasi and the surrounding Ashanti Region.',
     },
     {
       name: 'Potters Radio 98.7',
@@ -768,12 +771,50 @@ function buildResourcePages() {
           ${s.url ? `<a href="${s.url}" style="font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;">${escapeHtml(s.cta)}</a>` : ''}
         </div>`).join('\n');
 
+  const faqs = [
+    {
+      q: 'What is the best Christian radio station in Ghana?',
+      a: "Sunny 88.7 FM is one of Ghana's leading Christian radio stations, broadcasting worship music, gospel, preaching and devotions live from Accra since 2002. You can <a href=\"/listen-live/\">listen to Sunny FM live here</a>, free.",
+    },
+    {
+      q: 'Which Christian radio stations are in Accra?',
+      a: 'Christian and gospel stations serving Accra include Sunny 88.7 FM, Potters Radio 98.7 and Sweet Melodies 94.3 FM, plus online stations such as Sam Bennah Radio.',
+    },
+    {
+      q: 'Is there a gospel radio station in Kumasi?',
+      a: "Yes. Spirit 88.3 FM, Sunny FM's sister station, broadcasts Christian and gospel programming to the Ashanti Region from Kumasi. Life FM in Offinso also airs gospel music.",
+    },
+    {
+      q: 'Can I listen to Ghanaian Christian radio online for free?',
+      a: 'Yes. Sunny FM and most Ghanaian Christian stations stream free online. Open the station\'s website on your phone, laptop or smart TV and press play. No app or sign-up is needed.',
+    },
+    {
+      q: 'Can I listen to Ghana gospel radio from the UK, USA or Europe?',
+      a: 'Yes. Online streams work anywhere in the world, so Ghanaians abroad can listen to Sunny FM live from the UK, USA, Germany, Canada or anywhere else with an internet connection.',
+    },
+    {
+      q: 'What frequency is Sunny FM?',
+      a: 'Sunny FM broadcasts on 88.7 FM in Accra and streams live 24/7 on sunnygh.com.',
+    },
+    {
+      q: 'Where can I find this week\'s top gospel songs in Ghana?',
+      a: 'Sunny FM counts down Ghana\'s favourite gospel songs every week on the <a href="/gospel-countdown/">Top 10 Gospel Countdown</a>.',
+    },
+  ];
+
+  const stripTags = (h) => h.replace(/<[^>]+>/g, '');
+  const faqHtml = faqs.map(f => `      <h3>${escapeHtml(f.q)}</h3>\n      <p>${f.a}</p>`).join('\n');
+
+  const accra = stations.filter(s => /Accra/.test(s.location)).map(s => s.name);
+  const ashanti = stations.filter(s => /Ashanti/.test(s.location)).map(s => s.name);
+
   const body = `
-    <div class="eyebrow">Guide</div>
-    <h1 class="post-title">Christian &amp; Gospel Radio Stations in Ghana</h1>
+    <div class="eyebrow">Guide · ${new Date().getFullYear()}</div>
+    <h1 class="post-title">Christian Radio Stations in Ghana</h1>
     <div class="post-meta">Updated ${formatDate(new Date().toISOString())}</div>
     <div class="post-body">
-      <p>Looking to listen to gospel radio in Ghana or find Ghana worship music radio online? Here's a guide to Christian and gospel radio stations broadcasting in Ghana today, starting with Sunny 88.7 FM — Ghana's premier Christian radio station, streaming live from Accra 24/7.</p>
+      <p>Looking for a Christian or gospel radio station in Ghana? This guide lists Christian radio stations you can tune into on FM or stream free online, from Accra to Kumasi and beyond. Whether you want worship music, gospel hits, Bible teaching or a morning devotion, there's a station here for you.</p>
+      <p>Want to start listening right now? <a href="/listen-live/"><strong>Press play on Sunny 88.7 FM live</strong></a>, Ghana's premier Christian radio station, streaming 24/7 from Accra.</p>
     </div>
 
     <div style="display:grid;gap:16px;margin:28px 0 32px;">
@@ -781,29 +822,56 @@ ${stationCardsHtml}
     </div>
 
     <div class="post-body">
+      <h2>Christian radio stations by region</h2>
+      <p><strong>Greater Accra:</strong> ${accra.map(escapeHtml).join(', ')}.</p>
+      <p><strong>Ashanti Region (Kumasi, Obuasi, Offinso):</strong> ${ashanti.map(escapeHtml).join(', ')}.</p>
+      <p>Know a Christian station we've missed? Email <a href="mailto:info@sunnygh.com">info@sunnygh.com</a> and we'll consider adding it.</p>
+
+      <h2>About Sunny 88.7 FM</h2>
+      <p>Sunny 88.7 FM has broadcast positive soul music from Accra since 2002. The station plays worship and gospel music alongside preaching and teaching, prayer, family and lifestyle conversations, and the weekly <a href="/gospel-countdown/">Top 10 Gospel Countdown</a> of Ghana's favourite gospel songs. Sunny FM is part of the Starcom Group, together with sister stations Spirit 88.3 FM in Kumasi and Shaft FM in Obuasi. There's also <a href="/watch-tv/">Sunny TV</a>, which you can watch live online.</p>
+
       <h2>How to listen to Christian radio online in Ghana</h2>
-      <p>Most Christian and gospel stations in Ghana, including Sunny FM, stream live online for free — no sign-up required. Just visit the station's website and tap play, or tune to the FM frequency if you're within broadcast range in Ghana. Prefer TV? See our guide to <a href="/christian-tv-stations-ghana/">Christian TV stations in Ghana</a>.</p>
+      <p>Most Christian and gospel stations in Ghana stream live online for free. Here's how to listen to Sunny FM:</p>
+      <ul>
+        <li><strong>On your phone or laptop:</strong> go to <a href="/listen-live/">sunnygh.com/listen-live</a> and tap play.</li>
+        <li><strong>On FM radio:</strong> tune to 88.7 FM anywhere in Accra's broadcast area.</li>
+        <li><strong>On a smart TV:</strong> open sunnygh.com in the TV's browser, or see <a href="/how-to-watch-sunny-tv/">how to watch Sunny TV</a>.</li>
+        <li><strong>From abroad:</strong> the online stream works in the UK, USA, Europe and everywhere else, with no VPN needed.</li>
+      </ul>
+      <p>Prefer television? See our guide to <a href="/christian-tv-stations-ghana/">Christian TV stations in Ghana</a>.</p>
 
       <h2>Frequently asked questions</h2>
-      <p><strong>What is the best Christian radio station in Ghana?</strong><br>Sunny 88.7 FM is one of Ghana's leading Christian stations, broadcasting worship music, preaching and devotions live from Accra since 2002 — <a href="/listen-live/">listen live here</a>.</p>
-      <p><strong>Can I listen to Ghana FM stations online for free?</strong><br>Yes — Sunny FM and most Ghanaian Christian stations stream free online, so you can listen to gospel and worship radio from Ghana anywhere in the world.</p>
-      <p><strong>Is there a gospel radio station in Kumasi?</strong><br>Yes, Spirit 88.3 FM broadcasts Christian and gospel programming to the Ashanti Region from Kumasi.</p>
+${faqHtml}
     </div>
   `;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    itemListElement: stations.map((s, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: s.name,
-    })),
-  };
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Christian Radio Stations in Ghana',
+      itemListElement: stations.map((s, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: s.name,
+        ...(s.url ? { url: s.url.startsWith('http') ? s.url : `https://sunnygh.com${s.url}` } : {}),
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: stripTags(f.a) },
+      })),
+    },
+  ];
 
   const html = pageShell({
-    title: 'Christian & Gospel Radio Stations in Ghana',
-    description: "A guide to Christian and gospel radio stations in Ghana, featuring Sunny 88.7 FM plus other stations you can listen to online or on FM — worship music, preaching and gospel radio from Accra, Kumasi and beyond.",
+    title: 'Christian Radio Stations in Ghana',
+    seoTitle: `Christian Radio Stations in Ghana (${new Date().getFullYear()} Guide) — Listen Live | Sunny FM`,
+    description: 'Christian and gospel radio stations in Ghana: Sunny 88.7 FM, Spirit 88.3 FM, Potters Radio, Sweet Melodies and more. Find stations in Accra and Kumasi and listen live online, free.',
     bodyHtml: body,
     url: '/christian-radio-stations-ghana/',
     jsonLd,
@@ -874,7 +942,8 @@ function buildTop10HubPage(allPostsByCollection) {
 
   const html = pageShell({
     title: 'Top 10 Charts',
-    description: "Sunny 88.7 FM's Top 10 charts — the Sunny TCA Top 10 Gospel Countdown for Ghana's favourite gospel songs, and the International Christian Worship Chart tracking the world's most-played worship songs on radio.",
+    seoTitle: 'Christian Music Charts — Gospel, Worship & Contemporary Top 10 | Sunny 88.7 FM',
+    description: "All of Sunny 88.7 FM's Christian music charts in one place — the Sunny TCA Top 10 Gospel Countdown for Ghana's favourite gospel songs, the International Christian Worship Chart and the International Christian Contemporary Chart.",
     bodyHtml: body,
     url: '/top-10/',
   });

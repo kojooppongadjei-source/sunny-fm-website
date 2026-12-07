@@ -122,6 +122,30 @@
   </url>
 
   <url>
+    <loc>https://sunnygh.com/for-sale/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/for-sale/nissan-sentra-2017-black/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/for-sale/nissan-sentra-2017-grey/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/for-sale/renault-samsung-qm3-grey/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://sunnygh.com/directory/add.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -149,6 +173,62 @@
     <loc>https://sunnygh.com/terms/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/news/akpe-experience-2026-bethel-revival-choir-faithful-god/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/news/william-demps-faith-ghana-soul-conversations/</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/news/it-consortium-transflow-rpay-sunny-fm-breakfast-fair/</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/news/dr-naa-nova-wellness-10-habits-for-living-longer/</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/news/araba-esowba-annan-postpartum-journey-pain-to-purpose/</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/news/sunny-fm-spirit-fm-launch-christian-connect-church-and-business/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/news/russell-brand-sentencing-grace-and-consequences-church-survivors/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/news/dr-naa-five-simple-habits-live-longer-healthier/</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <url>
@@ -861,6 +941,20 @@
   <url>
     <loc>https://sunnygh.com/daily-bread/his-mercies-are-new-every-morning/</loc>
     <lastmod>2026-07-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/gospel-countdown/top-10-gospel-countdown-week-ending-december-5-2026/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://sunnygh.com/gospel-countdown/sunny-gospel-top-10-new-2026-releases-week-ending-november-22-2026/</loc>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
