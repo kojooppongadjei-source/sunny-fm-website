@@ -21,6 +21,25 @@
 # Junk spam addresses (?n=123...) — the site never uses these.
 # Serve a real 404 so Google drops them. force = true is required for query matching.
 # (Not a 301: Netlify carries the query string through, which would loop.)
+# One version of the site: send www.sunnygh.com (http or https) to https://sunnygh.com
+[[redirects]]
+  from = "https://www.sunnygh.com/*"
+  to = "https://sunnygh.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.sunnygh.com/*"
+  to = "https://sunnygh.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://sunnygh.com/*"
+  to = "https://sunnygh.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/404.html"
@@ -189,6 +208,25 @@
   from = "/news/dr-na-five-simple-habits-live-longer-healthier/"
   to = "/news/dr-naa-five-simple-habits-live-longer-healthier/"
   status = 301
+
+# Old Couples Retreat event page (em-dash slug, now removed) -> the live retreat article
+[[redirects]]
+  from = "/events/couples-retreat-2026-—-a-time-to-reconnect-refresh-and-rediscover/"
+  to = "/news/couples-retreat-2026/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/couples-retreat-2026-%E2%80%94-a-time-to-reconnect-refresh-and-rediscover/"
+  to = "/news/couples-retreat-2026/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/couples-retreat-2026-*"
+  to = "/news/couples-retreat-2026/"
+  status = 301
+  force = true
 
 # Custom 404 fallback
 [[redirects]]
