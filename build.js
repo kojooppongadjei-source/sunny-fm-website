@@ -1827,11 +1827,18 @@ injectStarcomFooterLine();
 
 // Generate sitemap.xml: static pages + every individual post
 const sitemapEntries = [...STATIC_PAGES, ...allPostUrls];
+// Sitemap URLs must be ASCII: percent-encode characters like en dashes (–) in slugs,
+// and escape & for XML. decodeURI first so already-encoded URLs aren't double-encoded.
+function sitemapLoc(u) {
+  let decoded = u;
+  try { decoded = decodeURI(u); } catch (e) {}
+  return encodeURI(decoded).replace(/&/g, '&amp;');
+}
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapEntries.map(e => `
   <url>
-    <loc>${e.loc}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}
+    <loc>${sitemapLoc(e.loc)}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}
     <changefreq>${e.changefreq}</changefreq>
     <priority>${e.priority}</priority>
   </url>`).join('\n')}
