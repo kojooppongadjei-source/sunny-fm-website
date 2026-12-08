@@ -176,6 +176,241 @@
   to = "/directory/"
   status = 301
 
+# Breakfast Fair has ended: old fair links go to the home page
+[[redirects]]
+  from = "/fair"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/fair/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/breakfastfair"
+  to = "/"
+  status = 301
+
+# Self Service Adverts — order admin
+[[redirects]]
+  from = "/self-service-advert/admin"
+  to = "/self-service-advert/admin/"
+  status = 301
+
+# Name corrected to "Dr. Naa": old address redirects to the new one
+[[redirects]]
+  from = "/news/dr-na-five-simple-habits-live-longer-healthier"
+  to = "/news/dr-naa-five-simple-habits-live-longer-healthier/"
+  status = 301
+
+[[redirects]]
+  from = "/news/dr-na-five-simple-habits-live-longer-healthier/"
+  to = "/news/dr-naa-five-simple-habits-live-longer-healthier/"
+  status = 301
+
+# Old Couples Retreat event page (em-dash slug, now removed) -> the live retreat article
+[[redirects]]
+  from = "/events/couples-retreat-2026-—-a-time-to-reconnect-refresh-and-rediscover/"
+  to = "/news/couples-retreat-2026/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/couples-retreat-2026-%E2%80%94-a-time-to-reconnect-refresh-and-rediscover/"
+  to = "/news/couples-retreat-2026/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/couples-retreat-2026-*"
+  to = "/news/couples-retreat-2026/"
+  status = 301
+  force = true
+
+# Custom 404 fallback
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+# Netlify configuration for Sunny FM static pages
+# This file enables clean URLs, the CMS build step, and prevents 404s on direct page loads
+
+[build]
+  publish = "."
+  command = "npm install && node scripts/fetch-sister-news.js && node build.js"
+
+# Sister station: spiritgh.com reads our latest headlines from this file in the browser
+[[headers]]
+  for = "/content/news/index.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+# Cache static assets (logo, banner, uploaded photos) in the browser for 7 days
+# to cut down repeat downloads across pages and reduce bandwidth usage
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, must-revalidate"
+
+# Junk spam addresses (?n=123...) — the site never uses these.
+# Serve a real 404 so Google drops them. force = true is required for query matching.
+# (Not a 301: Netlify carries the query string through, which would loop.)
+# One version of the site: send www.sunnygh.com (http or https) to https://sunnygh.com
+[[redirects]]
+  from = "https://www.sunnygh.com/*"
+  to = "https://sunnygh.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.sunnygh.com/*"
+  to = "https://sunnygh.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://sunnygh.com/*"
+  to = "https://sunnygh.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+  force = true
+  query = { n = ":n" }
+
+# Short link for on-air: sunnygh.com/ccb -> CCC&B directory
+[[redirects]]
+  from = "/ccb"
+  to = "/directory/"
+  status = 301
+
+# Short links: sunnygh.com/watch -> Watch Sunny TV
+[[redirects]]
+  from = "/watch"
+  to = "/watch-tv/"
+  status = 301
+
+[[redirects]]
+  from = "/watch/"
+  to = "/watch-tv/"
+  status = 301
+
+# Short link: sunnygh.com/tv -> Watch Sunny TV
+[[redirects]]
+  from = "/tv"
+  to = "/watch-tv/"
+  status = 301
+
+[[redirects]]
+  from = "/tv/"
+  to = "/watch-tv/"
+  status = 301
+
+[[redirects]]
+  from = "/christian-tv-stations-ghana"
+  to = "/christian-tv-stations-ghana/"
+  status = 301
+
+[[redirects]]
+  from = "/how-to-watch-sunny-tv"
+  to = "/how-to-watch-sunny-tv/"
+  status = 301
+
+[[redirects]]
+  from = "/apps"
+  to = "/how-to-watch-sunny-tv/"
+  status = 301
+
+# Ensure trailing-slash folders resolve to their index.html
+[[redirects]]
+  from = "/listen-live"
+  to = "/listen-live/"
+  status = 301
+
+[[redirects]]
+  from = "/advertise"
+  to = "/advertise/"
+  status = 301
+
+[[redirects]]
+  from = "/music-videos"
+  to = "/music-videos/"
+  status = 301
+
+[[redirects]]
+  from = "/events"
+  to = "/events/"
+  status = 301
+
+[[redirects]]
+  from = "/news"
+  to = "/news/"
+  status = 301
+
+[[redirects]]
+  from = "/lifestyle"
+  to = "/lifestyle/"
+  status = 301
+
+[[redirects]]
+  from = "/prayer-testimonies"
+  to = "/prayer-testimonies/"
+  status = 301
+
+[[redirects]]
+  from = "/prayer-testimonies/thank-you"
+  to = "/prayer-testimonies/thank-you/"
+  status = 301
+
+[[redirects]]
+  from = "/preaching-teaching"
+  to = "/preaching-teaching/"
+  status = 301
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/"
+  status = 301
+
+[[redirects]]
+  from = "/pray"
+  to = "/pray/"
+  status = 301
+
+[[redirects]]
+  from = "/shoutout"
+  to = "/shoutout/"
+  status = 301
+
+[[redirects]]
+  from = "/win"
+  to = "/win/"
+  status = 301
+
+[[redirects]]
+  from = "/studio"
+  to = "/studio/"
+  status = 301
+
+[[redirects]]
+  from = "/directory"
+  to = "/directory/"
+  status = 301
+
+[[redirects]]
+  from = "/cccb"
+  to = "/directory/"
+  status = 301
+
+[[redirects]]
+  from = "/cccb/*"
+  to = "/directory/"
+  status = 301
+
 # Breakfast Fair 2026 vendor booking
 [[redirects]]
   from = "/fair"
