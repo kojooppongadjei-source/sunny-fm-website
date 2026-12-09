@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Time with Ananse tickets — admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--soft:#F3FAF9;--teal:#0E6E6A;--orange:#F26B1D;--red:#B42318;--ink:#1B2525;--muted:#5A6968;--line:#DCE9E7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 Figtree,system-ui,sans-serif}
+.wrap{max-width:1300px;margin:0 auto;padding:22px}
+h1{font-size:24px;margin:0 0 4px;color:var(--teal)}
+.muted{color:var(--muted)}
+button{font:600 14px Figtree,sans-serif;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--teal);color:#fff}
+button.ghost{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
+button.go{background:var(--orange)}
+input,select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.login{max-width:360px;margin:12vh auto;border:1px solid var(--line);border-radius:14px;padding:28px}
+.login input{width:100%;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:20px 0}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--soft);font-size:13px}
+td.n{text-align:right}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.pending{background:#FFF1CC;color:#7A5A00}.paid{background:#E4F0E7;color:#1E6B2E}.part-paid{background:#E6EEFF;color:#1F3F8A}
+.checked-in{background:var(--teal);color:#fff}.cancelled{background:#F8E1DE;color:var(--red)}
+.small{font-size:13px}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+  <h1>Time with Ananse</h1>
+  <p class="muted">Enter the admin key.</p>
+  <input type="password" id="key" placeholder="Admin key" autocomplete="current-password">
+  <button id="go" style="width:100%">Open ticket list</button>
+  <p id="lerr" style="color:var(--red)"></p>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
+    <div><h1>Time with Ananse — ticket sales</h1><span class="muted">Saturday 19 December 2026, 4:00pm · Folksplace, National Theatre</span></div>
+    <div class="tools">
+      <button class="ghost" id="toggleOpen"></button>
+      <button class="ghost" id="csv">Download CSV</button>
+      <button class="ghost" id="refresh">Refresh</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <input id="q" placeholder="At the gate: type ref or phone" style="min-width:300px">
+    <label class="small"><input type="checkbox" id="showAll"> Show unpaid and cancelled orders</label>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Ref</th><th>Bought</th><th>Name</th><th>Phone</th><th>Email</th><th>Adults</th><th>Children</th><th>Amount (GH₵)</th><th>Paid (GH₵)</th><th>Status</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</div>
+
+<script>
+(function(){
+  var API = '/api/ananse', KEY = sessionStorage.getItem('twaKey') || '', data = null;
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function call(method, body, qs){
+    return fetch(API + (qs || ''), { method: method, headers: { 'content-type': 'application/json', 'x-admin-key': KEY }, body: body ? JSON.stringify(body) : undefined })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.error || 'Error'); return j; }); });
+  }
+  function load(){ return call('GET', null, '?action=list').then(function(d){ data = d; $('login').hidden = true; $('app').hidden = false; render(); }); }
+  function render(){
+    var t = data.totals;
+    $('stats').innerHTML = [['Paid orders', t.orders], ['Adult tickets', t.adults], ['Child tickets', t.children], ['Total people', t.adults + t.children], ['Checked in', t.checkedIn], ['Collected', 'GH₵' + t.collected.toLocaleString('en-GH')]]
+      .map(function(s){ return '<div class="stat"><span class="muted small">' + s[0] + '</span><b>' + s[1] + '</b></div>'; }).join('');
+    $('toggleOpen').textContent = data.open ? 'Stop online sales' : 'Restart online sales';
+    var q = $('q').value.trim().toLowerCase(), qd = q.replace(/\D/g, ''), all = $('showAll').checked;
+    var list = data.orders.slice().reverse().filter(function(o){
+      if (!all && !q && (o.status === 'pending' || o.status === 'cancelled')) return false;
+      if (!q) return true;
+      return o.ref.toLowerCase().indexOf(q) > -1 || o.name.toLowerCase().indexOf(q) > -1 || (qd.length >= 4 && o.phone.replace(/\D/g, '').indexOf(qd.slice(-9)) > -1);
+    });
+    $('rows').innerHTML = list.map(function(o){
+      var canCheck = o.status === 'paid';
+      var opts = ['pending', 'part-paid', 'paid', 'checked-in', 'cancelled'].map(function(s){ return '<option' + (s === o.status ? ' selected' : '') + '>' + s + '</option>'; }).join('');
+      return '<tr><td><b>' + esc(o.ref) + '</b></td><td class="small">' + new Date(o.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) +
+        '</td><td>' + esc(o.name) + '</td><td><a href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a></td><td class="small">' + esc(o.email) +
+        '</td><td class="n">' + o.adults + '</td><td class="n">' + o.children + '</td><td class="n">' + o.amount + '</td><td class="n">' + o.paid +
+        '</td><td><select data-ref="' + esc(o.ref) + '">' + opts + '</select></td><td>' +
+        (canCheck ? '<button class="go" data-checkin="' + esc(o.ref) + '">Check in</button>' : '<span class="pill ' + esc(o.status) + '">' + esc(o.status) + '</span>') + '</td></tr>';
+    }).join('') || '<tr><td colspan="11" class="muted">No tickets match.</td></tr>';
+  }
+  function setStatus(ref, status){ return call('POST', { action: 'setStatus', ref: ref, status: status }).then(load).catch(function(e){ alert(e.message); }); }
+  $('go').onclick = function(){ KEY = $('key').value; load().then(function(){ sessionStorage.setItem('twaKey', KEY); }).catch(function(e){ $('lerr').textContent = e.message; }); };
+  $('key').onkeydown = function(e){ if (e.key === 'Enter') $('go').click(); };
+  $('refresh').onclick = load;
+  $('q').oninput = render; $('showAll').onchange = render;
+  $('rows').onchange = function(e){ var r = e.target.getAttribute('data-ref'); if (r) setStatus(r, e.target.value); };
+  $('rows').onclick = function(e){ var r = e.target.getAttribute('data-checkin'); if (r) setStatus(r, 'checked-in'); };
+  $('toggleOpen').onclick = function(){ call('POST', { action: 'settings', open: !data.open }).then(load); };
+  $('csv').onclick = function(){
+    var cols = ['ref', 'createdAt', 'name', 'phone', 'email', 'adults', 'children', 'amount', 'paid', 'status'];
+    var lines = [cols.join(',')].concat(data.orders.map(function(o){ return cols.map(function(c){ return '"' + String(o[c] == null ? '' : o[c]).replace(/"/g, '""') + '"'; }).join(','); }));
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+    a.download = 'time-with-ananse-tickets.csv'; a.click();
+  };
+  setInterval(function(){ if (data && document.visibilityState === 'visible') load(); }, 30000);
+  if (KEY) load().catch(function(){ sessionStorage.removeItem('twaKey'); });
+})();
+</script>
+</body>
+</html>

@@ -292,6 +292,7 @@ function buildCollection(collectionFolder, config) {
       event_time: data.event_time || null,
       location: data.location || null,
       register_url: data.register_url || null,
+      register_label: data.register_label || null,
       performer: data.performer || null,
       tag: data.tag || null,
       past: data.past || false,
@@ -399,7 +400,7 @@ function buildCollection(collectionFolder, config) {
         ${post.location ? `<div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-dark);font-weight:700;margin-bottom:4px;">📍 Location</div><div style="font-size:15px;font-weight:700;">${escapeHtml(post.location)}</div></div>` : ''}
         ${post.tag ? `<div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-dark);font-weight:700;margin-bottom:4px;">🏷️ Type</div><div style="font-size:15px;font-weight:700;">${escapeHtml(post.tag)}</div></div>` : ''}
       </div>
-      ${post.register_url ? `<a href="${escapeHtml(post.register_url)}" style="display:inline-flex;align-items:center;gap:8px;background:#0F3D2B;color:#fff;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;margin:0 10px 24px 0;">Register now &rarr;</a>` : ''}
+      ${post.register_url ? `<a href="${escapeHtml(post.register_url)}" style="display:inline-flex;align-items:center;gap:8px;background:#0F3D2B;color:#fff;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;margin:0 10px 24px 0;">${escapeHtml(post.register_label || 'Register now')} &rarr;</a>` : ''}
       <a href="https://wa.me/233545223324?text=${encodeURIComponent('Hi, I would like to register for ' + post.title)}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;margin-bottom:24px;">💬 Register via WhatsApp</a>
     ` : '';
 
@@ -1783,6 +1784,7 @@ const STATIC_PAGES = [
   { loc: 'https://sunnygh.com/news/', changefreq: 'daily', priority: '0.8' },
   { loc: 'https://sunnygh.com/events/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/start-right/', changefreq: 'weekly', priority: '0.8' },
+  { loc: 'https://sunnygh.com/time-with-ananse/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/lifestyle/', changefreq: 'weekly', priority: '0.7' },
   { loc: 'https://sunnygh.com/preaching-teaching/', changefreq: 'weekly', priority: '0.7' },
   { loc: 'https://sunnygh.com/gospel-countdown/', changefreq: 'weekly', priority: '0.7' },

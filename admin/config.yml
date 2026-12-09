@@ -162,6 +162,7 @@ collections:
       - { label: "Past Event?", name: "past", widget: "boolean", default: false }
       - { label: "Featured Image (Optional)", name: "image", widget: "image", required: false }
       - { label: "Registration Page Link (Optional)", name: "register_url", widget: "string", required: false, hint: "e.g. /start-right/ — shows a Register now button on the event page" }
+      - { label: "Registration Button Text (Optional)", name: "register_label", widget: "string", required: false, hint: "e.g. Buy tickets. Defaults to Register now" }
 
   - name: "self_service_ads"
     label: "Self Service Ads"
