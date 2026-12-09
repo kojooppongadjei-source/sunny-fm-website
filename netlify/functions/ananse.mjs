@@ -3,7 +3,7 @@
 //
 // Netlify environment variables:
 //   ANANSE_ADMIN_KEY             password for /time-with-ananse/admin (give this one to Parables)
-//   ANANSE_PAYSTACK_PUBLIC_KEY   Paystack public key (pk_live_...) of the account that receives ticket money
+//   ANANSE_PAYSTACK_PUBLIC_KEY   Paystack public key (pk_live_...) of Apt Communications' Paystack account (collects for Parables)
 //   ANANSE_PAYSTACK_SECRET_KEY   Paystack secret key (sk_live_...) of the same account
 // Online sales open only when both Paystack keys are set.
 
