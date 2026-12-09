@@ -186,6 +186,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 (function(){
+  function validPhone(p){ var d = String(p).replace(/\D/g, ''); return /^0\d{9}$/.test(d) || /^233\d{9}$/.test(d) || (String(p).trim().charAt(0) === '+' && d.length >= 10 && d.length <= 15); }
   var API = '/api/ananse', P = { adult: 150, child: 100, group: 120, groupMin: 5 }, PK = null, OPEN = false;
   var $ = function(id){ return document.getElementById(id); };
   var form = $('form'), btn = $('submit'), msg = $('msg'), ad = $('adults'), ch = $('children');
@@ -252,7 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     e.preventDefault(); msg.textContent = '';
     var data = { action: 'order' }; new FormData(form).forEach(function(v, k){ data[k] = v; });
     if (!data.name.trim()) return msg.textContent = 'Enter your full name.';
-    if (data.phone.replace(/\D/g, '').length < 9) return msg.textContent = 'Enter a valid phone number.';
+    if (!validPhone(data.phone)) return msg.textContent = 'Check the phone number: Ghana numbers have 10 digits, e.g. 024 123 4567.';
     if (+data.adults + +data.children < 1) return msg.textContent = 'Choose at least one ticket.';
     btn.disabled = true; btn.textContent = 'Opening payment…';
     post(data).then(function(o){

@@ -221,6 +221,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 (function(){
+  function validPhone(p){ var d = String(p).replace(/\D/g, ''); return /^0\d{9}$/.test(d) || /^233\d{9}$/.test(d) || (String(p).trim().charAt(0) === '+' && d.length >= 10 && d.length <= 15); }
   var API = '/api/start-right';
   var form = document.getElementById('form'), msg = document.getElementById('msg'), btn = document.getElementById('submit');
   var adults = document.getElementById('adults'), juniors = document.getElementById('juniors'), heard = document.getElementById('heard');
@@ -318,7 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     var f = new FormData(form), data = { action: 'register' };
     f.forEach(function(v, k){ data[k] = v; });
     if (!data.name.trim()) { msg.textContent = 'Enter your full name.'; return; }
-    if (data.phone.replace(/\D/g, '').length < 9) { msg.textContent = 'Enter a valid phone number.'; return; }
+    if (!validPhone(data.phone)) { msg.textContent = 'Check the phone number: Ghana numbers have 10 digits, e.g. 024 123 4567.'; return; }
     if (Number(data.adults) + Number(data.juniors) < 1) { msg.textContent = 'Register at least one person.'; return; }
     btn.disabled = true; btn.textContent = 'Registering…';
     fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })

@@ -46,6 +46,8 @@ const REF_CHARS = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 const newRef = () => "TWA-" + Array.from({ length: 5 }, () => REF_CHARS[Math.floor(Math.random() * REF_CHARS.length)]).join("");
 // Older references may contain 0/O or 1/I/L: treat look-alikes as the same when searching.
 const refKey = (r) => String(r).toUpperCase().replace(/\s+/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+// Ghana numbers: 10 digits starting 0 (024...), or 233 + 9 digits. Other countries: + and 10-15 digits.
+const validPhone = (p) => { const d = String(p).replace(/\D/g, ""); return /^0\d{9}$/.test(d) || /^233\d{9}$/.test(d) || (String(p).trim().startsWith("+") && d.length >= 10 && d.length <= 15); };
 const last9 = (p) => String(p).replace(/\D/g, "").slice(-9);
 
 // Groups of 5+: GH₵120 per head, but never more than a ticket's normal price (children stay at GH₵100).
@@ -121,7 +123,7 @@ export default async (req) => {
       adults: num(body.adults, 0, 30), children: num(body.children, 0, 30),
     };
     if (!o.name) return json({ error: "Enter your full name." }, 400);
-    if (o.phone.replace(/\D/g, "").length < 9) return json({ error: "Enter a valid phone number." }, 400);
+    if (!validPhone(o.phone)) return json({ error: "Check the phone number: Ghana numbers have 10 digits, e.g. 024 123 4567." }, 400);
     if (o.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) return json({ error: "Check the email address." }, 400);
     if (o.adults + o.children < 1) return json({ error: "Choose at least one ticket." }, 400);
     const p = priceFor(o.adults, o.children);

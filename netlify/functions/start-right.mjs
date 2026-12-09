@@ -52,6 +52,8 @@ async function mutate(s, fn) {
 
 const clean = (v, max = 200) => String(v ?? "").trim().slice(0, max);
 const normPhone = (p) => clean(p, 30).replace(/[^\d+]/g, "");
+// Ghana numbers: 10 digits starting 0 (024...), or 233 + 9 digits. Other countries: + and 10-15 digits.
+const validPhone = (p) => { const d = String(p).replace(/\D/g, ""); return /^0\d{9}$/.test(d) || /^233\d{9}$/.test(d) || (String(p).trim().startsWith("+") && d.length >= 10 && d.length <= 15); };
 const num = (v, min, max) => Math.max(min, Math.min(max, parseInt(v, 10) || 0));
 // References use no look-alike characters (no 0/O, 1/I/L) so they are easy to read out and type.
 const REF_CHARS = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
@@ -141,7 +143,7 @@ export default async (req) => {
       heard: HEARD.includes(body.heard) ? body.heard : "",
     };
     if (!r.name) return json({ error: "Enter your full name." }, 400);
-    if (r.phone.replace(/\D/g, "").length < 9) return json({ error: "Enter a valid phone number." }, 400);
+    if (!validPhone(r.phone)) return json({ error: "Check the phone number: Ghana numbers have 10 digits, e.g. 024 123 4567." }, 400);
     if (r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return json({ error: "Check the email address." }, 400);
     if (r.adults + r.juniors < 1) return json({ error: "Register at least one person." }, 400);
 
