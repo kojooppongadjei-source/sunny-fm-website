@@ -61,6 +61,7 @@ td.n{text-align:right}
 (function(){
   var API = '/api/start-right', KEY = sessionStorage.getItem('srKey') || '', data = null;
   var $ = function(id){ return document.getElementById(id); };
+  function rk(r){ return String(r).toUpperCase().replace(/\s+/g, '').replace(/O/g, '0').replace(/[IL]/g, '1'); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function call(method, body, qs){
     return fetch(API + (qs || ''), { method: method, headers: { 'content-type': 'application/json', 'x-admin-key': KEY }, body: body ? JSON.stringify(body) : undefined })
@@ -78,7 +79,7 @@ td.n{text-align:right}
     $('toggleOpen').textContent = data.open ? 'Close registration' : 'Reopen registration';
     var q = $('q').value.trim().toLowerCase();
     var list = data.registrations.slice().reverse().filter(function(r){
-      return !q || [r.ref, r.name, r.phone, r.whatsapp, r.church, r.email].join(' ').toLowerCase().indexOf(q) > -1;
+      return !q || [r.ref, r.name, r.phone, r.whatsapp, r.church, r.email].join(' ').toLowerCase().indexOf(q) > -1 || rk(r.ref).indexOf(rk(q)) > -1;
     });
     $('rows').innerHTML = list.map(function(r){
       var opts = ['registered', 'confirmed', 'part-paid', 'paid', 'attended', 'cancelled'].map(function(s){ return '<option' + (s === r.status ? ' selected' : '') + '>' + s + '</option>'; }).join('');

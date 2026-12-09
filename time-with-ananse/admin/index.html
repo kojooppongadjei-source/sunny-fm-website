@@ -68,6 +68,7 @@ td.n{text-align:right}
 (function(){
   var API = '/api/ananse', KEY = sessionStorage.getItem('twaKey') || '', data = null;
   var $ = function(id){ return document.getElementById(id); };
+  function rk(r){ return String(r).toUpperCase().replace(/\s+/g, '').replace(/O/g, '0').replace(/[IL]/g, '1'); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function call(method, body, qs){
     return fetch(API + (qs || ''), { method: method, headers: { 'content-type': 'application/json', 'x-admin-key': KEY }, body: body ? JSON.stringify(body) : undefined })
@@ -83,7 +84,7 @@ td.n{text-align:right}
     var list = data.orders.slice().reverse().filter(function(o){
       if (!all && !q && (o.status === 'pending' || o.status === 'cancelled')) return false;
       if (!q) return true;
-      return o.ref.toLowerCase().indexOf(q) > -1 || o.name.toLowerCase().indexOf(q) > -1 || (qd.length >= 4 && o.phone.replace(/\D/g, '').indexOf(qd.slice(-9)) > -1);
+      return rk(o.ref).indexOf(rk(q)) > -1 || o.name.toLowerCase().indexOf(q) > -1 || (qd.length >= 4 && o.phone.replace(/\D/g, '').indexOf(qd.slice(-9)) > -1);
     });
     $('rows').innerHTML = list.map(function(o){
       var canCheck = o.status === 'paid';

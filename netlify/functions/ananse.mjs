@@ -41,7 +41,11 @@ async function mutate(s, fn) {
 const clean = (v, max = 200) => String(v ?? "").trim().slice(0, max);
 const normPhone = (p) => clean(p, 30).replace(/[^\d+]/g, "");
 const num = (v, min, max) => Math.max(min, Math.min(max, parseInt(v, 10) || 0));
-const newRef = () => "TWA-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+// References use no look-alike characters (no 0/O, 1/I/L) so they are easy to read out and type.
+const REF_CHARS = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const newRef = () => "TWA-" + Array.from({ length: 5 }, () => REF_CHARS[Math.floor(Math.random() * REF_CHARS.length)]).join("");
+// Older references may contain 0/O or 1/I/L: treat look-alikes as the same when searching.
+const refKey = (r) => String(r).toUpperCase().replace(/\s+/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
 const last9 = (p) => String(p).replace(/\D/g, "").slice(-9);
 
 // Groups of 5+: GH₵120 per head, but never more than a ticket's normal price (children stay at GH₵100).
@@ -134,7 +138,7 @@ export default async (req) => {
   if (body.action === "lookup") {
     const { list } = await readList(s);
     const ref = clean(body.ref, 12).toUpperCase();
-    const o = list.find((x) => x.ref === ref && last9(x.phone) === last9(normPhone(body.phone)));
+    const o = list.find((x) => refKey(x.ref) === refKey(ref) && last9(x.phone) === last9(normPhone(body.phone)));
     if (!o) return json({ error: "No order matches that reference and phone number." }, 404);
     if (o.status === "cancelled") return json({ error: "This order was cancelled. Call 024 651 8403." }, 400);
     return json({ ok: true, ...info(o) });

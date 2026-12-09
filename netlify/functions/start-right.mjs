@@ -53,7 +53,11 @@ async function mutate(s, fn) {
 const clean = (v, max = 200) => String(v ?? "").trim().slice(0, max);
 const normPhone = (p) => clean(p, 30).replace(/[^\d+]/g, "");
 const num = (v, min, max) => Math.max(min, Math.min(max, parseInt(v, 10) || 0));
-const newRef = () => "SR-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+// References use no look-alike characters (no 0/O, 1/I/L) so they are easy to read out and type.
+const REF_CHARS = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const newRef = () => "SR-" + Array.from({ length: 5 }, () => REF_CHARS[Math.floor(Math.random() * REF_CHARS.length)]).join("");
+// Older references may contain 0/O or 1/I/L: treat look-alikes as the same when searching.
+const refKey = (r) => String(r).toUpperCase().replace(/\s+/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
 const active = (r) => r.status !== "cancelled";
 
 // ---- payments (Paystack). Kept separate so another gateway can replace it.
@@ -156,7 +160,7 @@ export default async (req) => {
   if (body.action === "lookup") {
     const { list } = await readList(s);
     const phone = normPhone(body.phone), ref = clean(body.ref, 12).toUpperCase();
-    const r = list.find((x) => x.ref === ref && x.phone.replace(/\D/g, "").slice(-9) === phone.replace(/\D/g, "").slice(-9));
+    const r = list.find((x) => refKey(x.ref) === refKey(ref) && x.phone.replace(/\D/g, "").slice(-9) === phone.replace(/\D/g, "").slice(-9));
     if (!r) return json({ error: "No registration matches that reference and phone number." }, 404);
     if (r.status === "cancelled") return json({ error: "This registration was cancelled. Call 054 522 3324." }, 400);
     return json({ ok: true, ...payInfo(r) });
