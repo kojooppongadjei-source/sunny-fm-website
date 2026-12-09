@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Start Right 2027 registrations — admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFDF7;--cream:#F5EFE0;--g:#0F3D2B;--gold:#A87405;--red:#B42318;--ink:#1E2A23;--muted:#5D6A62;--line:#E8DFC8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 Figtree,system-ui,sans-serif}
+.wrap{max-width:1300px;margin:0 auto;padding:22px}
+h1{font-size:24px;margin:0 0 4px;color:var(--g)}
+.muted{color:var(--muted)}
+button{font:600 14px Figtree,sans-serif;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--g);color:#fff}
+button.ghost{background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}
+input,select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.login{max-width:360px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.login input{width:100%;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:28px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:960px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--cream);font-size:13px}
+td.n{text-align:right}
+.small{font-size:13px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+  <h1>Start Right 2027</h1>
+  <p class="muted">Enter the admin key.</p>
+  <input type="password" id="key" placeholder="Admin key" autocomplete="current-password">
+  <button id="go" style="width:100%">Open registrations</button>
+  <p id="lerr" style="color:var(--red)"></p>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
+    <div><h1>Start Right Conference 2027 — registrations</h1><span class="muted">Saturday 30 January 2027 · sunnygh.com/start-right</span></div>
+    <div class="tools">
+      <button class="ghost" id="toggleOpen"></button>
+      <button class="ghost" id="csv">Download CSV</button>
+      <button class="ghost" id="refresh">Refresh</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tools"><input id="q" placeholder="Search name, phone, church or ref" style="min-width:300px"></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Ref</th><th>Registered</th><th>Name</th><th>Phone</th><th>WhatsApp</th><th>Email</th><th>Church / organisation</th><th>Adults</th><th>Children</th><th>Heard via</th><th>Status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</div>
+
+<script>
+(function(){
+  var API = '/api/start-right', KEY = sessionStorage.getItem('srKey') || '', data = null;
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function call(method, body, qs){
+    return fetch(API + (qs || ''), { method: method, headers: { 'content-type': 'application/json', 'x-admin-key': KEY }, body: body ? JSON.stringify(body) : undefined })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.error || 'Error'); return j; }); });
+  }
+  function load(){
+    return call('GET', null, '?action=list').then(function(d){
+      data = d; $('login').hidden = true; $('app').hidden = false; render();
+    });
+  }
+  function render(){
+    var t = data.totals;
+    $('stats').innerHTML = [['Registrations', t.registrations], ['Adults', t.adults], ['Children (Junior)', t.juniors], ['Total people', t.adults + t.juniors]]
+      .map(function(s){ return '<div class="stat"><span class="muted small">' + s[0] + '</span><b>' + s[1] + '</b></div>'; }).join('');
+    $('toggleOpen').textContent = data.open ? 'Close registration' : 'Reopen registration';
+    var q = $('q').value.trim().toLowerCase();
+    var list = data.registrations.slice().reverse().filter(function(r){
+      return !q || [r.ref, r.name, r.phone, r.whatsapp, r.church, r.email].join(' ').toLowerCase().indexOf(q) > -1;
+    });
+    $('rows').innerHTML = list.map(function(r){
+      var opts = ['registered', 'confirmed', 'attended', 'cancelled'].map(function(s){ return '<option' + (s === r.status ? ' selected' : '') + '>' + s + '</option>'; }).join('');
+      return '<tr><td><b>' + esc(r.ref) + '</b></td><td class="small">' + new Date(r.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) +
+        '</td><td>' + esc(r.name) + '</td><td><a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + '</a></td><td>' +
+        (r.whatsapp ? '<a target="_blank" href="https://wa.me/' + esc(r.whatsapp.replace(/^0/, '233').replace(/\D/g, '')) + '">' + esc(r.whatsapp) + '</a>' : '') +
+        '</td><td class="small">' + esc(r.email) + '</td><td>' + esc(r.church) + '</td><td class="n">' + r.adults + '</td><td class="n">' + r.juniors +
+        '</td><td class="small">' + esc(r.heard) + '</td><td><select data-ref="' + esc(r.ref) + '">' + opts + '</select></td></tr>';
+    }).join('') || '<tr><td colspan="11" class="muted">No registrations yet.</td></tr>';
+  }
+  $('go').onclick = function(){ KEY = $('key').value; load().then(function(){ sessionStorage.setItem('srKey', KEY); }).catch(function(e){ $('lerr').textContent = e.message; }); };
+  $('key').onkeydown = function(e){ if (e.key === 'Enter') $('go').click(); };
+  $('refresh').onclick = load;
+  $('q').oninput = render;
+  $('rows').onchange = function(e){
+    var ref = e.target.getAttribute('data-ref'); if (!ref) return;
+    call('POST', { action: 'setStatus', ref: ref, status: e.target.value }).then(load).catch(function(err){ alert(err.message); });
+  };
+  $('toggleOpen').onclick = function(){ call('POST', { action: 'settings', open: !data.open }).then(load); };
+  $('csv').onclick = function(){
+    var cols = ['ref', 'createdAt', 'name', 'phone', 'whatsapp', 'email', 'church', 'adults', 'juniors', 'heard', 'status'];
+    var lines = [cols.join(',')].concat(data.registrations.map(function(r){ return cols.map(function(c){ return '"' + String(r[c] == null ? '' : r[c]).replace(/"/g, '""') + '"'; }).join(','); }));
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+    a.download = 'start-right-2027-registrations.csv'; a.click();
+  };
+  if (KEY) load().catch(function(){ sessionStorage.removeItem('srKey'); });
+})();
+</script>
+</body>
+</html>
