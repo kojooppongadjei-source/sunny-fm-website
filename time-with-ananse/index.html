@@ -32,14 +32,15 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;max-width:1120px;margin:0 auto;font-size:15px}
 .top a.home{font-weight:700;text-decoration:none;color:var(--ink)}
 .top a.home span{color:var(--orange)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;padding-top:20px;padding-bottom:52px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:start;padding-top:20px;padding-bottom:52px}
+.hero>div:first-child{padding-top:40px}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin:0 0 10px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,6.6vw,80px);line-height:.95;margin:0 0 16px;color:var(--teal)}
 h1 span{color:var(--orange)}
@@ -51,7 +52,7 @@ h1 span{color:var(--orange)}
 .btn-primary:hover{background:#D9590F}
 .btn-ghost{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
-.flyer{justify-self:end;width:100%;max-width:400px;border-radius:10px;box-shadow:0 30px 60px -28px rgba(14,110,106,.5)}
+.flyer{justify-self:end;width:100%;max-width:380px;height:auto;border-radius:10px;box-shadow:0 30px 60px -28px rgba(14,110,106,.5)}
 .band{background:var(--teal);color:#fff}
 .band dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;margin:0;padding:24px 0}
 .band dt{font-size:14px;color:#B8F0A9;font-weight:700}
@@ -84,6 +85,7 @@ input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:860px){
+  .hero>div:first-child{padding-top:0}
   .hero,.cols{grid-template-columns:1fr;gap:30px}
   .flyer{justify-self:center;max-width:340px}
   .grid,.later .row{grid-template-columns:1fr}

@@ -34,7 +34,7 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:var(--green)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
@@ -43,7 +43,8 @@ a{color:var(--green)}
 .top a.home span{color:var(--gold-dark)}
 .top .call{font-weight:600;font-size:15px;text-decoration:none}
 
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:24px;padding-bottom:56px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;padding-top:24px;padding-bottom:56px}
+.hero>div:first-child{padding-top:40px}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 14px}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,7vw,86px);line-height:.95;margin:0 0 20px;color:var(--green)}
 .hero h1 .s{color:var(--gold)}
@@ -56,7 +57,7 @@ a{color:var(--green)}
 .btn-ghost:hover{background:var(--cream)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.flyer{justify-self:end;width:100%;max-width:400px;border-radius:8px;box-shadow:0 1px 0 var(--line),0 30px 60px -28px rgba(15,61,43,.45)}
+.flyer{justify-self:end;width:100%;max-width:380px;height:auto;border-radius:8px;box-shadow:0 1px 0 var(--line),0 30px 60px -28px rgba(15,61,43,.45)}
 
 .band{background:var(--green);color:var(--white)}
 .band dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin:0;padding:26px 0}
@@ -101,6 +102,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:860px){
+  .hero>div:first-child{padding-top:0}
   .hero,.cols{grid-template-columns:1fr;gap:32px}
   .flyer{justify-self:center;max-width:340px}
   .grid{grid-template-columns:1fr}
