@@ -2,11 +2,21 @@
 // Route: /api/start-right   Storage: Netlify Blobs (store "start-right-2027")
 //
 // Netlify environment variables:
-//   START_RIGHT_ADMIN_KEY   password for /start-right/admin (falls back to FAIR_ADMIN_KEY if not set)
+//   START_RIGHT_ADMIN_KEY            password for /start-right/admin (falls back to FAIR_ADMIN_KEY if not set)
+//   START_RIGHT_PAYSTACK_PUBLIC_KEY  Paystack public key (pk_live_...) of the account that receives ticket money
+//   START_RIGHT_PAYSTACK_SECRET_KEY  Paystack secret key (sk_live_...) of the same account
+//
+// TICKETS: set the prices (GH₵) to switch on online payment. While adult is null, people register without paying.
+// Online payment only shows when the prices AND both Paystack keys are set.
 
 import { getStore } from "@netlify/blobs";
 
 export const config = { path: "/api/start-right" };
+
+const TICKETS = {
+  adult: null,   // e.g. 200  — price per adult ticket in GH₵
+  junior: null,  // e.g. 50   — price per child for the Junior Edition (0 = free)
+};
 
 const HEARD = ["Sunny 88.7 FM", "Sunny TV", "Facebook", "Instagram", "WhatsApp", "TikTok", "Church", "A friend", "Other"];
 
@@ -46,6 +56,28 @@ const num = (v, min, max) => Math.max(min, Math.min(max, parseInt(v, 10) || 0));
 const newRef = () => "SR-" + Math.random().toString(36).slice(2, 7).toUpperCase();
 const active = (r) => r.status !== "cancelled";
 
+// ---- payments (Paystack). Kept separate so another gateway can replace it.
+const paystackReady = () =>
+  TICKETS.adult != null && !!process.env.START_RIGHT_PAYSTACK_PUBLIC_KEY && !!process.env.START_RIGHT_PAYSTACK_SECRET_KEY;
+const priceOf = (r) =>
+  TICKETS.adult == null ? null : r.adults * TICKETS.adult + r.juniors * (TICKETS.junior || 0);
+const paidOf = (r) => (r.payments || []).reduce((n, p) => n + p.amount, 0);
+const amountOf = (r) => (r.amount != null ? r.amount : priceOf(r));
+const payEmail = (r) => r.email || r.phone.replace(/\D/g, "") + "@tickets.sunnygh.com";
+
+async function paystackVerify(reference) {
+  const res = await fetch("https://api.paystack.co/transaction/verify/" + encodeURIComponent(reference), {
+    headers: { Authorization: "Bearer " + process.env.START_RIGHT_PAYSTACK_SECRET_KEY },
+  });
+  return res.json();
+}
+
+function payInfo(r) {
+  const amount = amountOf(r), paid = paidOf(r);
+  return { ref: r.ref, name: r.name, adults: r.adults, juniors: r.juniors, status: r.status,
+    amount, paid, due: amount == null ? null : Math.max(0, amount - paid), email: payEmail(r) };
+}
+
 function isAdmin(req) {
   const key = process.env.START_RIGHT_ADMIN_KEY || process.env.FAIR_ADMIN_KEY;
   return key && req.headers.get("x-admin-key") === key;
@@ -57,6 +89,7 @@ function totals(list) {
     registrations: a.length,
     adults: a.reduce((n, r) => n + r.adults, 0),
     juniors: a.reduce((n, r) => n + r.juniors, 0),
+    collected: a.reduce((n, r) => n + paidOf(r), 0),
   };
 }
 
@@ -68,12 +101,17 @@ export default async (req) => {
     const action = url.searchParams.get("action") || "status";
     if (action === "status") {
       const settings = await readSettings(s);
-      return json({ open: settings.open !== false, heard: HEARD });
+      return json({
+        open: settings.open !== false, heard: HEARD,
+        tickets: TICKETS.adult == null ? null : TICKETS,
+        paystackKey: paystackReady() ? process.env.START_RIGHT_PAYSTACK_PUBLIC_KEY : null,
+      });
     }
     if (action === "list") {
       if (!isAdmin(req)) return json({ error: "Wrong admin key." }, 401);
       const [{ list }, settings] = await Promise.all([readList(s), readSettings(s)]);
-      return json({ open: settings.open !== false, totals: totals(list), registrations: list });
+      return json({ open: settings.open !== false, tickets: TICKETS, totals: totals(list),
+        registrations: list.map((r) => ({ ...r, amount: amountOf(r), paid: paidOf(r) })) });
     }
     return json({ error: "Unknown action" }, 400);
   }
@@ -106,20 +144,51 @@ export default async (req) => {
     const result = await mutate(s, (list) => {
       const dup = list.find((x) => active(x) && x.phone === r.phone);
       if (dup) return { error: `This phone number is already registered (ref ${dup.ref}). Call 054 522 3324 to change it.`, status: 409 };
-      const reg = { ...r, ref: newRef(), status: "registered", createdAt: new Date().toISOString() };
+      const reg = { ...r, ref: newRef(), status: "registered", amount: priceOf(r), payments: [], createdAt: new Date().toISOString() };
       list.push(reg);
       return { reg };
     });
     if (result.error) return json({ error: result.error }, result.status || 400);
-    const { ref, adults, juniors, name } = result.reg;
-    return json({ ok: true, ref, adults, juniors, name });
+    return json({ ok: true, ...payInfo(result.reg) });
+  }
+
+  // ---- find a registration to pay later (ref + phone)
+  if (body.action === "lookup") {
+    const { list } = await readList(s);
+    const phone = normPhone(body.phone), ref = clean(body.ref, 12).toUpperCase();
+    const r = list.find((x) => x.ref === ref && x.phone.replace(/\D/g, "").slice(-9) === phone.replace(/\D/g, "").slice(-9));
+    if (!r) return json({ error: "No registration matches that reference and phone number." }, 404);
+    if (r.status === "cancelled") return json({ error: "This registration was cancelled. Call 054 522 3324." }, 400);
+    return json({ ok: true, ...payInfo(r) });
+  }
+
+  // ---- confirm a Paystack payment
+  if (body.action === "verify") {
+    if (!paystackReady()) return json({ error: "Online payment is not open yet." }, 400);
+    const ref = clean(body.ref, 12), reference = clean(body.reference, 100);
+    const v = await paystackVerify(reference);
+    const d = v?.data;
+    if (!v?.status || d?.status !== "success") return json({ error: "Payment not confirmed by Paystack yet." }, 402);
+    if (d.currency !== "GHS" || d.metadata?.reg_ref !== ref) return json({ error: "This payment does not match the registration." }, 400);
+    const result = await mutate(s, (list) => {
+      const reg = list.find((x) => x.ref === ref);
+      if (!reg) return { error: "Registration not found.", status: 404 };
+      reg.payments = reg.payments || [];
+      if (reg.amount == null) reg.amount = priceOf(reg);
+      if (!reg.payments.some((p) => p.reference === reference))
+        reg.payments.push({ reference, amount: d.amount / 100, paidAt: d.paid_at, channel: d.channel });
+      if (reg.status !== "cancelled") reg.status = paidOf(reg) >= reg.amount ? "paid" : "part-paid";
+      return { reg };
+    });
+    if (result.error) return json({ error: result.error }, result.status || 400);
+    return json({ ok: true, ...payInfo(result.reg) });
   }
 
   // ---- admin
   if (!isAdmin(req)) return json({ error: "Wrong admin key." }, 401);
 
   if (body.action === "setStatus") {
-    const allowed = ["registered", "confirmed", "attended", "cancelled"];
+    const allowed = ["registered", "confirmed", "part-paid", "paid", "attended", "cancelled"];
     if (!allowed.includes(body.status)) return json({ error: "Bad status" }, 400);
     const result = await mutate(s, (list) => {
       const reg = list.find((x) => x.ref === body.ref);

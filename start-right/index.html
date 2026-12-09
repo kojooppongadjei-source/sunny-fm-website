@@ -87,6 +87,14 @@ input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0
 .done{display:none;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:34px;text-align:center}
 .done h3{font-family:var(--display);font-size:34px;color:var(--green);margin:0 0 10px}
 .done .ref{display:inline-block;font:700 26px var(--body);letter-spacing:.06em;background:var(--cream);border-radius:10px;padding:10px 20px;margin:12px 0 16px}
+.prices{display:none;background:var(--cream);border-radius:12px;padding:16px 20px;margin:0 0 18px;font-weight:600}
+.total{display:none;margin-top:16px;font-size:18px;font-weight:700;color:var(--green)}
+.paybox{margin:18px 0 6px}
+.paid{display:inline-block;background:#E4F0E7;color:var(--green);font-weight:700;border-radius:999px;padding:6px 16px}
+.later{display:none;margin-top:28px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.later h3{margin:0 0 6px;font-size:20px}
+.later .row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:12px}
+@media (max-width:860px){.later .row{grid-template-columns:1fr}}
 .closed{background:var(--cream);border-radius:12px;padding:18px 20px;font-weight:600;margin-bottom:18px;display:none}
 
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
@@ -146,6 +154,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
     <div>
       <div class="closed" id="closed">Registration is closed for now. Call or WhatsApp 054 522 3324.</div>
+      <div class="prices" id="prices"></div>
       <form id="form" novalidate>
         <div class="grid">
           <div class="full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
@@ -167,6 +176,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           </div>
           <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
+        <div class="total" id="total"></div>
         <button class="btn btn-primary submit" type="submit" id="submit">Register</button>
         <div class="msg" id="msg" role="alert"></div>
       </form>
@@ -175,10 +185,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>You're registered!</h3>
         <p id="doneText"></p>
         <div class="ref" id="ref"></div>
-        <p>Save this reference number. We'll be in touch with ticket and venue details. Keep listening to Sunny 88.7 FM.</p>
+        <div class="paybox" id="paybox"></div>
+        <p id="doneNote">Save this reference number. We'll be in touch with ticket and venue details. Keep listening to Sunny 88.7 FM.</p>
         <div class="btns" style="justify-content:center">
           <a class="btn btn-ghost" id="share" target="_blank" rel="noopener">Invite a friend on WhatsApp</a>
         </div>
+      </div>
+
+      <div class="later" id="later">
+        <h3>Already registered? Pay for your tickets</h3>
+        <p class="hint" style="margin:0">Enter your reference number (it starts with SR-) and the phone number you registered with.</p>
+        <div class="row">
+          <div><label for="lref">Reference</label><input id="lref" placeholder="SR-XXXXX" autocapitalize="characters"></div>
+          <div><label for="lphone">Phone number</label><input id="lphone" type="tel" inputmode="tel"></div>
+          <button class="btn btn-primary" type="button" id="lgo">Find my registration</button>
+        </div>
+        <div class="msg" id="lmsg" role="alert"></div>
+        <div id="lres"></div>
       </div>
     </div>
   </div>
@@ -202,10 +225,90 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   for (var i = 0; i <= 20; i++) adults.add(new Option(String(i), i, i === 1, i === 1));
   for (var j = 0; j <= 10; j++) juniors.add(new Option(String(j), j));
 
+  var T = null, PK = null;
+  function cedi(n){ return 'GH\u20b5' + Number(n).toLocaleString('en-GH', { maximumFractionDigits: 2 }); }
+  function priceOf(a, j){ return T ? a * T.adult + j * (T.junior || 0) : null; }
+  function showTotal(){
+    var t = priceOf(Number(adults.value), Number(juniors.value)), el = document.getElementById('total');
+    if (t == null || !PK) { el.style.display = 'none'; return; }
+    el.style.display = 'block'; el.textContent = 'Total: ' + cedi(t);
+  }
+  adults.onchange = juniors.onchange = showTotal;
+
   fetch(API + '?action=status').then(function(r){ return r.json(); }).then(function(d){
     (d.heard || []).forEach(function(h){ heard.add(new Option(h, h)); });
     if (d.open === false) { document.getElementById('closed').style.display = 'block'; btn.disabled = true; }
+    T = d.tickets; PK = d.paystackKey;
+    if (T && PK) {
+      var pr = document.getElementById('prices');
+      pr.style.display = 'block';
+      pr.textContent = 'Tickets: ' + cedi(T.adult) + ' per adult' + (T.junior ? ' \u00b7 ' + cedi(T.junior) + ' per child (Junior Edition)' : ' \u00b7 Junior Edition free');
+      btn.textContent = 'Register and pay';
+      document.getElementById('later').style.display = 'block';
+      showTotal();
+    }
   }).catch(function(){});
+
+  // ---- Paystack (kept separate so another gateway can replace it)
+  var psLoaded = null;
+  function loadPaystack(){
+    if (psLoaded) return psLoaded;
+    psLoaded = new Promise(function(ok, fail){
+      var sc = document.createElement('script'); sc.src = 'https://js.paystack.co/v1/inline.js';
+      sc.onload = ok; sc.onerror = function(){ psLoaded = null; fail(new Error('Could not load Paystack. Check your connection and try again.')); };
+      document.head.appendChild(sc);
+    });
+    return psLoaded;
+  }
+  function pay(info, box){
+    box.querySelector('.msg') && (box.querySelector('.msg').textContent = '');
+    loadPaystack().then(function(){
+      PaystackPop.setup({
+        key: PK, email: info.email, amount: Math.round(info.due * 100), currency: 'GHS',
+        ref: info.ref + '-' + Date.now().toString(36).toUpperCase(),
+        metadata: { reg_ref: info.ref, custom_fields: [{ display_name: 'Registration', variable_name: 'reg_ref', value: info.ref }, { display_name: 'Name', variable_name: 'name', value: info.name }] },
+        callback: function(resp){
+          box.innerHTML = '<p>Confirming your payment\u2026</p>';
+          fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'verify', ref: info.ref, reference: resp.reference }) })
+            .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+            .then(function(res){
+              if (!res.ok) throw new Error(res.j.error || 'We could not confirm the payment yet.');
+              renderPay(res.j, box);
+              if (window.gtag) gtag('event', 'purchase', { transaction_id: resp.reference, value: res.j.paid, currency: 'GHS', items: [{ item_name: 'Start Right 2027 tickets' }] });
+            })
+            .catch(function(err){ box.innerHTML = '<p class="msg">' + err.message + ' If money left your account, call 054 522 3324 with your reference ' + info.ref + '.</p>'; });
+        },
+        onClose: function(){}
+      }).openIframe();
+    }).catch(function(err){ box.innerHTML = '<p class="msg">' + err.message + '</p>'; });
+  }
+  function renderPay(info, box){
+    box.innerHTML = '';
+    if (!PK || info.amount == null) return;
+    if (info.due <= 0) { box.innerHTML = '<span class="paid">Paid in full: ' + cedi(info.paid) + '</span><p>Your tickets are confirmed. Show your reference ' + info.ref + ' at the entrance.</p>'; return; }
+    var b = document.createElement('button');
+    b.className = 'btn btn-primary'; b.type = 'button';
+    b.textContent = 'Pay ' + cedi(info.due) + ' now';
+    b.onclick = function(){ pay(info, box); };
+    box.appendChild(b);
+    var m = document.createElement('div'); m.className = 'msg'; box.appendChild(m);
+    var n = document.createElement('p'); n.className = 'hint';
+    n.textContent = 'Mobile Money or card, through Paystack. You can also pay later from this page with your reference and phone number.';
+    box.appendChild(n);
+  }
+
+  document.getElementById('lgo').onclick = function(){
+    var lmsg = document.getElementById('lmsg'), lres = document.getElementById('lres');
+    lmsg.textContent = ''; lres.innerHTML = '';
+    fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'lookup', ref: document.getElementById('lref').value, phone: document.getElementById('lphone').value }) })
+      .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        if (!res.ok) throw new Error(res.j.error || 'Not found.');
+        var p = document.createElement('p'); p.textContent = res.j.name + ': ' + res.j.adults + ' adult(s), ' + res.j.juniors + ' child(ren).';
+        var box = document.createElement('div'); lres.appendChild(p); lres.appendChild(box); renderPay(res.j, box);
+      })
+      .catch(function(err){ lmsg.textContent = err.message; });
+  };
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -225,12 +328,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         if (j.juniors) parts.push(j.juniors + (j.juniors === 1 ? ' child' : ' children') + ' for Junior Edition');
         document.getElementById('doneText').textContent = 'Thank you' + (j.name ? ', ' + j.name.split(' ')[0] : '') + '. Your place for ' + parts.join(' and ') + ' is reserved. Your reference:';
         document.getElementById('ref').textContent = j.ref;
+        renderPay(j, document.getElementById('paybox'));
+        if (PK && j.due > 0) document.getElementById('doneNote').textContent = 'Save this reference number. Your place is held; pay now to confirm your tickets.';
         document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent('I just registered for the Start Right Conference 2027 with Sunny 88.7 FM, Saturday 30 January, 9am, Accra. Register here: https://sunnygh.com/start-right/');
         form.style.display = 'none';
         var done = document.getElementById('done'); done.style.display = 'block'; done.focus();
         if (window.gtag) gtag('event', 'start_right_register', { adults: j.adults, juniors: j.juniors });
       })
-      .catch(function(err){ msg.textContent = err.message; btn.disabled = false; btn.textContent = 'Register'; });
+      .catch(function(err){ msg.textContent = err.message; btn.disabled = false; btn.textContent = PK ? 'Register and pay' : 'Register'; });
   });
 })();
 </script>
