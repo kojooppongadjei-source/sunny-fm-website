@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "title": "I Still Believe in Christmas",
+    "artist": "Anne Wilson",
+    "src": "/assets/christmas/songs/i-still-believe-in-christmas.mp3"
+  },
+  {
+    "title": "Away in a Manger (Live)",
+    "artist": "Tommee Profitt ft. Danny Gokey & Vanessa Campagna",
+    "src": "/assets/christmas/songs/away-in-a-manger.mp3"
+  },
+  {
+    "title": "Mary, Did You Know?",
+    "artist": "The Braxtons",
+    "src": "/assets/christmas/songs/mary-did-you-know.mp3"
+  },
+  {
+    "title": "O Come All Ye Faithful",
+    "artist": "Ben Fuller",
+    "src": "/assets/christmas/songs/o-come-all-ye-faithful.mp3"
+  },
+  {
+    "title": "The Greatest Gift",
+    "artist": "Andrea, Matteo & Virginia Bocelli",
+    "src": "/assets/christmas/songs/the-greatest-gift.mp3"
+  },
+  {
+    "title": "Home for Christmas",
+    "artist": "Marvin Sapp ft. Joe",
+    "src": "/assets/christmas/songs/home-for-christmas.mp3"
+  },
+  {
+    "title": "We Need Christmas",
+    "artist": "Matthew West",
+    "src": "/assets/christmas/songs/we-need-christmas.mp3"
+  },
+  {
+    "title": "Merry Christmas, Happy Holidays",
+    "artist": "Tauren Wells",
+    "src": "/assets/christmas/songs/merry-christmas-happy-holidays.mp3"
+  },
+  {
+    "title": "Behold",
+    "artist": "Christmas worship",
+    "src": "/assets/christmas/songs/behold.mp3"
+  }
+]
