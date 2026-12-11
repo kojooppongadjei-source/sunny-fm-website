@@ -1645,6 +1645,8 @@ const YOUR_DAY_PHOTOS = [
   [/andy yawson/i, '/assets/uploads/pastor-andy-yawson.jpg.jpg'],
   [/eastwood anaba/i, '/assets/uploads/rev-eastwood-anaba.jpg.jpg'],
   [/tackie yarboi/i, '/assets/uploads/bishop-tackie-yarboi.jpg.jpg'],
+  [/naasei|opoku sarkodie|potters hour/i, '/assets/uploads/nana-sei-opoku-sarkodie.jpg', '64% 12%'],
+  [/kakra baiden|air power/i, '/assets/uploads/kakra-baiden.png', '50% 18%'],
 ];
 
 function latestChartNumberOne() {
@@ -1679,7 +1681,7 @@ function injectYourDay() {
   const sched = FOOTER_PLAYER.match(/var DAYS=(\[[\s\S]*?\n\]);/);
   const scheduleJs = sched ? sched[1] : '[]';
   const no1 = latestChartNumberOne();
-  const photosJs = '[' + YOUR_DAY_PHOTOS.map(([re, src]) => `[${re.toString()},${JSON.stringify(src)}]`).join(',') + ']';
+  const photosJs = '[' + YOUR_DAY_PHOTOS.map(([re, src, pos]) => `[${re.toString()},${JSON.stringify(src)},${JSON.stringify(pos || 'center 20%')}]`).join(',') + ']';
 
   const sponsorHtml = YOUR_DAY_SPONSOR
     ? `<a class="yd-sponsor" href="${escapeHtml(YOUR_DAY_SPONSOR.url || '#')}" target="_blank" rel="noopener sponsored">Brought to you by ${YOUR_DAY_SPONSOR.logo ? `<img src="${escapeHtml(YOUR_DAY_SPONSOR.logo)}" alt="${escapeHtml(YOUR_DAY_SPONSOR.name)}">` : `<b>${escapeHtml(YOUR_DAY_SPONSOR.name)}</b>`}</a>`
@@ -1785,7 +1787,7 @@ a.yd-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08
   var PHOTOS=${photosJs};
   function mins(t){var p=t.split(':');return (+p[0])*60+(+p[1]);}
   function fmt(t){var h=+t.split(':')[0],m=t.split(':')[1];var ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m+' '+ap;}
-  function photo(s){for(var i=0;i<PHOTOS.length;i++){if(PHOTOS[i][0].test(s.p+' '+s.s))return PHOTOS[i][1];}return '/assets/sunny-fm-logo.png';}
+  function photo(s){for(var i=0;i<PHOTOS.length;i++){if(PHOTOS[i][0].test(s.p+' '+s.s))return PHOTOS[i];}return [null,'/assets/sunny-fm-logo.png','center'];}
   function update(){
     try{
       // Ghana time is UTC+0 all year, so listeners abroad see the Accra schedule correctly
@@ -1798,7 +1800,7 @@ a.yd-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08
       var c=list[cur];if(!c)return;
       document.getElementById('yd-now').textContent=c.p;
       document.getElementById('yd-now-sub').textContent=c.s;
-      var ph=document.getElementById('yd-photo');var src=photo(c);if(ph.getAttribute('src')!==src){ph.src=src;}ph.classList.toggle('is-logo',/sunny-fm-logo/.test(src));ph.alt=c.p;
+      var ph=document.getElementById('yd-photo');var pm=photo(c),src=pm[1];ph.style.objectPosition=pm[2];if(ph.getAttribute('src')!==src){ph.src=src;}ph.classList.toggle('is-logo',/sunny-fm-logo/.test(src));ph.alt=c.p;
       var nx=list.slice(cur+1,cur+3).map(function(s){return '<div class="yd-next-row"><b>'+fmt(s.t)+'</b><span>'+s.p.replace(/</g,'&lt;')+'</span></div>';}).join('');
       document.getElementById('yd-next').innerHTML=nx?'<div class="yd-eyebrow" style="color:rgba(255,255,255,.55);margin-bottom:4px;">Up next</div>'+nx:'';
     }catch(e){}
