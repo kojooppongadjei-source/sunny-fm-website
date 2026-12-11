@@ -1638,7 +1638,7 @@ const YOUR_DAY_SPONSOR = null;
 
 // Programme name keyword -> presenter photo
 const YOUR_DAY_PHOTOS = [
-  [/morning drive/i, '/assets/jennifer-danquah.jpg'],
+  [/morning drive/i, '/assets/jennifer-danquah.jpg|/assets/agyemang-oppong-peprah.jpg', 'center 6%|center 25%'],
   [/sunset drive/i, '/assets/vickie-amoah.jpg'],
   [/sam owusu/i, '/assets/uploads/dr-sam-owusu.jpg'],
   [/oyedepo/i, '/assets/uploads/bishop-david-oyedepo.jpg.jpg'],
@@ -1731,6 +1731,8 @@ a.yd-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08
 .yd-host{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
 .yd-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #f0c14b;flex-shrink:0;background:#fff;}
 .yd-photo.is-logo{object-fit:contain;padding:6px;}
+.yd-photos{display:flex;flex-shrink:0;}
+.yd-photos .yd-photo+.yd-photo{margin-left:-18px;}
 .yd-next{margin-top:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;}
 .yd-next-row{display:flex;gap:12px;font-size:13.5px;padding:4px 0;color:rgba(255,255,255,.85);}
 .yd-next-row b{color:#f0c14b;font-weight:700;min-width:62px;}
@@ -1755,7 +1757,7 @@ a.yd-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08
         <div class="yd-body">
           <div class="yd-eyebrow"><span class="yd-dot"></span>On air now</div>
           <div class="yd-host">
-            <img class="yd-photo is-logo" id="yd-photo" src="/assets/sunny-fm-logo.png" alt="" width="64" height="64">
+            <div class="yd-photos" id="yd-photos"><img class="yd-photo is-logo" src="/assets/sunny-fm-logo.png" alt="" width="64" height="64"></div>
             <div>
               <div class="yd-title" id="yd-now">Sunny 88.7 FM</div>
               <div class="yd-sub" id="yd-now-sub">Positive Soul Music</div>
@@ -1800,7 +1802,7 @@ a.yd-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08
       var c=list[cur];if(!c)return;
       document.getElementById('yd-now').textContent=c.p;
       document.getElementById('yd-now-sub').textContent=c.s;
-      var ph=document.getElementById('yd-photo');var pm=photo(c),src=pm[1];ph.style.objectPosition=pm[2];if(ph.getAttribute('src')!==src){ph.src=src;}ph.classList.toggle('is-logo',/sunny-fm-logo/.test(src));ph.alt=c.p;
+      var pm=photo(c),srcs=pm[1].split('|'),pos=pm[2].split('|'),key=pm[1];var box=document.getElementById('yd-photos');if(box.getAttribute('data-key')!==key){box.setAttribute('data-key',key);box.innerHTML=srcs.map(function(u,k){var logo=/sunny-fm-logo/.test(u);return '<img class="yd-photo'+(logo?' is-logo':'')+'" src="'+u+'" alt="" width="64" height="64" style="object-position:'+(pos[k]||pos[0]||'center 20%')+'">';}).join('');}box.setAttribute('aria-label',c.s);
       var nx=list.slice(cur+1,cur+3).map(function(s){return '<div class="yd-next-row"><b>'+fmt(s.t)+'</b><span>'+s.p.replace(/</g,'&lt;')+'</span></div>';}).join('');
       document.getElementById('yd-next').innerHTML=nx?'<div class="yd-eyebrow" style="color:rgba(255,255,255,.55);margin-bottom:4px;">Up next</div>'+nx:'';
     }catch(e){}
