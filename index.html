@@ -422,6 +422,8 @@ footer{background:#1a1212;color:rgba(255,255,255,.6);padding:40px 4% 90px;}
 
 
 
+
+
 <!-- SISTER STATION -->
 <div class="section">
   <div class="section-inner">
@@ -555,6 +557,256 @@ footer{background:#1a1212;color:rgba(255,255,255,.6);padding:40px 4% 90px;}
   </div>
 </div>
 
+<!-- YOUR DAY -->
+<style>
+.yd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.yd-card{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--rose-dark);transition:transform .2s,box-shadow .2s;}
+a.yd-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08);}
+.yd-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;}
+.yd-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:8px;}
+.yd-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;line-height:1.25;margin-bottom:4px;}
+.yd-sub{font-size:14px;color:#6b6b6b;font-weight:400;}
+.yd-actions{margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap;}
+.yd-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;border:none;font-family:inherit;}
+.yd-btn-gold{background:var(--gold);color:#fff;}
+.yd-btn-gold:hover{background:var(--gold-dark);}
+.yd-small{font-size:13px;color:#777;margin-top:12px;}
+.yd-link{color:var(--gold-dark);font-weight:700;text-decoration:underline;cursor:pointer;}
+.yd-onair{background:linear-gradient(160deg,#1f1a12,#2c2c2c);color:#fff;border:none;}
+.yd-onair .yd-eyebrow{color:#f0c14b;display:flex;align-items:center;gap:8px;}
+.yd-onair .yd-sub{color:rgba(255,255,255,.7);}
+.yd-dot{width:8px;height:8px;border-radius:50%;background:#e53935;box-shadow:0 0 0 0 rgba(229,57,53,.6);animation:ydPulse 1.6s infinite;}
+@keyframes ydPulse{70%{box-shadow:0 0 0 8px rgba(229,57,53,0);}100%{box-shadow:0 0 0 0 rgba(229,57,53,0);}}
+.yd-host{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.yd-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #f0c14b;flex-shrink:0;background:#fff;}
+.yd-photo.is-logo{object-fit:contain;padding:6px;}
+.yd-next{margin-top:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;}
+.yd-next-row{display:flex;gap:12px;font-size:13.5px;padding:4px 0;color:rgba(255,255,255,.85);}
+.yd-next-row b{color:#f0c14b;font-weight:700;min-width:62px;}
+.yd-chart-img{width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;display:block;background:#0b1d3a;}
+.yd-pray{background:var(--gold-light);border-color:#f1e2bd;}
+.yd-pray-icon{font-size:38px;line-height:1;margin-bottom:12px;}
+.yd-pray p{font-size:14.5px;color:#555;font-weight:400;margin-top:6px;}
+.yd-sponsor{font-size:12.5px;color:#888;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+.yd-sponsor img{height:26px;width:auto;}
+.yd-sponsor b{color:var(--ink);}
+.yd-sponsor-open{color:var(--gold-dark);font-weight:700;}
+@media(max-width:900px){.yd-grid{grid-template-columns:1fr;}}
+</style>
+<div class="section" id="your-day">
+  <div class="section-inner">
+    <div class="section-hdr">
+      <div class="section-title">Your Day with Sunny</div>
+      <a class="yd-sponsor yd-sponsor-open" href="/advertise/">Sponsor this section →</a>
+    </div>
+    <div class="yd-grid">
+      <div class="yd-card yd-onair">
+        <div class="yd-body">
+          <div class="yd-eyebrow"><span class="yd-dot"></span>On air now</div>
+          <div class="yd-host">
+            <img class="yd-photo is-logo" id="yd-photo" src="/assets/sunny-fm-logo.png" alt="" width="64" height="64">
+            <div>
+              <div class="yd-title" id="yd-now">Sunny 88.7 FM</div>
+              <div class="yd-sub" id="yd-now-sub">Positive Soul Music</div>
+            </div>
+          </div>
+          <div class="yd-next" id="yd-next"></div>
+          <div class="yd-actions">
+            <a class="yd-btn yd-btn-gold" href="/listen-live/" onclick="if(window.sfpToggle){window.sfpToggle();return false;}">▶ Listen Live</a>
+            <a class="yd-btn" href="/listen-live/" style="background:rgba(255,255,255,.1);color:#fff;">Full schedule</a>
+          </div>
+        </div>
+      </div>
+      
+      <a class="yd-card yd-chart" href="/gospel-countdown/top-10-gospel-countdown-week-ending-december-5-2026/">
+        <img class="yd-chart-img" src="/assets/uploads/sunny-gospel-top-10-cover.jpg" alt="Top 10 Gospel Countdown cover" loading="lazy" width="640" height="360">
+        <div class="yd-body">
+          <div class="yd-eyebrow">🏆 This week's No. 1</div>
+          <div class="yd-title">Great Change (Nsesaeɛ Kɛseɛ)</div>
+          <div class="yd-sub">Piesie Esther</div>
+          <div class="yd-actions">
+            <span class="yd-btn yd-btn-gold">See the full Top 10 →</span>
+          </div>
+          <div class="yd-small">Want a song played? <span class="yd-link" onclick="event.preventDefault();location.href='/shoutout/';">Send a request</span></div>
+        </div>
+      </a>
+      <a class="yd-card yd-pray" href="/pray/">
+        <div class="yd-body">
+          <div class="yd-pray-icon">🙏</div>
+          <div class="yd-eyebrow">Need prayer?</div>
+          <div class="yd-title">You're not carrying this alone</div>
+          <p>Send us your prayer request. We pray over listeners' requests live on air every morning.</p>
+          <div class="yd-actions"><span class="yd-btn yd-btn-gold">Send a prayer request →</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var DAYS=[
+  // SUNDAY [0]
+  {slots:[
+    {t:'06:00',p:"The Lord's Garden",s:'Sunny FM 88.7'},
+    {t:'07:30',p:'Sunday Gospel Café',s:'Sunny FM 88.7'},
+    {t:'10:00',p:'Praise Live',s:'Sunny FM 88.7'},
+    {t:'15:30',p:'Salt & Light',s:'Sunny FM 88.7'},
+    {t:'00:00',p:'Alpha Hour',s:'Sunny FM 88.7 · Overnight'},
+    {t:'02:30',p:'Praise Life',s:'Sunny FM 88.7'}
+  ]},
+  // MONDAY [1]
+  {slots:[
+    {t:'04:00',p:'Morning Devotion',s:'Sunny FM 88.7'},
+    {t:'05:30',p:'Apostle Ayiku',s:'Love Community Chapel'},
+    {t:'06:00',p:'Bishop James Saah',s:'Sunny FM 88.7'},
+    {t:'06:15',p:'Daily Solution',s:'Osborn Nanjo'},
+    {t:'06:30',p:'Inspirational Morning Drive',s:'Jennifer & Agyemang · Sunny FM 88.7'},
+    {t:'10:00',p:'Dr. Sam Owusu',s:'Calvary Worship Centre'},
+    {t:'10:30',p:'Bishop David Oyedepo',s:'Winners International'},
+    {t:'11:00',p:'Pastor Andy Yawson',s:'KICC Ghana'},
+    {t:'11:30',p:'Rev. Eastwood Anaba',s:'Fountain Gate'},
+    {t:'12:00',p:'PSF Drive',s:'Positive Soul Food · Sunny FM 88.7'},
+    {t:'14:05',p:'Bishop Osei Tutu',s:'Breakthrough Broadcast'},
+    {t:'14:15',p:'Kakra Baiden',s:'Air Power'},
+    {t:'14:30',p:'Bishop N.A. Tackie Yarboi',s:'Voice of Victory'},
+    {t:'15:00',p:'Bishop George Adjeman',s:'Life Matters'},
+    {t:'15:30',p:'Prophet Naasei Opoku Sarkodie',s:'Potters Hour'},
+    {t:'16:00',p:'Pastor E.A. Adeboye',s:'RCCG'},
+    {t:'16:30',p:'Sunset Drive',s:'Baaba & Vickie · Sunny FM 88.7'},
+    {t:'20:00',p:'Oasis of Salvation',s:'Sunny FM 88.7'},
+    {t:'22:30',p:'Dana Carson Min',s:'Sunny FM 88.7'},
+    {t:'00:00',p:'Alpha Hour',s:'Sunny FM 88.7 · Overnight'},
+    {t:'01:30',p:'Music',s:'Sunny FM 88.7'}
+  ]},
+  // TUESDAY [2]
+  {slots:[
+    {t:'03:00',p:'Daily Devotion',s:'Sunny FM 88.7'},
+    {t:'06:00',p:'Bishop James Saah',s:'Sunny FM 88.7'},
+    {t:'06:15',p:'Daily Solution',s:'Osborn Nanjo'},
+    {t:'06:30',p:'Inspirational Morning Drive',s:'Jennifer & Agyemang · Sunny FM 88.7'},
+    {t:'10:00',p:'Dr. Sam Owusu',s:'Calvary Worship Centre'},
+    {t:'10:30',p:'Bishop David Oyedepo',s:'Winners International'},
+    {t:'11:00',p:'Pastor Andy Yawson',s:'KICC Ghana'},
+    {t:'11:30',p:'Rev. Eastwood Anaba',s:'Fountain Gate'},
+    {t:'12:00',p:'PSF Drive',s:'Positive Soul Food · Sunny FM 88.7'},
+    {t:'14:05',p:'Bishop Osei Tutu',s:'Breakthrough Broadcast'},
+    {t:'14:15',p:'Kakra Baiden',s:'Air Power'},
+    {t:'14:30',p:'Bishop N.A. Tackie Yarboi',s:'Voice of Victory'},
+    {t:'15:00',p:'Bishop George Adjeman',s:'Life Matters'},
+    {t:'15:30',p:'Prophet Naasei Opoku Sarkodie',s:'Potters Hour'},
+    {t:'16:00',p:'Pastor E.A. Adeboye',s:'RCCG'},
+    {t:'16:30',p:'Sunset Drive',s:'Baaba & Vickie · Sunny FM 88.7'},
+    {t:'19:00',p:'Overdrive',s:'Sunny FM 88.7'},
+    {t:'20:00',p:'Effortless Change',s:'Sunny FM 88.7'},
+    {t:'23:30',p:'Dana Carson Min',s:'Sunny FM 88.7'},
+    {t:'01:00',p:'Alpha Hour',s:'Sunny FM 88.7 · Overnight'},
+    {t:'02:30',p:'Praise Life',s:'Sunny FM 88.7'}
+  ]},
+  {slots:[
+    {t:'06:00',p:'Bishop James Saah',s:'Sunny FM 88.7'},
+    {t:'06:15',p:'Daily Solution',s:'Osborn Nanjo'},
+    {t:'06:30',p:'Inspirational Morning Drive',s:'Jennifer & Agyemang · Sunny FM 88.7'},
+    {t:'10:00',p:'Dr. Sam Owusu',s:'Calvary Worship Centre'},
+    {t:'10:30',p:'Bishop David Oyedepo',s:'Winners International'},
+    {t:'11:00',p:'Pastor Andy Yawson',s:'KICC Ghana'},
+    {t:'11:30',p:'Rev. Eastwood Anaba',s:'Fountain Gate'},
+    {t:'12:00',p:'PSF Drive',s:'Positive Soul Food · Sunny FM 88.7'},
+    {t:'14:05',p:'Bishop Osei Tutu',s:'Breakthrough Broadcast'},
+    {t:'14:15',p:'Kakra Baiden',s:'Air Power'},
+    {t:'14:30',p:'Bishop N.A. Tackie Yarboi',s:'Voice of Victory'},
+    {t:'15:00',p:'Bishop George Adjeman',s:'Life Matters'},
+    {t:'15:30',p:'Prophet Naasei Opoku Sarkodie',s:'Potters Hour'},
+    {t:'16:00',p:'Pastor E.A. Adeboye',s:'RCCG'},
+    {t:'16:30',p:'Sunset Drive',s:'Baaba & Vickie · Sunny FM 88.7'},
+    {t:'19:00',p:'Overdrive',s:'Sunny FM 88.7'},
+    {t:'20:15',p:'Looking Up to Jesus',s:'Sunny FM 88.7'},
+    {t:'21:00',p:'Meditation of the Psalms',s:'Sunny FM 88.7'},
+    {t:'00:30',p:'Alpha Hour',s:'Sunny FM 88.7 · Overnight'}
+  ]},
+  {slots:[
+    {t:'05:30',p:'Anchor of Love',s:'Sunny FM 88.7'},
+    {t:'06:00',p:'Bishop James Saah',s:'Sunny FM 88.7'},
+    {t:'06:15',p:'Daily Solution',s:'Osborn Nanjo'},
+    {t:'06:30',p:'Inspirational Morning Drive',s:'Jennifer & Agyemang · Sunny FM 88.7'},
+    {t:'10:00',p:'Dr. Sam Owusu',s:'Calvary Worship Centre'},
+    {t:'10:30',p:'Bishop David Oyedepo',s:'Winners International'},
+    {t:'11:00',p:'Pastor Andy Yawson',s:'KICC Ghana'},
+    {t:'11:30',p:'Rev. Eastwood Anaba',s:'Fountain Gate'},
+    {t:'12:00',p:'PSF Drive',s:'Positive Soul Food · Sunny FM 88.7'},
+    {t:'14:05',p:'Bishop Osei Tutu',s:'Breakthrough Broadcast'},
+    {t:'14:15',p:'Kakra Baiden',s:'Air Power'},
+    {t:'14:30',p:'Faith School',s:'Sunny FM 88.7'},
+    {t:'15:00',p:'Bishop George Adjeman',s:'Life Matters'},
+    {t:'15:30',p:'Prophet Naasei Opoku Sarkodie',s:'Potters Hour'},
+    {t:'16:00',p:'Bishop James Nanjo',s:'Kings Connect'},
+    {t:'16:30',p:'Sunset Drive',s:'Baaba & Vickie · Sunny FM 88.7'},
+    {t:'20:30',p:'Bible Today',s:'Sunny FM 88.7'},
+    {t:'21:00',p:'Mount Horeb',s:'Sunny FM 88.7'},
+    {t:'00:30',p:'Alpha Hour',s:'Sunny FM 88.7 · Overnight'},
+    {t:'02:30',p:'Praise Life',s:'Sunny FM 88.7'}
+  ]},
+  {slots:[
+    {t:'06:30',p:'Inspirational Morning Drive',s:'Jennifer & Agyemang · Sunny FM 88.7'},
+    {t:'10:00',p:'Dr. Sam Owusu',s:'Calvary Worship Centre'},
+    {t:'10:30',p:'Bishop David Oyedepo',s:'Winners International'},
+    {t:'11:00',p:'Pastor Andy Yawson',s:'KICC Ghana'},
+    {t:'11:30',p:'Rev. Eastwood Anaba',s:'Fountain Gate'},
+    {t:'12:00',p:'PSF Drive',s:'Positive Soul Food · Sunny FM 88.7'},
+    {t:'14:05',p:'Bishop Osei Tutu',s:'Breakthrough Broadcast'},
+    {t:'14:15',p:'Kakra Baiden',s:'Air Power'},
+    {t:'15:00',p:'Bishop George Adjeman',s:'Life Matters'},
+    {t:'15:30',p:'Prophet Naasei Opoku Sarkodie',s:'Potters Hour'},
+    {t:'16:00',p:'Bishop James Nanjo',s:'Kings Connect'},
+    {t:'16:30',p:'Sunset Drive',s:'Baaba & Vickie · Sunny FM 88.7'},
+    {t:'19:30',p:'Family Renaissance Broadcast',s:'Sunny FM 88.7'},
+    {t:'21:00',p:'Shine Forth Prayer Time',s:'Sunny FM 88.7'},
+    {t:'00:30',p:'Alpha Hour',s:'Sunny FM 88.7 · Overnight'},
+    {t:'02:30',p:'Praise Life',s:'Sunny FM 88.7'}
+  ]},
+  {slots:[
+    {t:'03:00',p:'Prevailing Hour',s:'Sunny FM 88.7'},
+    {t:'04:00',p:'Aglow',s:'Sunny FM 88.7'},
+    {t:'05:00',p:'Music',s:'Sunny FM 88.7'},
+    {t:'07:00',p:'Focus on Family',s:'Sunny FM 88.7'},
+    {t:'12:00',p:'Sunny TCA Gospel Countdown',s:'Sunny FM 88.7'},
+    {t:'13:00',p:'TWB',s:'Vickie · Sunny FM 88.7'},
+    {t:'16:30',p:'Sunset Drive',s:'Baaba & Vickie · Sunny FM 88.7'},
+    {t:'23:00',p:'Music',s:'Sunny FM 88.7'}
+  ]},
+  {slots:[
+    {t:'06:00',p:"The Lord's Garden",s:'Sunny FM 88.7'},
+    {t:'07:30',p:'Sunday Gospel Café',s:'Sunny FM 88.7'},
+    {t:'10:00',p:'Praise Live',s:'Sunny FM 88.7'},
+    {t:'15:30',p:'Salt & Light',s:'Sunny FM 88.7'},
+    {t:'00:00',p:'Alpha Hour',s:'Sunny FM 88.7 · Overnight'},
+    {t:'02:30',p:'Praise Life',s:'Sunny FM 88.7'}
+  ]}
+];
+  var PHOTOS=[[/morning drive/i,"/assets/jennifer-danquah.jpg"],[/sunset drive/i,"/assets/vickie-amoah.jpg"],[/sam owusu/i,"/assets/uploads/dr-sam-owusu.jpg"],[/oyedepo/i,"/assets/uploads/bishop-david-oyedepo.jpg.jpg"],[/andy yawson/i,"/assets/uploads/pastor-andy-yawson.jpg.jpg"],[/eastwood anaba/i,"/assets/uploads/rev-eastwood-anaba.jpg.jpg"],[/tackie yarboi/i,"/assets/uploads/bishop-tackie-yarboi.jpg.jpg"]];
+  function mins(t){var p=t.split(':');return (+p[0])*60+(+p[1]);}
+  function fmt(t){var h=+t.split(':')[0],m=t.split(':')[1];var ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m+' '+ap;}
+  function photo(s){for(var i=0;i<PHOTOS.length;i++){if(PHOTOS[i][0].test(s.p+' '+s.s))return PHOTOS[i][1];}return '/assets/sunny-fm-logo.png';}
+  function update(){
+    try{
+      // Ghana time is UTC+0 all year, so listeners abroad see the Accra schedule correctly
+      var n=new Date(),day=n.getUTCDay(),now=n.getUTCHours()*60+n.getUTCMinutes();
+      var list=[];
+      [0,1].forEach(function(off){var d=DAYS[(day+off)%7];if(!d)return;d.slots.slice().sort(function(a,b){return mins(a.t)-mins(b.t);}).forEach(function(s){list.push({t:s.t,p:s.p,s:s.s,m:mins(s.t)+off*1440});});});
+      var prev=DAYS[(day+6)%7];
+      if(prev&&prev.slots.length){var last=prev.slots.slice().sort(function(a,b){return mins(a.t)-mins(b.t);}).pop();list.unshift({t:last.t,p:last.p,s:last.s,m:mins(last.t)-1440});}
+      var cur=0;for(var i=0;i<list.length;i++){if(list[i].m<=now)cur=i;}
+      var c=list[cur];if(!c)return;
+      document.getElementById('yd-now').textContent=c.p;
+      document.getElementById('yd-now-sub').textContent=c.s;
+      var ph=document.getElementById('yd-photo');var src=photo(c);if(ph.getAttribute('src')!==src){ph.src=src;}ph.classList.toggle('is-logo',/sunny-fm-logo/.test(src));ph.alt=c.p;
+      var nx=list.slice(cur+1,cur+3).map(function(s){return '<div class="yd-next-row"><b>'+fmt(s.t)+'</b><span>'+s.p.replace(/</g,'&lt;')+'</span></div>';}).join('');
+      document.getElementById('yd-next').innerHTML=nx?'<div class="yd-eyebrow" style="color:rgba(255,255,255,.55);margin-bottom:4px;">Up next</div>'+nx:'';
+    }catch(e){}
+  }
+  update();setInterval(update,60000);
+})();
+</script>
+<!-- END YOUR DAY -->
 <!-- CCC&B PROMO -->
 <style>
 .cccb-band{padding:28px 4%;background:#fff;border-top:1px solid var(--rose-dark);border-bottom:1px solid var(--rose-dark);}
@@ -774,6 +1026,8 @@ setTimeout(function(){im.src=B+x[0];im.alt='Brand-new '+x[1]+' at Transqu Ghana'
     </div>
   </div>
   <div class="footer-bottom">© 2026 Sunny 88.7 FM · All Rights Reserved</div>
+
+
 
 
 

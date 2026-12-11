@@ -1626,6 +1626,193 @@ function injectStarcomFooterLine() {
   console.log(`Added Starcom Group sister-station line to ${count} footer(s).`);
 }
 
+// ── "YOUR DAY WITH SUNNY" homepage block ──────────────────────────────────
+// Replaces the old Lifestyle Shows block. Three cards that update themselves:
+//   1. On Air Now / Up Next  — from the schedule in _includes/footer-player.html
+//   2. This Week's #1        — from the latest Top 10 Gospel Countdown post
+//   3. Need Prayer?          — sends listeners to /pray/
+// To sell the block, fill in YOUR_DAY_SPONSOR, e.g.
+//   { name: 'Acme Ltd', logo: '/assets/sponsors/acme.png', url: 'https://acme.com' }
+// Leave it null to show a "Sponsor this section" link to /advertise/.
+const YOUR_DAY_SPONSOR = null;
+
+// Programme name keyword -> presenter photo
+const YOUR_DAY_PHOTOS = [
+  [/morning drive/i, '/assets/jennifer-danquah.jpg'],
+  [/sunset drive/i, '/assets/vickie-amoah.jpg'],
+  [/sam owusu/i, '/assets/uploads/dr-sam-owusu.jpg'],
+  [/oyedepo/i, '/assets/uploads/bishop-david-oyedepo.jpg.jpg'],
+  [/andy yawson/i, '/assets/uploads/pastor-andy-yawson.jpg.jpg'],
+  [/eastwood anaba/i, '/assets/uploads/rev-eastwood-anaba.jpg.jpg'],
+  [/tackie yarboi/i, '/assets/uploads/bishop-tackie-yarboi.jpg.jpg'],
+];
+
+function latestChartNumberOne() {
+  const dir = path.join(CONTENT_DIR, 'gospel-countdown');
+  if (!fs.existsSync(dir)) return null;
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.md'));
+  let best = null;
+  for (const f of files) {
+    const { data, content } = matter(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const t = Date.parse(data.date || 0);
+    if (!best || t > best.t) best = { t, data, content, slug: slugFromFilename(f) };
+  }
+  if (!best) return null;
+  const row = best.content.split('\n').find(l => /^\|\s*#?1\s*\|/.test(l.trim()));
+  if (!row) return null;
+  const cells = row.split('|').map(c => c.trim()).filter(Boolean);
+  return {
+    song: cells[1] || '',
+    artist: cells[2] || '',
+    image: best.data.image || null,
+    url: `/gospel-countdown/${best.slug}/`,
+    week: best.data.title || '',
+  };
+}
+
+function injectYourDay() {
+  const indexPath = path.join(ROOT, 'index.html');
+  let html = fs.readFileSync(indexPath, 'utf8');
+  html = html.replace(/<!-- YOUR DAY -->[\s\S]*?<!-- END YOUR DAY -->\n?/g, '');
+  if (!html.includes('<!-- CCC&B PROMO -->')) { console.log('Your Day block: anchor not found, skipped.'); return; }
+
+  const sched = FOOTER_PLAYER.match(/var DAYS=(\[[\s\S]*?\n\]);/);
+  const scheduleJs = sched ? sched[1] : '[]';
+  const no1 = latestChartNumberOne();
+  const photosJs = '[' + YOUR_DAY_PHOTOS.map(([re, src]) => `[${re.toString()},${JSON.stringify(src)}]`).join(',') + ']';
+
+  const sponsorHtml = YOUR_DAY_SPONSOR
+    ? `<a class="yd-sponsor" href="${escapeHtml(YOUR_DAY_SPONSOR.url || '#')}" target="_blank" rel="noopener sponsored">Brought to you by ${YOUR_DAY_SPONSOR.logo ? `<img src="${escapeHtml(YOUR_DAY_SPONSOR.logo)}" alt="${escapeHtml(YOUR_DAY_SPONSOR.name)}">` : `<b>${escapeHtml(YOUR_DAY_SPONSOR.name)}</b>`}</a>`
+    : `<a class="yd-sponsor yd-sponsor-open" href="/advertise/">Sponsor this section →</a>`;
+
+  const chartCard = no1 ? `
+      <a class="yd-card yd-chart" href="${escapeHtml(no1.url)}">
+        ${no1.image ? `<img class="yd-chart-img" src="${escapeHtml(no1.image)}" alt="Top 10 Gospel Countdown cover" loading="lazy" width="640" height="360">` : ''}
+        <div class="yd-body">
+          <div class="yd-eyebrow">🏆 This week's No. 1</div>
+          <div class="yd-title">${escapeHtml(no1.song)}</div>
+          <div class="yd-sub">${escapeHtml(no1.artist)}</div>
+          <div class="yd-actions">
+            <span class="yd-btn yd-btn-gold">See the full Top 10 →</span>
+          </div>
+          <div class="yd-small">Want a song played? <span class="yd-link" onclick="event.preventDefault();location.href='/shoutout/';">Send a request</span></div>
+        </div>
+      </a>` : `
+      <a class="yd-card yd-chart" href="/gospel-countdown/">
+        <div class="yd-body">
+          <div class="yd-eyebrow">🏆 Top 10 Gospel Countdown</div>
+          <div class="yd-title">Ghana's favourite gospel songs this week</div>
+          <div class="yd-actions"><span class="yd-btn yd-btn-gold">See the countdown →</span></div>
+        </div>
+      </a>`;
+
+  const block = `<!-- YOUR DAY -->
+<style>
+.yd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.yd-card{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--rose-dark);transition:transform .2s,box-shadow .2s;}
+a.yd-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08);}
+.yd-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;}
+.yd-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:8px;}
+.yd-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;line-height:1.25;margin-bottom:4px;}
+.yd-sub{font-size:14px;color:#6b6b6b;font-weight:400;}
+.yd-actions{margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap;}
+.yd-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;border:none;font-family:inherit;}
+.yd-btn-gold{background:var(--gold);color:#fff;}
+.yd-btn-gold:hover{background:var(--gold-dark);}
+.yd-small{font-size:13px;color:#777;margin-top:12px;}
+.yd-link{color:var(--gold-dark);font-weight:700;text-decoration:underline;cursor:pointer;}
+.yd-onair{background:linear-gradient(160deg,#1f1a12,#2c2c2c);color:#fff;border:none;}
+.yd-onair .yd-eyebrow{color:#f0c14b;display:flex;align-items:center;gap:8px;}
+.yd-onair .yd-sub{color:rgba(255,255,255,.7);}
+.yd-dot{width:8px;height:8px;border-radius:50%;background:#e53935;box-shadow:0 0 0 0 rgba(229,57,53,.6);animation:ydPulse 1.6s infinite;}
+@keyframes ydPulse{70%{box-shadow:0 0 0 8px rgba(229,57,53,0);}100%{box-shadow:0 0 0 0 rgba(229,57,53,0);}}
+.yd-host{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.yd-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #f0c14b;flex-shrink:0;background:#fff;}
+.yd-photo.is-logo{object-fit:contain;padding:6px;}
+.yd-next{margin-top:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;}
+.yd-next-row{display:flex;gap:12px;font-size:13.5px;padding:4px 0;color:rgba(255,255,255,.85);}
+.yd-next-row b{color:#f0c14b;font-weight:700;min-width:62px;}
+.yd-chart-img{width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;display:block;background:#0b1d3a;}
+.yd-pray{background:var(--gold-light);border-color:#f1e2bd;}
+.yd-pray-icon{font-size:38px;line-height:1;margin-bottom:12px;}
+.yd-pray p{font-size:14.5px;color:#555;font-weight:400;margin-top:6px;}
+.yd-sponsor{font-size:12.5px;color:#888;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+.yd-sponsor img{height:26px;width:auto;}
+.yd-sponsor b{color:var(--ink);}
+.yd-sponsor-open{color:var(--gold-dark);font-weight:700;}
+@media(max-width:900px){.yd-grid{grid-template-columns:1fr;}}
+</style>
+<div class="section" id="your-day">
+  <div class="section-inner">
+    <div class="section-hdr">
+      <div class="section-title">Your Day with Sunny</div>
+      ${sponsorHtml}
+    </div>
+    <div class="yd-grid">
+      <div class="yd-card yd-onair">
+        <div class="yd-body">
+          <div class="yd-eyebrow"><span class="yd-dot"></span>On air now</div>
+          <div class="yd-host">
+            <img class="yd-photo is-logo" id="yd-photo" src="/assets/sunny-fm-logo.png" alt="" width="64" height="64">
+            <div>
+              <div class="yd-title" id="yd-now">Sunny 88.7 FM</div>
+              <div class="yd-sub" id="yd-now-sub">Positive Soul Music</div>
+            </div>
+          </div>
+          <div class="yd-next" id="yd-next"></div>
+          <div class="yd-actions">
+            <a class="yd-btn yd-btn-gold" href="/listen-live/" onclick="if(window.sfpToggle){window.sfpToggle();return false;}">▶ Listen Live</a>
+            <a class="yd-btn" href="/listen-live/" style="background:rgba(255,255,255,.1);color:#fff;">Full schedule</a>
+          </div>
+        </div>
+      </div>
+      ${chartCard}
+      <a class="yd-card yd-pray" href="/pray/">
+        <div class="yd-body">
+          <div class="yd-pray-icon">🙏</div>
+          <div class="yd-eyebrow">Need prayer?</div>
+          <div class="yd-title">You're not carrying this alone</div>
+          <p>Send us your prayer request. We pray over listeners' requests live on air every morning.</p>
+          <div class="yd-actions"><span class="yd-btn yd-btn-gold">Send a prayer request →</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var DAYS=${scheduleJs};
+  var PHOTOS=${photosJs};
+  function mins(t){var p=t.split(':');return (+p[0])*60+(+p[1]);}
+  function fmt(t){var h=+t.split(':')[0],m=t.split(':')[1];var ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m+' '+ap;}
+  function photo(s){for(var i=0;i<PHOTOS.length;i++){if(PHOTOS[i][0].test(s.p+' '+s.s))return PHOTOS[i][1];}return '/assets/sunny-fm-logo.png';}
+  function update(){
+    try{
+      // Ghana time is UTC+0 all year, so listeners abroad see the Accra schedule correctly
+      var n=new Date(),day=n.getUTCDay(),now=n.getUTCHours()*60+n.getUTCMinutes();
+      var list=[];
+      [0,1].forEach(function(off){var d=DAYS[(day+off)%7];if(!d)return;d.slots.slice().sort(function(a,b){return mins(a.t)-mins(b.t);}).forEach(function(s){list.push({t:s.t,p:s.p,s:s.s,m:mins(s.t)+off*1440});});});
+      var prev=DAYS[(day+6)%7];
+      if(prev&&prev.slots.length){var last=prev.slots.slice().sort(function(a,b){return mins(a.t)-mins(b.t);}).pop();list.unshift({t:last.t,p:last.p,s:last.s,m:mins(last.t)-1440});}
+      var cur=0;for(var i=0;i<list.length;i++){if(list[i].m<=now)cur=i;}
+      var c=list[cur];if(!c)return;
+      document.getElementById('yd-now').textContent=c.p;
+      document.getElementById('yd-now-sub').textContent=c.s;
+      var ph=document.getElementById('yd-photo');var src=photo(c);if(ph.getAttribute('src')!==src){ph.src=src;}ph.classList.toggle('is-logo',/sunny-fm-logo/.test(src));ph.alt=c.p;
+      var nx=list.slice(cur+1,cur+3).map(function(s){return '<div class="yd-next-row"><b>'+fmt(s.t)+'</b><span>'+s.p.replace(/</g,'&lt;')+'</span></div>';}).join('');
+      document.getElementById('yd-next').innerHTML=nx?'<div class="yd-eyebrow" style="color:rgba(255,255,255,.55);margin-bottom:4px;">Up next</div>'+nx:'';
+    }catch(e){}
+  }
+  update();setInterval(update,60000);
+})();
+</script>
+<!-- END YOUR DAY -->
+`;
+  html = html.replace('<!-- CCC&B PROMO -->', block + '<!-- CCC&B PROMO -->');
+  fs.writeFileSync(indexPath, html);
+  console.log(`Injected "Your Day with Sunny" block${no1 ? ` (No. 1: ${no1.song} — ${no1.artist})` : ''}.`);
+}
+
 function injectHomepageCards(collectionsPosts) {
   const indexPath = path.join(ROOT, 'index.html');
   let html = fs.readFileSync(indexPath, 'utf8');
@@ -1965,6 +2152,7 @@ for (const [folder, config] of Object.entries(COLLECTIONS)) {
 }
 
 injectHomepageCards(collectionsPosts);
+injectYourDay();
 linkHomepagePreachingCards(collectionsPosts);
 injectDailyBreadIntoLifestyle(collectionsPosts);
 injectSelfServiceAdsBox();
