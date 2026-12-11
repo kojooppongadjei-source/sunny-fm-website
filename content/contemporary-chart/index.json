@@ -25,6 +25,8 @@
     "event_end_date": null,
     "event_time": null,
     "location": null,
+    "register_url": null,
+    "register_label": null,
     "performer": null,
     "tag": null,
     "past": false,

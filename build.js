@@ -174,6 +174,16 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// Google shows roughly 60 characters of a title. Keep the brand suffix only
+// when it fits, using the shorter "| Sunny FM" before dropping it entirely.
+function shortTitle(title) {
+  const full = `${title} — Sunny 88.7 FM`;
+  if (full.length <= 65) return full;
+  const mid = `${title} | Sunny FM`;
+  if (mid.length <= 65) return mid;
+  return title;
+}
+
 function pageShell({ title, seoTitle, description, bodyHtml, ogImage, jsonLd, wide, url, noindex }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -182,7 +192,7 @@ ${GA_SNIPPET}
 ${ADSENSE_SNIPPET}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(seoTitle || `${title} — Sunny 88.7 FM`)}</title>
+<title>${escapeHtml(seoTitle || shortTitle(title))}</title>
 <meta name="description" content="${escapeHtml(description)}">
 ${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
 ${url ? `<link rel="canonical" href="https://sunnygh.com${url}">` : ''}
@@ -309,6 +319,22 @@ function buildCollection(collectionFolder, config) {
 
   // Sort newest first
   posts.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+  // Events: mark as past automatically once the event (or its end date) is over,
+  // so finished events drop off the homepage and move to "Past events".
+  if (config.urlPath === 'events') {
+    const DAY = 24 * 3600 * 1000;
+    for (const p of posts) {
+      const end = Date.parse(p.event_end_date || p.event_date || '');
+      if (!isNaN(end) && end + DAY < Date.now()) p.past = true;
+    }
+    // Upcoming soonest first, then past events most recent first
+    posts.sort((a, b) => {
+      if (a.past !== b.past) return a.past ? 1 : -1;
+      const da = Date.parse(a.event_date || a.date || 0), db = Date.parse(b.event_date || b.date || 0);
+      return a.past ? db - da : da - db;
+    });
+  }
 
   // Write JSON index (for the listing page to fetch client-side, if needed)
   const indexJsonPath = path.join(srcDir, 'index.json');
@@ -465,12 +491,37 @@ function buildCollection(collectionFolder, config) {
       };
     }
 
+    // Article structured data for every non-event post (News -> NewsArticle),
+    // so Google can show Sunny stories in Top Stories / Discover.
+    let articleJsonLd = null;
+    if (config.urlPath !== 'events') {
+      const abs = u => (u && u.startsWith('/') ? `https://sunnygh.com${u}` : u);
+      const published = post.date ? new Date(post.date).toISOString() : undefined;
+      articleJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': config.urlPath === 'news' ? 'NewsArticle' : 'Article',
+        headline: String(post.title).slice(0, 110),
+        description: post.summary || undefined,
+        image: post.image ? [abs(post.image)] : ['https://sunnygh.com/sunny-fm-logo.png'],
+        datePublished: published,
+        dateModified: published,
+        author: { '@type': 'Organization', name: 'Sunny 88.7 FM', url: 'https://sunnygh.com/' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Sunny 88.7 FM',
+          logo: { '@type': 'ImageObject', url: 'https://sunnygh.com/sunny-fm-logo.png' },
+        },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': `https://sunnygh.com${post.url}` },
+        articleSection: config.label,
+      };
+    }
+
     const html = pageShell({
       title: post.seo_title || post.title,
       description: post.summary || post.title,
       bodyHtml,
       ogImage: post.image,
-      jsonLd: eventJsonLd,
+      jsonLd: eventJsonLd || articleJsonLd,
       url: post.url,
     });
 
@@ -482,7 +533,7 @@ function buildCollection(collectionFolder, config) {
   if (posts.length === 0) {
     cardsHtml = `<div class="empty-state">No posts yet — check back soon!</div>`;
   } else {
-    cardsHtml = `<div class="post-grid">` + posts.map(post => {
+    const renderCard = post => {
       const img = post.image
         ? `<img class="post-card-img" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}"${post.image_position ? ` style="object-position:${escapeHtml(post.image_position)};"` : ''}>`
         : config.urlPath === 'daily-bread'
@@ -501,7 +552,18 @@ function buildCollection(collectionFolder, config) {
           </div>
         </a>
       `;
-    }).join('') + `</div>`;
+    };
+    if (config.urlPath === 'events') {
+      const upcoming = posts.filter(p => !p.past), past = posts.filter(p => p.past);
+      cardsHtml = (upcoming.length
+          ? `<div class="post-grid">${upcoming.map(renderCard).join('')}</div>`
+          : `<div class="empty-state">No upcoming events right now — check back soon!</div>`)
+        + (past.length
+          ? `<h2 style="font-size:20px;font-weight:800;margin:2.5rem 0 1rem;">Past events</h2><div class="post-grid" style="opacity:.8;">${past.map(renderCard).join('')}</div>`
+          : '');
+    } else {
+      cardsHtml = `<div class="post-grid">` + posts.map(renderCard).join('') + `</div>`;
+    }
   }
 
   const testimonyForm = config.urlPath === 'prayer-testimonies' ? `
@@ -1414,13 +1476,23 @@ function sisterLink(url) {
   return base + (base.includes('?') ? '&' : '?') + SISTER_UTM + (hash ? '#' + hash : '');
 }
 
+// "Breaking" / "Just in" style labels only make sense for 48 hours; after that
+// the story shows as plain "News" so the homepage never looks stale.
+function sisterTag(n) {
+  if (!n.tag) return '';
+  if (!/breaking|just in|live|happening now/i.test(n.tag)) return n.tag;
+  const t = Date.parse(n.date);
+  if (isNaN(t) || Date.now() - t > 48 * 3600 * 1000) return 'News';
+  return n.tag;
+}
+
 function renderSisterSection(variant) {
   if (!SISTER_NEWS.length) return '';
   const cards = SISTER_NEWS.slice(0, variant === 'home' ? 6 : 3).map(n => `
     <a class="sis-card" href="${escapeHtml(sisterLink(n.url))}">
       ${n.image ? `<img src="${escapeHtml(n.image)}" alt="" loading="lazy">` : ''}
       <span class="sis-card-body">
-        ${n.tag ? `<span class="sis-tag">${escapeHtml(n.tag)}</span>` : ''}
+        ${sisterTag(n) ? `<span class="sis-tag">${escapeHtml(sisterTag(n))}</span>` : ''}
         <span class="sis-title">${escapeHtml(n.title)}</span>
         ${n.date ? `<span class="sis-date">${escapeHtml(n.date)}</span>` : ''}
       </span>
@@ -1485,6 +1557,51 @@ function injectChristmasTheme() {
     }
   })(ROOT);
   console.log(on ? `Christmas theme added to ${count} page(s).` : 'Christmas season over: theme removed.');
+}
+
+// SEO + legal basics on every page, including hand-built ones:
+//  - share image fallback (WhatsApp/Facebook show the Sunny logo instead of nothing)
+//  - absolute og:image URLs, og:type, og:site_name, og:url and a Twitter/X card
+//  - Privacy Policy / Terms links on pages whose own footer doesn't have them
+function injectSeoAndLegal() {
+  const skip = new Set(['node_modules', '.git', 'admin', 'studio', '_includes', 'templates', 'netlify']);
+  const LOGO = 'https://sunnygh.com/sunny-fm-logo.png';
+  let ogCount = 0, legalCount = 0;
+  (function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (skip.has(entry.name)) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) { walk(full); continue; }
+      if (!entry.name.endsWith('.html')) continue;
+      let html = fs.readFileSync(full, 'utf8');
+      if (!html.includes('</head>')) continue;
+      const before = html;
+      html = html.replace(/<!--SEO-->[\s\S]*?<!--\/SEO-->\n?/g, '').replace(/<!--LEGAL-->[\s\S]*?<!--\/LEGAL-->\n?/g, '');
+      // Relative share images -> absolute (Facebook/WhatsApp ignore relative ones)
+      html = html.replace(/(<meta property="og:image" content=")\//g, '$1https://sunnygh.com/');
+      const head = html.slice(0, html.indexOf('</head>'));
+      const tags = [];
+      if (!/property="og:image"/.test(head)) tags.push(`<meta property="og:image" content="${LOGO}">`);
+      if (!/property="og:type"/.test(head)) tags.push(`<meta property="og:type" content="${/\/news\/[^/]+\//.test(full.replace(/\\/g, '/')) ? 'article' : 'website'}">`);
+      if (!/property="og:site_name"/.test(head)) tags.push(`<meta property="og:site_name" content="Sunny 88.7 FM">`);
+      const canon = head.match(/<link rel="canonical" href="([^"]+)"/);
+      if (canon && !/property="og:url"/.test(head)) tags.push(`<meta property="og:url" content="${canon[1]}">`);
+      if (!/name="twitter:card"/.test(head)) tags.push(`<meta name="twitter:card" content="summary_large_image">`);
+      if (tags.length) { html = html.replace('</head>', `<!--SEO-->${tags.join('')}<!--/SEO-->\n</head>`); ogCount++; }
+      if (!/href="\/privacy-policy\/?"/.test(html)) {
+        const links = `<a href="/privacy-policy/" style="color:inherit;">Privacy Policy</a> · <a href="/terms/" style="color:inherit;">Terms of Use</a>`;
+        const idx = html.lastIndexOf('</footer>');
+        if (idx !== -1) {
+          html = html.slice(0, idx) + `<!--LEGAL--><div style="text-align:center;font-size:12px;opacity:.6;margin-top:14px;">${links}</div><!--/LEGAL-->` + html.slice(idx);
+        } else {
+          html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, `<!--LEGAL--><div style="text-align:center;font-size:12px;color:#888;padding:18px 5% 90px;font-family:'Segoe UI',Arial,sans-serif;">© ${new Date().getFullYear()} Sunny 88.7 FM · ${links}</div><!--/LEGAL-->\n</body>`);
+        }
+        legalCount++;
+      }
+      if (html !== before) fs.writeFileSync(full, html);
+    }
+  })(ROOT);
+  console.log(`SEO share tags added to ${ogCount} page(s); legal links added to ${legalCount} page(s).`);
 }
 
 // Adds the Starcom Group / sister station line to the footer of every page.
@@ -1853,6 +1970,7 @@ injectDailyBreadIntoLifestyle(collectionsPosts);
 injectSelfServiceAdsBox();
 buildTop10HubPage(collectionsPosts);
 injectStarcomFooterLine();
+injectSeoAndLegal();
 injectChristmasTheme();
 
 // Generate sitemap.xml: static pages + every individual post
