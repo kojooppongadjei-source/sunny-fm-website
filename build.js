@@ -1462,6 +1462,31 @@ function renderSisterSection(variant) {
 </section>`;
 }
 
+// Christmas theme + Christmas music player on every page until 1 Jan 2027.
+// After that date the next build strips it out again (christmas.js also switches itself off in the browser).
+const XMAS_END = Date.UTC(2027, 0, 2);
+function injectChristmasTheme() {
+  const on = Date.now() < XMAS_END;
+  const tag = `<!--XMAS--><link rel="stylesheet" href="/assets/christmas/christmas.css?v=1"><script src="/assets/christmas/christmas.js?v=1" defer></script><!--/XMAS-->`;
+  const skip = new Set(['node_modules', '.git', 'admin', 'studio', '_includes', 'templates']);
+  let count = 0;
+  (function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (skip.has(entry.name)) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) { walk(full); continue; }
+      if (!entry.name.endsWith('.html')) continue;
+      let html = fs.readFileSync(full, 'utf8');
+      if (!html.includes('</head>')) continue;
+      const before = html;
+      html = html.replace(/<!--XMAS-->[\s\S]*?<!--\/XMAS-->\n?/g, '');
+      if (on) { html = html.replace('</head>', tag + '\n</head>'); count++; }
+      if (html !== before) fs.writeFileSync(full, html);
+    }
+  })(ROOT);
+  console.log(on ? `Christmas theme added to ${count} page(s).` : 'Christmas season over: theme removed.');
+}
+
 // Adds the Starcom Group / sister station line to the footer of every page.
 function injectStarcomFooterLine() {
   const line = `<!--STARCOM--><div style="max-width:1100px;margin:24px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.6;text-align:center;color:rgba(255,255,255,.55);">Sunny 88.7 FM is a Starcom Group station. Our sister station is <a href="${sisterLink('https://spiritgh.com/')}" style="color:#C8920A;font-weight:600;text-decoration:none;">Spirit 88.3 FM in Kumasi</a>.</div><!--/STARCOM-->`;
@@ -1828,6 +1853,7 @@ injectDailyBreadIntoLifestyle(collectionsPosts);
 injectSelfServiceAdsBox();
 buildTop10HubPage(collectionsPosts);
 injectStarcomFooterLine();
+injectChristmasTheme();
 
 // Generate sitemap.xml: static pages + every individual post
 const sitemapEntries = [...STATIC_PAGES, ...allPostUrls];
