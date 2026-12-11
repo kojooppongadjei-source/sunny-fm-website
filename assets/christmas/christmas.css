@@ -1,0 +1,89 @@
+/* Sunny 88.7 FM — Christmas theme (Dec 2026 – 1 Jan 2027)
+   Everything is scoped under html.sn-xmas, which christmas.js adds only inside the season. */
+.sn-xmas{--x-red:#B3202A;--x-red-dark:#8E1820;--x-green:#1F6B45;--x-gold:#C8920A;--x-cream:#FFFBF3;}
+
+/* ---------- Top ribbon ---------- */
+.sn-xmas .xm-ribbon{position:relative;z-index:1001;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  padding:9px 44px;text-align:center;font:600 13.5px/1.4 'Lato','Segoe UI',Arial,sans-serif;color:#fff;
+  background:linear-gradient(90deg,var(--x-red-dark),var(--x-red) 30%,var(--x-red) 70%,var(--x-red-dark));}
+.sn-xmas .xm-ribbon::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;
+  background:repeating-linear-gradient(90deg,var(--x-gold) 0 14px,transparent 14px 20px);opacity:.85;}
+.sn-xmas .xm-ribbon em{font-style:normal;font-weight:400;opacity:.92;}
+.sn-xmas .xm-ribbon .xm-count{background:#fff;color:var(--x-red);border-radius:999px;padding:2px 10px;font-weight:800;font-size:12px;white-space:nowrap;}
+.sn-xmas .xm-ribbon .xm-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;
+  font-size:20px;line-height:1;cursor:pointer;opacity:.75;padding:4px 8px;}
+.sn-xmas .xm-ribbon .xm-x:hover{opacity:1;}
+
+/* ---------- String of lights under the header ---------- */
+.sn-xmas .xm-lights{position:absolute;left:0;right:0;bottom:-11px;height:18px;display:flex;justify-content:space-around;
+  pointer-events:none;z-index:5;overflow:hidden;}
+.sn-xmas .xm-lights::before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:#2f3b2f;opacity:.35;border-radius:2px;}
+.sn-xmas .xm-lights i{position:relative;top:3px;width:8px;height:12px;border-radius:50% 50% 45% 45%;background:var(--c);
+  box-shadow:0 0 8px 2px var(--c);animation:xm-twinkle 2.4s ease-in-out infinite;animation-delay:var(--d);}
+.sn-xmas .xm-lights i::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;background:#3c4a3c;border-radius:1px;}
+@keyframes xm-twinkle{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}
+
+/* ---------- Star of Bethlehem over the logo ---------- */
+.sn-xmas .xm-star-host{position:relative;}
+.sn-xmas .xm-star{position:absolute;top:-6px;right:-14px;width:22px;height:22px;pointer-events:none;
+  filter:drop-shadow(0 0 6px rgba(200,146,10,.8));animation:xm-glow 3s ease-in-out infinite;}
+@keyframes xm-glow{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(8deg)}}
+
+/* ---------- Falling stars ---------- */
+.sn-xmas #xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990;}
+
+/* ---------- Christmas music player ---------- */
+.sn-xmas .xm-fab{position:fixed;right:18px;bottom:var(--xm-bottom,18px);z-index:99998;display:flex;align-items:center;gap:8px;
+  padding:10px 16px 10px 12px;border:0;border-radius:999px;cursor:pointer;color:#fff;font:700 14px 'Lato','Segoe UI',Arial,sans-serif;
+  background:linear-gradient(135deg,var(--x-green),#2a8a5a);box-shadow:0 8px 24px rgba(31,107,69,.35),0 0 0 3px #fff;transition:transform .2s,bottom .3s;}
+.sn-xmas .xm-fab:hover{transform:translateY(-2px);}
+.sn-xmas .xm-fab svg{width:24px;height:24px;}
+.sn-xmas .xm-fab.xm-pulse{animation:xm-pulse 2s ease-in-out 3;}
+.sn-xmas .xm-fab.is-playing .xm-fab-label::after{content:" ♪";}
+@keyframes xm-pulse{0%,100%{box-shadow:0 8px 24px rgba(31,107,69,.35),0 0 0 3px #fff}50%{box-shadow:0 8px 24px rgba(31,107,69,.35),0 0 0 3px #fff,0 0 0 12px rgba(179,32,42,.25)}}
+
+.sn-xmas .xm-panel{position:fixed;right:18px;bottom:calc(var(--xm-bottom,18px) + 62px);z-index:99998;width:340px;max-width:calc(100vw - 24px);
+  max-height:min(560px,calc(100vh - 140px));display:none;flex-direction:column;overflow:hidden;border-radius:18px;background:var(--x-cream);
+  box-shadow:0 20px 50px rgba(20,30,40,.25);border:1px solid #f0e4cf;font-family:'Lato','Segoe UI',Arial,sans-serif;color:#2c2c2c;}
+.sn-xmas .xm-panel.open{display:flex;animation:xm-in .25s ease-out;}
+@keyframes xm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sn-xmas .xm-head{position:relative;padding:18px 18px 16px;color:#fff;background:linear-gradient(135deg,var(--x-red),var(--x-red-dark));}
+.sn-xmas .xm-head h3{margin:0;font:800 17px/1.2 'Lato','Segoe UI',Arial,sans-serif;}
+.sn-xmas .xm-head p{margin:3px 0 0;font-size:12px;opacity:.85;}
+.sn-xmas .xm-close{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.18);border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:17px;line-height:1;}
+.sn-xmas .xm-now{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #f0e4cf;background:#fff;}
+.sn-xmas .xm-art{width:52px;height:52px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;
+  background:linear-gradient(135deg,#fdf1d8,#f7dcaa);}
+.sn-xmas .xm-meta{flex:1;min-width:0;}
+.sn-xmas .xm-title{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sn-xmas .xm-sub{font-size:12px;color:#8a7a60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sn-xmas .xm-bar{height:4px;margin-top:8px;background:#f0e4cf;border-radius:4px;overflow:hidden;}
+.sn-xmas .xm-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--x-red),var(--x-gold));transition:width .3s linear;}
+.sn-xmas .xm-ctrls{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px;background:#fff;border-bottom:1px solid #f0e4cf;}
+.sn-xmas .xm-ctrls button{border:0;background:#f6efe2;color:#3a2e1a;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.sn-xmas .xm-ctrls button svg{width:18px;height:18px;fill:currentColor;}
+.sn-xmas .xm-ctrls .xm-play{width:54px;height:54px;background:var(--x-red);color:#fff;box-shadow:0 6px 16px rgba(179,32,42,.35);}
+.sn-xmas .xm-ctrls .xm-play svg{width:24px;height:24px;}
+.sn-xmas .xm-vol{display:flex;align-items:center;gap:6px;margin-left:6px;}
+.sn-xmas .xm-vol input{width:70px;accent-color:var(--x-red);}
+.sn-xmas .xm-list{overflow-y:auto;padding:6px 0 10px;}
+.sn-xmas .xm-group{padding:10px 16px 4px;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--x-green);}
+.sn-xmas .xm-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 16px;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit;}
+.sn-xmas .xm-item:hover{background:#fbf2e1;}
+.sn-xmas .xm-item.active{background:#fdeceb;}
+.sn-xmas .xm-item .xm-ic{width:30px;height:30px;flex-shrink:0;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#f6efe2;font-size:15px;}
+.sn-xmas .xm-item.active .xm-ic{background:var(--x-red);color:#fff;}
+.sn-xmas .xm-item b{display:block;font-size:13.5px;font-weight:700;}
+.sn-xmas .xm-item small{display:block;font-size:11.5px;color:#8a7a60;}
+.sn-xmas .xm-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0262f;margin-right:5px;animation:xm-twinkle 1.4s infinite;}
+.sn-xmas .xm-verse{padding:10px 16px 14px;font-size:12px;font-style:italic;color:#8a7a60;text-align:center;border-top:1px solid #f0e4cf;}
+
+@media (max-width:520px){
+  .sn-xmas .xm-ribbon{font-size:12.5px;padding:8px 38px;gap:8px;}
+  .sn-xmas .xm-ribbon em{display:none;}
+  .sn-xmas .xm-fab{right:12px;padding:10px 14px 10px 10px;}
+  .sn-xmas .xm-panel{right:12px;left:12px;width:auto;}
+}
+@media (prefers-reduced-motion:reduce){
+  .sn-xmas .xm-lights i,.sn-xmas .xm-star,.sn-xmas .xm-fab.xm-pulse{animation:none;}
+}
