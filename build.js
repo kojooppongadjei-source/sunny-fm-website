@@ -1467,7 +1467,7 @@ function renderSisterSection(variant) {
 const XMAS_END = Date.UTC(2027, 0, 2);
 function injectChristmasTheme() {
   const on = Date.now() < XMAS_END;
-  const tag = `<!--XMAS--><link rel="stylesheet" href="/assets/christmas/christmas.css?v=1"><script src="/assets/christmas/christmas.js?v=1" defer></script><!--/XMAS-->`;
+  const tag = `<!--XMAS--><link rel="stylesheet" href="/assets/christmas/christmas.css?v=1"><script src="/assets/christmas/christmas.js?v=2" defer></script><!--/XMAS-->`;
   const skip = new Set(['node_modules', '.git', 'admin', 'studio', '_includes', 'templates']);
   let count = 0;
   (function walk(dir) {
