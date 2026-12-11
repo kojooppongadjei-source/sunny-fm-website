@@ -1639,7 +1639,7 @@ const YOUR_DAY_SPONSOR = null;
 // Programme name keyword -> presenter photo
 const YOUR_DAY_PHOTOS = [
   [/morning drive/i, '/assets/jennifer-danquah.jpg|/assets/agyemang-oppong-peprah.jpg', 'center 6%|center 25%'],
-  [/sunset drive/i, '/assets/vickie-amoah.jpg'],
+  [/sunset drive/i, '/assets/uploads/baaba-ocran.jpg|/assets/vickie-amoah.jpg', 'center 35%|center 30%'],
   [/sam owusu/i, '/assets/uploads/dr-sam-owusu.jpg'],
   [/oyedepo/i, '/assets/uploads/bishop-david-oyedepo.jpg.jpg'],
   [/andy yawson/i, '/assets/uploads/pastor-andy-yawson.jpg.jpg'],
