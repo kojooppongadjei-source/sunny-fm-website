@@ -6,7 +6,7 @@
   'use strict';
   var SEASON_START = Date.UTC(2026, 11, 1);      // 1 Dec 2026
   var SEASON_END   = Date.UTC(2027, 0, 2);       // ends at midnight going into 2 Jan 2027
-  var LIVE_STREAM  = 'https://stream.sunnygh.com/sunnyradio';
+  var LIVE_STREAM  = 'https://sunny-radio-server.cloud-ip.cc/radio/sunnyradio';
   var PLAYLIST_URL = '/assets/christmas/playlist.json';
 
   var q = location.search;
