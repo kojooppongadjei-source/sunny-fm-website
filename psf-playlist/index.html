@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pick the PSF Playlist and Win | Sunny 88.7 FM</title>
-  <meta name="description" content="You choose the songs on Positive Soul Food. Pick your favourite gospel songs for the PSF Listener's Playlist, weekdays at 2:05pm on Sunny 88.7 FM, and every pick enters you into our giveaways.">
+  <meta name="description" content="You choose the songs on Positive Soul Food. Pick your favourite gospel songs for the PSF Listener's Playlist, every Friday on Sunny 88.7 FM, and every pick enters you into our giveaways.">
   <link rel="canonical" href="https://sunnygh.com/psf-playlist/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sunnygh.com/psf-playlist/">
   <meta property="og:title" content="You pick the playlist. You could win.">
-  <meta property="og:description" content="Choose the songs for the PSF Listener's Playlist on Sunny 88.7 FM, weekdays at 2:05pm. Every pick is an entry into our giveaways.">
+  <meta property="og:description" content="Choose the songs for the PSF Listener's Playlist on Sunny 88.7 FM, every Friday. Every pick is an entry into our giveaways.">
   <meta name="theme-color" content="#FFB800">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,14 +55,14 @@
       <div class="sun" aria-hidden="true"></div>
       <p class="heard">Positive Soul Food · PSF Listener's Playlist</p>
       <h1>You pick the playlist. You could win.</h1>
-      <p class="lede">Tell us the gospel songs you want to hear. The most-picked songs play on Sunny, and every pick enters you into our giveaway.</p>
-      <span class="when">🎧 Weekdays at 2:05pm on 88.7 FM</span>
+      <p class="lede">Tell us the gospel songs you want to hear. The most-picked songs play on Friday, and every pick enters you into our giveaway.</p>
+      <span class="when">🎧 Every Friday on Positive Soul Food, 88.7 FM</span>
     </section>
 
     <div class="wrap">
       <div class="prize">
         <div class="gift" aria-hidden="true">🎁</div>
-        <p><strong>Every song you pick is one entry into the giveaway.</strong> Pick up to 3 songs a week for more chances. We draw winners live on air during the PSF Listener's Playlist and call them on the number they give us.</p>
+        <p><strong>Every song you pick is one entry into the giveaway.</strong> Pick up to 3 songs a week for more chances. We draw winners live on air during Friday's PSF Listener's Playlist and call them on the number they give us.</p>
       </div>
 
       <div class="card">
@@ -134,7 +134,7 @@
       <h2 class="next-title">How it works</h2>
       <ol class="steps">
         <li><span>Pick a gospel song you love. Tap "Pick this one too" on the chart to back a song someone else chose.</span></li>
-        <li><span>The most-picked songs play on the PSF Listener's Playlist, weekdays at 2:05pm. A new chart starts every Monday.</span></li>
+        <li><span>The most-picked songs play on the PSF Listener's Playlist every Friday on Positive Soul Food. A new chart starts every Saturday.</span></li>
         <li><span>Every pick is one entry. We draw winners live on air and call them on the number they gave.</span></li>
       </ol>
       <p class="small-print">Up to 3 song picks per phone number each week. Winners are drawn at random from that week's picks and announced on Sunny 88.7 FM. Your phone number is never shown on this page or read on air.</p>
@@ -143,7 +143,8 @@
 
   <footer class="foot">
     <div class="wrap"><a href="/">Sunny 88.7 FM</a>. <a href="/listen-live/">Listen live</a> or see the <a href="/top-10/">Top 10 Gospel Countdown</a>.</div>
-  <!--STARCOM--><div style="max-width:1100px;margin:24px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.6;text-align:center;color:rgba(255,255,255,.55);">Sunny 88.7 FM is a Starcom Group station. Our sister station is <a href="https://spiritgh.com/?utm_source=sunnygh&utm_medium=sister&utm_campaign=starcom" style="color:#C8920A;font-weight:600;text-decoration:none;">Spirit 88.3 FM in Kumasi</a>.</div><!--/STARCOM-->
+  
+<!--STARCOM--><div style="max-width:1100px;margin:24px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.6;text-align:center;color:rgba(255,255,255,.55);">Sunny 88.7 FM is a Starcom Group station. Our sister station is <a href="https://spiritgh.com/?utm_source=sunnygh&utm_medium=sister&utm_campaign=starcom" style="color:#C8920A;font-weight:600;text-decoration:none;">Spirit 88.3 FM in Kumasi</a>.</div><!--/STARCOM-->
 <!--LEGAL--><div style="text-align:center;font-size:12px;opacity:.6;margin-top:14px;"><a href="/privacy-policy/" style="color:inherit;">Privacy Policy</a> · <a href="/terms/" style="color:inherit;">Terms of Use</a></div><!--/LEGAL--></footer>
 
   <script>
@@ -211,8 +212,8 @@
           try { localStorage.setItem('sunny-psf-me', JSON.stringify({ name: body.name, phone: body.phone, location: body.location })); } catch (e) {}
           if (typeof window.gtag === 'function') window.gtag('event', 'psf_pick');
           var d = res.d;
-          success.querySelector('[data-success-text]').textContent = '“' + d.song + '” is ' + (d.rank === 1 ? 'No. 1' : 'at No. ' + d.rank) + ' this week with ' + d.votes + (d.votes === 1 ? ' pick' : ' picks') + '. You’re in this week’s giveaway draw. Listen weekdays at 2:05pm.';
-          success.querySelector('[data-share]').href = 'https://wa.me/?text=' + encodeURIComponent('I just picked "' + d.song + '" by ' + d.artist + ' for the PSF Listener’s Playlist on Sunny 88.7 FM (weekdays 2:05pm). Pick it too so it plays, and you could win a giveaway: https://sunnygh.com/psf-playlist/');
+          success.querySelector('[data-success-text]').textContent = '“' + d.song + '” is ' + (d.rank === 1 ? 'No. 1' : 'at No. ' + d.rank) + ' this week with ' + d.votes + (d.votes === 1 ? ' pick' : ' picks') + '. You’re in this week’s giveaway draw. Listen on Friday.';
+          success.querySelector('[data-share]').href = 'https://wa.me/?text=' + encodeURIComponent('I just picked "' + d.song + '" by ' + d.artist + ' for the PSF Listener’s Playlist on Sunny 88.7 FM this Friday. Pick it too so it plays, and you could win a giveaway: https://sunnygh.com/psf-playlist/');
           form.hidden = true; success.classList.add('show'); success.focus();
           ['song', 'artist', 'why'].forEach(function (k) { form.elements[k].value = ''; }); count.textContent = '0';
           loadChart();

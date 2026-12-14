@@ -1,6 +1,6 @@
 // PSF Listener's Playlist — listeners pick the songs for Positive Soul Food (weekdays 2:05pm)
-// and every pick is an entry into that week's giveaway draw.
-// Route: /api/psf-playlist   Storage: Netlify Blobs (store "psf-playlist"), one record per week (Mon–Sun, Ghana time = UTC)
+// and every pick is an entry into that week's giveaway draw. The segment airs on Fridays.
+// Route: /api/psf-playlist   Storage: Netlify Blobs (store "psf-playlist"), one record per week (Saturday to Friday, Ghana time = UTC)
 //
 // Netlify environment variable:
 //   PSF_ADMIN_KEY   password for /psf-playlist/admin/ (falls back to FAIR_ADMIN_KEY if not set)
@@ -19,11 +19,11 @@ const json = (body, status = 200) =>
 
 const store = () => getStore({ name: "psf-playlist", consistency: "strong" });
 
-// Week starts Monday 00:00 Ghana time (UTC).
+// Week runs Saturday 00:00 to Friday 23:59 Ghana time (UTC), so picks build up to Friday's show.
 function weekKey(d = new Date()) {
-  const day = (d.getUTCDay() + 6) % 7; // 0 = Monday
-  const monday = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day));
-  return monday.toISOString().slice(0, 10);
+  const day = (d.getUTCDay() + 1) % 7; // 0 = Saturday
+  const saturday = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day));
+  return saturday.toISOString().slice(0, 10);
 }
 const docKey = (week) => "week-" + week;
 const emptyWeek = () => ({ entries: [], winners: [], played: [] });
@@ -129,7 +129,7 @@ export default async (req) => {
       if (mine.some((x) => songKey(x.song, x.artist) === k))
         return { error: "You've already picked this song this week. Pick a different one, or share it so friends can pick it too.", status: 409 };
       if (mine.length >= MAX_PICKS_PER_WEEK)
-        return { error: `You've picked ${MAX_PICKS_PER_WEEK} songs this week, the most allowed. Come back on Monday for a new week.`, status: 409 };
+        return { error: `You've picked ${MAX_PICKS_PER_WEEK} songs this week, the most allowed. A new week starts on Saturday.`, status: 409 };
       data.entries.push({ ...e, id: newId(), createdAt: new Date().toISOString() });
       return {};
     });

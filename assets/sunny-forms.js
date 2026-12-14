@@ -1,20 +1,21 @@
-/* Sunny 88.7 FM listener forms -> Supabase (insert only; the public can never read back) */
+/* Sunny 88.7 FM listener forms -> /api/listener (send only; the public can never read back) */
 (function () {
   'use strict';
 
-  var C = window.SUNNY_CONFIG || {};
-  var client = null;
-
-  function db() {
-    if (!client) {
-      if (!window.supabase || !C.url || !C.anonKey || C.url.indexOf('YOUR-') !== -1) {
-        throw new Error('not-configured');
-      }
-      client = window.supabase.createClient(C.url, C.anonKey, {
-        auth: { persistSession: false, autoRefreshToken: false }
-      });
+  // Submissions go to /api/listener (Netlify function + Netlify Blobs). The public can only send, never read back.
+  async function send(row) {
+    var res = await fetch('/api/listener', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(Object.assign({ action: 'submit' }, row))
+    });
+    var data = {};
+    try { data = await res.json(); } catch (_) {}
+    if (!res.ok || !data.ok) {
+      var err = new Error(data.error || 'send-failed');
+      err.code = data.code; err.server = !!data.error;
+      throw err;
     }
-    return client;
   }
 
   // Accepts 024 123 4567, 0241234567, +233241234567, 233241234567 -> 0241234567
@@ -82,8 +83,7 @@
       btn.disabled = true;
       btn.textContent = 'Sending…';
       try {
-        var res = await db().from('listener_submissions').insert(row);
-        if (res.error) throw res.error;
+        await send(row);
 
         try { localStorage.setItem(lastKey, String(Date.now())); } catch (_) {}
         if (typeof window.gtag === 'function') window.gtag('event', 'listener_submit', { kind: opts.kind });
@@ -101,8 +101,8 @@
         console.error(err);
         if (err && err.code === '23505' && opts.duplicateMessage) {
           showError(opts.duplicateMessage);
-        } else if (err && err.message === 'not-configured') {
-          showError("This form isn't switched on yet. Please try again later.");
+        } else if (err && err.server) {
+          showError(err.message);
         } else {
           showError("We couldn't send that. Check your internet connection and try again.");
         }

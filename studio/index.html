@@ -69,12 +69,11 @@
   <section class="login wrap" id="login" hidden>
     <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span>Sunny 88.7 FM</a>
     <h1 style="margin-top:28px">Sunny Studio</h1>
-    <p class="lede" style="margin-bottom:24px">Prayer requests, shout-outs and contest entries from listeners.</p>
+    <p class="lede" style="margin-bottom:24px">Prayer requests, shout-outs and contest entries from listeners. The PSF playlist has its own page: <a href="/psf-playlist/admin/">PSF Listener's Playlist</a>.</p>
     <div class="card">
       <form id="login-form" novalidate>
         <div class="form-error" role="alert"></div>
-        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
-        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="password">Studio password</label><input id="password" type="password" autocomplete="current-password" required></div>
         <button class="btn" type="submit">Sign in</button>
       </form>
     </div>
@@ -137,14 +136,20 @@
     </section>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script src="/assets/sunny-config.js"></script>
   <script>
   (function () {
     'use strict';
-    var C = window.SUNNY_CONFIG || {};
-    var sb = window.supabase.createClient(C.url, C.anonKey);
-    var T = 'listener_submissions';
+    var API = '/api/listener';
+    var key = ''; try { key = sessionStorage.getItem('sunny-studio') || ''; } catch (_) {}
+    async function api(method, query, body) {
+      var res = await fetch(API + (query ? '?' + query : ''), {
+        method: method, headers: { 'content-type': 'application/json', 'x-admin-key': key },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      var data = {}; try { data = await res.json(); } catch (_) {}
+      if (!res.ok) { var err = new Error(data.error || 'request-failed'); err.status = res.status; throw err; }
+      return data;
+    }
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -164,21 +169,16 @@
     }
     function showError(form, msg) { var b = $('.form-error', form); b.textContent = msg; b.classList.add('show'); }
 
-    /* ---------- Auth ---------- */
+    /* ---------- Sign in (shared studio password) ---------- */
     async function boot() {
-      var res = await sb.auth.getSession();
-      var session = res.data && res.data.session;
-      if (session && await isStaff(session.user.id)) showApp(session.user);
-      else showLogin();
+      if (!key) return showLogin();
+      try { await api('GET', 'action=check'); showApp(); }
+      catch (_) { key = ''; showLogin(); }
     }
-    async function isStaff(uid) {
-      var r = await sb.from('studio_staff').select('user_id').eq('user_id', uid).maybeSingle();
-      return !r.error && !!r.data;
-    }
-    function showLogin() { $('#app').hidden = true; $('#login').hidden = false; $('#email').focus(); }
-    function showApp(user) {
+    function showLogin() { $('#app').hidden = true; $('#login').hidden = false; $('#password').focus(); }
+    function showApp() {
       $('#login').hidden = true; $('#app').hidden = false;
-      $('#who').textContent = user.email;
+      $('#who').textContent = 'Signed in';
       refreshQueues();
     }
 
@@ -186,17 +186,18 @@
       e.preventDefault();
       var form = e.target, btn = $('button', form);
       $('.form-error', form).classList.remove('show');
+      key = $('#password').value.trim();
       btn.disabled = true; btn.textContent = 'Signing in…';
-      var r = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#password').value });
-      btn.disabled = false; btn.textContent = 'Sign in';
-      if (r.error) return showError(form, 'That email and password don\u2019t match. Check them and try again.');
-      if (!(await isStaff(r.data.user.id))) {
-        await sb.auth.signOut();
-        return showError(form, 'This account isn\u2019t set up for the studio. Ask the admin to add you.');
-      }
-      showApp(r.data.user);
+      try {
+        await api('GET', 'action=check');
+        try { sessionStorage.setItem('sunny-studio', key); } catch (_) {}
+        showApp();
+      } catch (err) {
+        key = '';
+        showError(form, err.status === 401 ? 'That password isn\u2019t right. Check it and try again.' : 'Couldn\u2019t connect. Check the internet and try again.');
+      } finally { btn.disabled = false; btn.textContent = 'Sign in'; }
     });
-    $('#signout').addEventListener('click', async function () { await sb.auth.signOut(); showLogin(); });
+    $('#signout').addEventListener('click', function () { key = ''; try { sessionStorage.removeItem('sunny-studio'); } catch (_) {} showLogin(); });
 
     /* ---------- Tabs ---------- */
     $$('.tab').forEach(function (tab) {
@@ -237,13 +238,14 @@
     }
 
     async function loadQueue(kind) {
-      var q = sb.from(T).select('id,created_at,name,phone,location,message,details')
-        .eq('kind', kind).eq('status', 'new').order('created_at', { ascending: true }).limit(300);
-      if (kind === 'shoutout') q = q.lte('details->>for_date', today());
-      var r = await q;
       var box = $('[data-list="' + kind + '"]');
-      if (r.error) { box.innerHTML = '<div class="empty"><strong>Couldn\u2019t load</strong>Check the connection. Retrying in 30 seconds.</div>'; return; }
-      var rows = r.data || [];
+      var rows;
+      try { rows = (await api('GET', 'action=queue&kind=' + kind)).rows || []; }
+      catch (err) {
+        if (err.status === 401) return showLogin();
+        box.innerHTML = '<div class="empty"><strong>Couldn\u2019t load</strong>Check the connection. Retrying in 30 seconds.</div>'; return;
+      }
+      rows.sort(function (a, b) { return a.created_at.localeCompare(b.created_at); });
       if (kind === 'shoutout') rows.sort(function (a, b) {
         return (a.details.for_date || '').localeCompare(b.details.for_date || '') || a.created_at.localeCompare(b.created_at);
       });
@@ -265,8 +267,8 @@
       if (!btn) return;
       var item = btn.closest('.item'), list = item.parentNode, kind = list.getAttribute('data-list');
       $$('button', item).forEach(function (b) { b.disabled = true; });
-      var r = await sb.from(T).update({ status: btn.getAttribute('data-act'), read_at: new Date().toISOString() }).eq('id', item.getAttribute('data-id'));
-      if (r.error) { $$('button', item).forEach(function (b) { b.disabled = false; }); alert('Couldn\u2019t save that. Try again.'); return; }
+      try { await api('POST', '', { action: 'mark', kind: kind, id: item.getAttribute('data-id'), status: btn.getAttribute('data-act') }); }
+      catch (err) { $$('button', item).forEach(function (b) { b.disabled = false; }); alert('Couldn\u2019t save that. Try again.'); return; }
       item.remove();
       var c = $('[data-count="' + kind + '"]'); c.textContent = Math.max(0, Number(c.textContent) - 1);
       if (!list.children.length) loadQueue(kind);
@@ -275,30 +277,15 @@
     /* ---------- Contest ---------- */
     var correct = [], picked = null;
 
-    async function fetchAll(build) {
-      var out = [];
-      for (var from = 0; ; from += 1000) {
-        var r = await build().range(from, from + 999);
-        if (r.error) throw r.error;
-        out = out.concat(r.data);
-        if (r.data.length < 1000) break;
-      }
-      return out;
-    }
-
     $('#code-form').addEventListener('submit', async function (e) {
       e.preventDefault();
       var code = $('#today-code').value.toUpperCase().replace(/\s+/g, ' ').trim();
       if (!code) return $('#today-code').focus();
       var btn = $('button', e.target); btn.disabled = true; btn.textContent = 'Checking…';
       try {
-        var total = await sb.from(T).select('id', { count: 'exact', head: true })
-          .eq('kind', 'contest').gte('created_at', startOfToday());
-        correct = await fetchAll(function () {
-          return sb.from(T).select('id,created_at,name,phone,location,status')
-            .eq('kind', 'contest').gte('created_at', startOfToday()).eq('details->>code', code).order('id');
-        });
-        $('#stat-total').textContent = total.count || 0;
+        var d = await api('GET', 'action=contest');
+        correct = (d.rows || []).filter(function (r) { return r.details && r.details.code === code; });
+        $('#stat-total').textContent = d.total || 0;
         $('#stat-correct').textContent = correct.length;
         $('#pick').disabled = !correct.some(function (r) { return r.status !== 'winner'; });
         $('#contest-results').hidden = false;
@@ -327,8 +314,8 @@
     $('#confirm').addEventListener('click', async function () {
       if (!picked) return;
       this.disabled = true;
-      var r = await sb.from(T).update({ status: 'winner', read_at: new Date().toISOString() }).eq('id', picked.id);
-      if (r.error) { this.disabled = false; alert('Couldn\u2019t save the winner. Try again.'); return; }
+      try { await api('POST', '', { action: 'mark', kind: 'contest', id: picked.id, status: 'winner' }); }
+      catch (err) { this.disabled = false; alert('Couldn\u2019t save the winner. Try again.'); return; }
       picked.status = 'winner';
       $('#winner').hidden = true;
       picked = null;
@@ -336,11 +323,10 @@
     });
 
     async function loadWinners() {
-      var r = await sb.from(T).select('name,phone,location,read_at')
-        .eq('kind', 'contest').eq('status', 'winner').gte('created_at', startOfToday()).order('read_at');
-      var ul = $('#winners');
-      if (r.error || !r.data.length) { ul.innerHTML = '<li style="color:var(--muted)">No winner confirmed yet today.</li>'; return; }
-      ul.innerHTML = r.data.map(function (w) {
+      var ul = $('#winners'), wins = [];
+      try { wins = ((await api('GET', 'action=contest')).rows || []).filter(function (r) { return r.status === 'winner'; }).sort(function (a, b) { return (a.read_at || '').localeCompare(b.read_at || ''); }); } catch (_) {}
+      if (!wins.length) { ul.innerHTML = '<li style="color:var(--muted)">No winner confirmed yet today.</li>'; return; }
+      ul.innerHTML = wins.map(function (w) {
         return '<li><strong>' + esc(w.name) + '</strong> from ' + esc(w.location) + ', <a href="tel:' + esc(w.phone) + '">' + esc(w.phone) + '</a></li>';
       }).join('');
     }

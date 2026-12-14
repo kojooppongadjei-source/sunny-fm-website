@@ -68,6 +68,12 @@
   </url>
 
   <url>
+    <loc>https://sunnygh.com/psf-playlist/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://sunnygh.com/preaching-teaching/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
