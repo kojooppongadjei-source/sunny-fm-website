@@ -1735,7 +1735,7 @@ function injectYourDay() {
           <div class="yd-actions">
             <span class="yd-btn yd-btn-gold">See the full Top 10 →</span>
           </div>
-          <div class="yd-small">Want a song played? <span class="yd-link" onclick="event.preventDefault();location.href='/shoutout/';">Send a request</span></div>
+          <div class="yd-small">Want a song played? <span class="yd-link" onclick="event.preventDefault();location.href='/psf-playlist/';">Pick the PSF playlist &amp; win</span></div>
         </div>
       </a>` : `
       <a class="yd-card yd-chart" href="/gospel-countdown/">
@@ -2190,6 +2190,7 @@ const STATIC_PAGES = [
   { loc: 'https://sunnygh.com/start-right/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/time-with-ananse/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/lifestyle/', changefreq: 'weekly', priority: '0.7' },
+  { loc: 'https://sunnygh.com/psf-playlist/', changefreq: 'daily', priority: '0.7' },
   { loc: 'https://sunnygh.com/preaching-teaching/', changefreq: 'weekly', priority: '0.7' },
   { loc: 'https://sunnygh.com/gospel-countdown/', changefreq: 'weekly', priority: '0.7' },
   { loc: 'https://sunnygh.com/worship-chart/', changefreq: 'weekly', priority: '0.7' },

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PSF Listener's Playlist: Studio | Sunny 88.7 FM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    :root { --sun: #FFB800; --gold: #C8920A; --ink: #1d1b16; --muted: #6b6b6b; --line: #eee6d4; --bg: #fbf8f1; --green: #1E9E52; --red: #c0262d; --display: 'Bricolage Grotesque', system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Figtree, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+    header { background: #fff; border-bottom: 1px solid var(--line); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    header h1 { margin: 0; font: 800 20px/1.2 var(--display); }
+    header .sub { font-size: 13px; color: var(--muted); }
+    main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    h2 { font: 800 19px/1.2 var(--display); margin: 0 0 12px; }
+    button, .btn { font: 700 14px/1 Figtree, sans-serif; border: 0; border-radius: 10px; padding: 11px 16px; cursor: pointer; background: var(--gold); color: #fff; text-decoration: none; display: inline-block; }
+    button.plain { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+    button.small { padding: 7px 10px; font-size: 12.5px; }
+    button:disabled { opacity: .5; cursor: default; }
+    input { font: 500 15px Figtree, sans-serif; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; width: 100%; max-width: 320px; }
+    .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; min-width: 130px; }
+    .stat b { display: block; font: 800 26px/1 var(--display); }
+    .stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 6px; border-bottom: 1px solid var(--line); }
+    td { padding: 10px 6px; border-bottom: 1px solid #f4efe3; vertical-align: top; }
+    tr.done td { opacity: .5; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .draw { text-align: center; padding: 26px 20px; background: linear-gradient(135deg, #fff7df, #fff); }
+    .draw button { font-size: 17px; padding: 15px 26px; }
+    .winner-box { margin-top: 18px; display: none; }
+    .winner-box.show { display: block; }
+    .winner-name { font: 800 32px/1.1 var(--display); margin: 6px 0; }
+    .winner-phone a { font-size: 20px; font-weight: 700; color: var(--green); text-decoration: none; }
+    .err { color: var(--red); font-weight: 600; margin-top: 10px; }
+    .why { font-size: 13px; color: #555; font-style: italic; margin-top: 3px; }
+    .login { max-width: 420px; margin: 60px auto; }
+    .week-nav { display: flex; gap: 8px; align-items: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>PSF Listener's Playlist</h1><div class="sub">Studio view · weekdays 2:05pm</div></div>
+    <div class="week-nav" data-weeknav hidden>
+      <button class="plain small" data-week="-1">← Last week</button>
+      <span class="muted" data-weeklabel></span>
+      <button class="plain small" data-week="1">Next week →</button>
+      <button class="plain small" data-refresh>Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="card login" data-login>
+      <h2>Studio sign-in</h2>
+      <p class="muted">Enter the admin password.</p>
+      <form data-loginform><input type="password" name="key" autocomplete="current-password" placeholder="Admin password" required> <button type="submit" style="margin-top:10px;">Open</button></form>
+      <div class="err" data-loginerr></div>
+    </div>
+
+    <div data-app hidden>
+      <div class="stats" data-stats></div>
+
+      <div class="card draw">
+        <h2>Giveaway draw</h2>
+        <p class="muted">Picks one entry at random from this week's song picks. Each pick is one entry. Past winners this week are left out.</p>
+        <button data-draw>🎁 Draw a winner</button>
+        <div class="err" data-drawerr></div>
+        <div class="winner-box" data-winnerbox>
+          <div class="muted">Winner</div>
+          <div class="winner-name" data-wname></div>
+          <div class="muted" data-wmeta></div>
+          <div class="winner-phone" style="margin-top:8px;" data-wphone></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Playlist chart</h2>
+          <p class="muted" style="margin-top:-6px;">Most-picked first. Tick songs off as you play them; listeners see "Played" on the website.</p>
+          <table><thead><tr><th>#</th><th>Song</th><th>Picks</th><th></th></tr></thead><tbody data-chart></tbody></table>
+        </div>
+        <div class="card">
+          <h2>Winners this week</h2>
+          <table><thead><tr><th>Name</th><th>Phone</th><th></th></tr></thead><tbody data-winners></tbody></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>All picks</h2>
+        <p class="muted" style="margin-top:-6px;">Newest first. Remove spam or joke entries; removed picks leave the chart and the draw.</p>
+        <table><thead><tr><th>When</th><th>Listener</th><th>Song</th><th></th></tr></thead><tbody data-entries></tbody></table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    var API = '/api/psf-playlist';
+    var key = ''; try { key = sessionStorage.getItem('psf-admin') || ''; } catch (e) {}
+    var week = null, thisWeek = null;
+    function $(s) { return document.querySelector(s); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function when(iso) { return new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }); }
+    function shiftWeek(w, n) { var d = new Date(w + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 7 * n); return d.toISOString().slice(0, 10); }
+    function api(method, body) {
+      var url = API + (method === 'GET' ? '?action=list' + (week ? '&week=' + week : '') : (week ? '?week=' + week : ''));
+      return fetch(url, { method: method, headers: { 'content-type': 'application/json', 'x-admin-key': key }, body: body ? JSON.stringify(body) : undefined })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) { var e = new Error(d.error || 'Error'); e.status = r.status; throw e; } return d; }); });
+    }
+
+    function render(d) {
+      thisWeek = d.thisWeek; week = d.week;
+      $('[data-weeklabel]').textContent = 'Week of ' + new Date(week + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }) + (week === thisWeek ? ' (this week)' : '');
+      $('[data-week="1"]').disabled = week >= thisWeek;
+      var phones = {}; d.entries.forEach(function (e) { phones[e.phone] = 1; });
+      $('[data-stats]').innerHTML =
+        '<div class="stat"><b>' + d.entries.length + '</b><span>Picks</span></div>' +
+        '<div class="stat"><b>' + Object.keys(phones).length + '</b><span>Listeners</span></div>' +
+        '<div class="stat"><b>' + d.songs.length + '</b><span>Songs</span></div>' +
+        '<div class="stat"><b>' + d.winners.length + '</b><span>Winners</span></div>';
+      $('[data-chart]').innerHTML = d.songs.length ? d.songs.map(function (s, i) {
+        return '<tr class="' + (s.played ? 'done' : '') + '"><td><b>' + (i + 1) + '</b></td><td><b>' + esc(s.song) + '</b><div class="muted">' + esc(s.artist) + '</div></td><td>' + s.votes + '</td>' +
+          '<td><button class="small ' + (s.played ? 'plain' : '') + '" data-played="' + esc(s.key) + '" data-val="' + (s.played ? '0' : '1') + '">' + (s.played ? 'Undo' : 'Played') + '</button></td></tr>';
+      }).join('') : '<tr><td colspan="4" class="muted">No picks yet.</td></tr>';
+      $('[data-winners]').innerHTML = d.winners.length ? d.winners.slice().reverse().map(function (w) {
+        return '<tr><td><b>' + esc(w.name) + '</b><div class="muted">' + esc(w.location || '') + ' · ' + when(w.at) + '</div><div class="muted">Picked: ' + esc(w.song) + '</div></td><td><a href="tel:' + esc(w.phone) + '">' + esc(w.phone) + '</a></td>' +
+          '<td><button class="small plain" data-undo="' + esc(w.phone) + '" data-at="' + esc(w.at) + '">Remove</button></td></tr>';
+      }).join('') : '<tr><td colspan="3" class="muted">No winners drawn yet.</td></tr>';
+      $('[data-entries]').innerHTML = d.entries.length ? d.entries.map(function (e) {
+        return '<tr><td class="muted">' + when(e.createdAt) + '</td><td><b>' + esc(e.name) + '</b><div class="muted"><a href="tel:' + esc(e.phone) + '">' + esc(e.phone) + '</a>' + (e.location ? ' · ' + esc(e.location) : '') + '</div></td>' +
+          '<td><b>' + esc(e.song) + '</b><div class="muted">' + esc(e.artist) + '</div>' + (e.why ? '<div class="why">“' + esc(e.why) + '”</div>' : '') + '</td>' +
+          '<td><button class="small plain" data-remove="' + esc(e.id) + '">Remove</button></td></tr>';
+      }).join('') : '<tr><td colspan="4" class="muted">No picks yet.</td></tr>';
+    }
+
+    function load() {
+      return api('GET').then(function (d) {
+        $('[data-login]').hidden = true; $('[data-app]').hidden = false; $('[data-weeknav]').hidden = false;
+        render(d);
+      }).catch(function (e) {
+        if (e.status === 401) { key = ''; try { sessionStorage.removeItem('psf-admin'); } catch (x) {} $('[data-login]').hidden = false; $('[data-app]').hidden = true; $('[data-loginerr]').textContent = 'Wrong password.'; }
+        else alert(e.message);
+      });
+    }
+
+    $('[data-loginform]').addEventListener('submit', function (e) {
+      e.preventDefault(); key = e.target.key.value.trim(); $('[data-loginerr]').textContent = '';
+      try { sessionStorage.setItem('psf-admin', key); } catch (x) {}
+      load();
+    });
+    $('[data-refresh]').onclick = load;
+    document.querySelectorAll('[data-week]').forEach(function (b) {
+      b.onclick = function () { week = shiftWeek(week, +b.getAttribute('data-week')); $('[data-winnerbox]').classList.remove('show'); load(); };
+    });
+
+    $('[data-draw]').onclick = function () {
+      var b = this; b.disabled = true; $('[data-drawerr]').textContent = '';
+      api('POST', { action: 'draw' }).then(function (d) {
+        var w = d.winner;
+        $('[data-wname]').textContent = w.name;
+        $('[data-wmeta]').textContent = (w.location ? w.location + ' · ' : '') + 'picked “' + w.song + '” by ' + w.artist;
+        $('[data-wphone]').innerHTML = '<a href="tel:' + esc(w.phone) + '">📞 ' + esc(w.phone) + '</a>';
+        $('[data-winnerbox]').classList.add('show');
+        return load();
+      }).catch(function (e) { $('[data-drawerr]').textContent = e.message; }).then(function () { b.disabled = false; });
+    };
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.dataset.played !== undefined) {
+        t.disabled = true; api('POST', { action: 'played', key: t.dataset.played, played: t.dataset.val === '1' }).then(load).catch(function (x) { alert(x.message); });
+      } else if (t.dataset.undo !== undefined) {
+        if (!confirm('Remove this winner? They can then be drawn again.')) return;
+        api('POST', { action: 'undoWinner', phone: t.dataset.undo, at: t.dataset.at }).then(load).catch(function (x) { alert(x.message); });
+      } else if (t.dataset.remove !== undefined) {
+        if (!confirm('Remove this pick?')) return;
+        api('POST', { action: 'remove', id: t.dataset.remove }).then(load).catch(function (x) { alert(x.message); });
+      }
+    });
+
+    if (key) load();
+  })();
+  </script>
+</body>
+</html>

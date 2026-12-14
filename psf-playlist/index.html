@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pick the PSF Playlist and Win | Sunny 88.7 FM</title>
+  <meta name="description" content="You choose the songs on Positive Soul Food. Pick your favourite gospel songs for the PSF Listener's Playlist, weekdays at 2:05pm on Sunny 88.7 FM, and every pick enters you into our giveaways.">
+  <link rel="canonical" href="https://sunnygh.com/psf-playlist/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sunnygh.com/psf-playlist/">
+  <meta property="og:title" content="You pick the playlist. You could win.">
+  <meta property="og:description" content="Choose the songs for the PSF Listener's Playlist on Sunny 88.7 FM, weekdays at 2:05pm. Every pick is an entry into our giveaways.">
+  <meta name="theme-color" content="#FFB800">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/sunny-forms.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8W4N24JZK"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W8W4N24JZK');</script>
+  <style>
+    .chart-card { margin-top: 28px; }
+    .chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .chart-head h2 { margin: 0; font: 800 24px/1.15 var(--display); letter-spacing: -0.01em; }
+    .chart-meta { font-size: 13px; color: #6b6b6b; }
+    .songs { list-style: none; margin: 14px 0 0; padding: 0; }
+    .songs li { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #f0ebe0; }
+    .songs li:first-child { border-top: 0; }
+    .rank { font: 800 20px/1 var(--display); color: #C8920A; text-align: center; }
+    .s-title { font-weight: 700; line-height: 1.3; }
+    .s-artist { font-size: 14px; color: #6b6b6b; }
+    .s-votes { font-size: 12px; color: #8a8a8a; margin-top: 2px; }
+    .played { display: inline-block; font-size: 11px; font-weight: 700; color: #1E9E52; background: #E6F6EC; border-radius: 99px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
+    .pick-btn { border: 1.5px solid #E8D9B0; background: #fff; color: #8a6400; font: 700 13px/1 inherit; font-family: inherit; padding: 9px 12px; border-radius: 99px; cursor: pointer; white-space: nowrap; }
+    .pick-btn:hover { background: var(--sun-soft); }
+    .empty-chart { padding: 18px 0 6px; color: #6b6b6b; }
+    .winners { margin-top: 16px; padding: 14px 16px; background: var(--sun-soft); border-radius: 12px; font-size: 14px; }
+    .winners strong { display: block; margin-bottom: 4px; }
+    .prize { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1.5px dashed #E8C766; border-radius: 14px; padding: 16px 18px; margin: 0 0 22px; }
+    .prize .gift { font-size: 28px; line-height: 1; }
+    .prize p { margin: 0; font-size: 15px; line-height: 1.55; }
+    .when { display: inline-block; margin-top: 14px; background: rgba(255,255,255,.75); border-radius: 99px; padding: 8px 16px; font-weight: 700; font-size: 14px; }
+    .small-print { font-size: 12.5px; color: #8a8a8a; line-height: 1.6; margin-top: 18px; }
+  </style>
+<!--SEO--><meta property="og:image" content="https://sunnygh.com/sunny-fm-logo.png"><meta property="og:site_name" content="Sunny 88.7 FM"><meta name="twitter:card" content="summary_large_image"><!--/SEO-->
+<!--XMAS--><link rel="stylesheet" href="/assets/christmas/christmas.css?v=1"><script src="/assets/christmas/christmas.js?v=1" defer></script><!--/XMAS-->
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span>Sunny 88.7 FM</a>
+    <a class="home-link" href="/">sunnygh.com</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="sun" aria-hidden="true"></div>
+      <p class="heard">Positive Soul Food · PSF Listener's Playlist</p>
+      <h1>You pick the playlist. You could win.</h1>
+      <p class="lede">Tell us the gospel songs you want to hear. The most-picked songs play on Sunny, and every pick enters you into our giveaway.</p>
+      <span class="when">🎧 Weekdays at 2:05pm on 88.7 FM</span>
+    </section>
+
+    <div class="wrap">
+      <div class="prize">
+        <div class="gift" aria-hidden="true">🎁</div>
+        <p><strong>Every song you pick is one entry into the giveaway.</strong> Pick up to 3 songs a week for more chances. We draw winners live on air during the PSF Listener's Playlist and call them on the number they give us.</p>
+      </div>
+
+      <div class="card">
+        <form id="pick-form" novalidate>
+          <div class="form-error" role="alert"></div>
+
+          <div class="row">
+            <div class="field">
+              <label for="song">Song</label>
+              <input id="song" name="song" type="text" maxlength="100" placeholder="e.g. Great Change (Nsesaeɛ Kɛseɛ)" required>
+            </div>
+            <div class="field">
+              <label for="artist">Artist</label>
+              <input id="artist" name="artist" type="text" maxlength="100" placeholder="e.g. Piesie Esther" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="why">Why this song? <span class="opt">(optional, we may read it on air)</span></label>
+            <textarea id="why" name="why" maxlength="200" placeholder="e.g. This song carried me through a hard season this year."></textarea>
+            <p class="hint"><span data-count>0</span> of 200 characters.</p>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="e.g. Akosua Mensah" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="024 123 4567" required>
+              <p class="hint">We only use it to call you if you win.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="location">Where are you listening from? <span class="opt">(optional)</span></label>
+            <input id="location" name="location" type="text" autocomplete="address-level2" maxlength="80" placeholder="e.g. Madina, or London">
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn" type="submit">Pick this song</button>
+        </form>
+
+        <div class="success" role="status" tabindex="-1">
+          <div class="tick" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2>Your pick is in</h2>
+          <p data-success-text>You're in this week's giveaway draw.</p>
+          <div class="btn-stack">
+            <a class="btn btn-wa" data-share href="#" target="_blank" rel="noopener">Get friends to pick it on WhatsApp</a>
+            <button class="btn btn-plain" type="button" data-again>Pick another song</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-head">
+          <h2>This week's most-picked songs</h2>
+          <span class="chart-meta" data-meta></span>
+        </div>
+        <ol class="songs" data-songs><li class="empty-chart" style="display:block;">Loading the chart…</li></ol>
+        <div class="winners" data-winners hidden></div>
+      </div>
+
+      <h2 class="next-title">How it works</h2>
+      <ol class="steps">
+        <li><span>Pick a gospel song you love. Tap "Pick this one too" on the chart to back a song someone else chose.</span></li>
+        <li><span>The most-picked songs play on the PSF Listener's Playlist, weekdays at 2:05pm. A new chart starts every Monday.</span></li>
+        <li><span>Every pick is one entry. We draw winners live on air and call them on the number they gave.</span></li>
+      </ol>
+      <p class="small-print">Up to 3 song picks per phone number each week. Winners are drawn at random from that week's picks and announced on Sunny 88.7 FM. Your phone number is never shown on this page or read on air.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap"><a href="/">Sunny 88.7 FM</a>. <a href="/listen-live/">Listen live</a> or see the <a href="/top-10/">Top 10 Gospel Countdown</a>.</div>
+  <!--STARCOM--><div style="max-width:1100px;margin:24px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.6;text-align:center;color:rgba(255,255,255,.55);">Sunny 88.7 FM is a Starcom Group station. Our sister station is <a href="https://spiritgh.com/?utm_source=sunnygh&utm_medium=sister&utm_campaign=starcom" style="color:#C8920A;font-weight:600;text-decoration:none;">Spirit 88.3 FM in Kumasi</a>.</div><!--/STARCOM-->
+<!--LEGAL--><div style="text-align:center;font-size:12px;opacity:.6;margin-top:14px;"><a href="/privacy-policy/" style="color:inherit;">Privacy Policy</a> · <a href="/terms/" style="color:inherit;">Terms of Use</a></div><!--/LEGAL--></footer>
+
+  <script>
+  (function () {
+    var API = '/api/psf-playlist';
+    var form = document.getElementById('pick-form');
+    var card = form.parentNode, success = card.querySelector('.success');
+    var errBox = form.querySelector('.form-error'), btn = form.querySelector('button[type="submit"]');
+    var why = document.getElementById('why'), count = form.querySelector('[data-count]');
+    why.addEventListener('input', function () { count.textContent = why.value.length; });
+
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function showError(msg) { errBox.textContent = msg; errBox.classList.add('show'); errBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    function ordinal(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+
+    // Remember name, phone and location on this device so repeat picks are quick.
+    try {
+      var saved = JSON.parse(localStorage.getItem('sunny-psf-me') || 'null');
+      if (saved) ['name', 'phone', 'location'].forEach(function (k) { if (saved[k]) form.elements[k].value = saved[k]; });
+    } catch (e) {}
+
+    function loadChart() {
+      fetch(API + '?action=chart').then(function (r) { return r.json(); }).then(function (d) {
+        var list = document.querySelector('[data-songs]');
+        document.querySelector('[data-meta]').textContent = d.listeners ? d.listeners + (d.listeners === 1 ? ' listener' : ' listeners') + ' · ' + d.picks + (d.picks === 1 ? ' pick' : ' picks') : '';
+        if (!d.songs || !d.songs.length) {
+          list.innerHTML = '<li class="empty-chart" style="display:block;">No picks yet this week. Be the first, and your song starts at No. 1.</li>';
+        } else {
+          list.innerHTML = d.songs.map(function (s, i) {
+            return '<li><span class="rank">' + (i + 1) + '</span><div><div class="s-title">' + esc(s.song) + (s.played ? '<span class="played">Played</span>' : '') + '</div><div class="s-artist">' + esc(s.artist) + '</div><div class="s-votes">' + s.votes + (s.votes === 1 ? ' pick' : ' picks') + '</div></div>' +
+              '<button class="pick-btn" type="button" data-song="' + esc(s.song) + '" data-artist="' + esc(s.artist) + '">Pick this one too</button></li>';
+          }).join('');
+        }
+        var w = document.querySelector('[data-winners]');
+        if (d.winners && d.winners.length) { w.hidden = false; w.innerHTML = '<strong>🎉 This week’s winners</strong>' + d.winners.map(function (x) { return esc(x.name); }).join(', '); }
+      }).catch(function () {
+        document.querySelector('[data-songs]').innerHTML = '<li class="empty-chart" style="display:block;">The chart couldn’t load. Refresh the page to try again.</li>';
+      });
+    }
+    loadChart();
+
+    document.querySelector('[data-songs]').addEventListener('click', function (e) {
+      var b = e.target.closest('.pick-btn'); if (!b) return;
+      if (form.hidden) { form.hidden = false; success.classList.remove('show'); }
+      form.elements.song.value = b.getAttribute('data-song');
+      form.elements.artist.value = b.getAttribute('data-artist');
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { (form.elements.name.value ? form.elements.why : form.elements.name).focus(); }, 400);
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errBox.classList.remove('show');
+      var fd = new FormData(form), body = { action: 'pick' };
+      ['song', 'artist', 'why', 'name', 'phone', 'location', 'website'].forEach(function (k) { body[k] = String(fd.get(k) || '').trim(); });
+      if (body.song.length < 1) return showError('Enter the name of the song.');
+      if (body.artist.length < 1) return showError('Enter the artist who sings it.');
+      if (!body.name) return showError('Enter your name so we can call it on air.');
+      if (body.phone.replace(/\D/g, '').length < 10) return showError('Enter a phone number like 024 123 4567 so we can reach you if you win.');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok || !res.d.ok) throw new Error(res.d.error || 'Something went wrong. Please try again.');
+          try { localStorage.setItem('sunny-psf-me', JSON.stringify({ name: body.name, phone: body.phone, location: body.location })); } catch (e) {}
+          if (typeof window.gtag === 'function') window.gtag('event', 'psf_pick');
+          var d = res.d;
+          success.querySelector('[data-success-text]').textContent = '“' + d.song + '” is ' + (d.rank === 1 ? 'No. 1' : 'at No. ' + d.rank) + ' this week with ' + d.votes + (d.votes === 1 ? ' pick' : ' picks') + '. You’re in this week’s giveaway draw. Listen weekdays at 2:05pm.';
+          success.querySelector('[data-share]').href = 'https://wa.me/?text=' + encodeURIComponent('I just picked "' + d.song + '" by ' + d.artist + ' for the PSF Listener’s Playlist on Sunny 88.7 FM (weekdays 2:05pm). Pick it too so it plays, and you could win a giveaway: https://sunnygh.com/psf-playlist/');
+          form.hidden = true; success.classList.add('show'); success.focus();
+          ['song', 'artist', 'why'].forEach(function (k) { form.elements[k].value = ''; }); count.textContent = '0';
+          loadChart();
+        })
+        .catch(function (err) { showError(err.message); })
+        .then(function () { btn.disabled = false; btn.textContent = 'Pick this song'; });
+    });
+
+    success.querySelector('[data-again]').addEventListener('click', function () {
+      success.classList.remove('show'); form.hidden = false; form.elements.song.focus();
+    });
+  })();
+  </script>
+</body>
+</html>
