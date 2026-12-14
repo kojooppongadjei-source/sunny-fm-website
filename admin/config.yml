@@ -71,6 +71,32 @@ collections:
         default: "Faith & Family"
 
   # ───────────────────────────────
+  # OPINION
+  # ───────────────────────────────
+  - name: "opinion"
+    label: "Opinion"
+    label_singular: "Opinion Article"
+    folder: "content/opinion"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{author}} — {{date}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Writer's Name", name: "author", widget: "string" }
+      - { label: "Writer's Title (e.g. Marriage Counsellor, Pastor, Columnist)", name: "author_title", widget: "string", required: false }
+      - { label: "Writer's Photo", name: "author_photo", widget: "image", required: false }
+      - { label: "Writer's Short Bio", name: "author_bio", widget: "text", required: false }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Summary (shown on Opinion list page)", name: "summary", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options: ["Faith & Culture", "Marriage & Relationships", "Family & Parenting", "Church Life", "Society", "Work & Money", "Health & Wellness"]
+        default: "Faith & Culture"
+
+  # ───────────────────────────────
   # PRAYER & TESTIMONIES
   # ───────────────────────────────
   - name: "prayer_testimonies"
