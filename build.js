@@ -1501,7 +1501,7 @@ buildTestimonyThankYouPage();
 // the existing client-side JS still runs afterward to keep them fresh.
 function renderNewsCardHtml(p) {
   const img = p.image
-    ? `<img class="news-card-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title || '')}">`
+    ? `<img class="news-card-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title || '')}"${p.image_position ? ` style="object-position:${escapeHtml(p.image_position)};"` : ''}>`
     : `<div class="news-card-img-placeholder">📰</div>`;
   const tags = [].concat(p.category ? [p.category] : [], p.tags || []);
   const cat = tags.length ? tags[0] : 'News';
@@ -1867,6 +1867,7 @@ function injectHomepageCards(collectionsPosts) {
   const indexPath = path.join(ROOT, 'index.html');
   let html = fs.readFileSync(indexPath, 'utf8');
   html = html.replace(/<!-- SISTER STATION -->[\s\S]*?<!-- END SISTER STATION -->\n?/g, '');
+  html = html.replace(/<!-- OPINION -->[\s\S]*?<!-- END OPINION -->\n?/g, '');
 
   const newsPosts = (collectionsPosts['news'] || []).slice(0, 6);
   // The latest weekly Gospel Top 10 chart leads the Latest News row
@@ -1889,13 +1890,26 @@ function injectHomepageCards(collectionsPosts) {
     (match, open, close) => `${open}${eventsHtml}${close}`
   );
 
+  // Opinion columns row, sits right under Latest News (inserted after the news
+  // replacement above, because that regex expects news to be followed by PREACHING)
+  const opinionPosts = (collectionsPosts['opinion'] || []).slice(0, 6);
+  if (opinionPosts.length) {
+    const opinionCards = opinionPosts.map(p => renderNewsCardHtml({
+      ...p,
+      category: p.author ? `Opinion · ${p.author}` : 'Opinion',
+      tags: [],
+    })).join('');
+    html = html.replace('<!-- PREACHING & TEACHING -->',
+      `<!-- OPINION -->\n<div class="section">\n  <div class="section-inner">\n    <div class="section-hdr">\n      <a href="/opinion/" class="section-title" style="text-decoration:none;">Opinion</a>\n      <a href="/opinion/" class="section-see-all">See all →</a>\n    </div>\n    <div class="scroll-row" id="opinion-row">${opinionCards}</div>\n  </div>\n</div>\n<!-- END OPINION -->\n\n<!-- PREACHING & TEACHING -->`);
+  }
+
   if (SISTER_NEWS.length) {
     html = html.replace('<!-- PREACHING & TEACHING -->',
       `<!-- SISTER STATION -->\n<div class="section">\n  <div class="section-inner">${renderSisterSection('home')}</div>\n</div>\n<!-- END SISTER STATION -->\n\n<!-- PREACHING & TEACHING -->`);
   }
 
   fs.writeFileSync(indexPath, html);
-  console.log(`Injected ${topChart ? 'Gospel Top 10 + ' : ''}${newsPosts.length} news card(s) and ${upcomingEvents.length} event card(s) into homepage.`);
+  console.log(`Injected ${topChart ? 'Gospel Top 10 + ' : ''}${newsPosts.length} news card(s), ${opinionPosts.length} opinion card(s) and ${upcomingEvents.length} event card(s) into homepage.`);
 }
 
 // ── LINK HOMEPAGE PREACHING & TEACHING CARDS ──
