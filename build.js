@@ -1803,7 +1803,7 @@ a.yd-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08
           </div>
           <div class="yd-next" id="yd-next"></div>
           <div class="yd-actions">
-            <a class="yd-btn yd-btn-gold" href="/listen-live/" onclick="if(window.sfpToggle){window.sfpToggle();return false;}">▶ Listen Live</a>
+            <a class="yd-btn yd-btn-gold" id="yd-listen" href="/listen-live/" onclick="return window.ydListen ? window.ydListen(this) : true;">▶ Listen Live</a>
             <a class="yd-btn" href="/listen-live/" style="background:rgba(255,255,255,.1);color:#fff;">Full schedule</a>
           </div>
         </div>
@@ -1846,6 +1846,25 @@ a.yd-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08
     }catch(e){}
   }
   update();setInterval(update,60000);
+  // Listen Live: play in the footer player with visible feedback; if the stream
+  // hasn't started within 5 seconds, open the Listen Live page instead.
+  window.ydListen=function(btn){
+    try{
+      if(!window.sfpToggle||!document.getElementById('sfp-eq'))return true;
+      var eq=document.getElementById('sfp-eq'),label='▶ Listen Live';
+      if(eq.classList.contains('active')){window.sfpToggle();btn.textContent=label;return false;}
+      window.sfpToggle();
+      btn.textContent='⏳ Connecting…';
+      var tries=0,iv=setInterval(function(){
+        tries++;
+        if(eq.classList.contains('active')){clearInterval(iv);btn.textContent='❚❚ Pause';}
+        else if(tries>=20){clearInterval(iv);btn.textContent=label;location.href='/listen-live/';}
+      },250);
+      return false;
+    }catch(e){return true;}
+  };
+  // Keep the button in step if the footer player is paused or played directly
+  setInterval(function(){var b=document.getElementById('yd-listen'),eq=document.getElementById('sfp-eq');if(!b||!eq||/Connecting/.test(b.textContent))return;b.textContent=eq.classList.contains('active')?'❚❚ Pause':'▶ Listen Live';},1000);
 })();
 </script>
 <!-- END YOUR DAY -->
