@@ -2,8 +2,8 @@
 category: Ministry
 title: Indecently Dressed Brides Will Be Walked Out of Weddings, Pastor Adeboye Warns
 date: 2026-12-14T09:00:00.000+00:00
-image: /assets/uploads/pastor-adeboye-indecently-dressed-brides-weddings-sunny-fm.jpg
-image_position: left center
+image: /assets/uploads/pastor-adeboye-holy-ghost-congress-2026-sunny-fm.jpg
+image_position: 70% 30%
 summary: 'The RCCG General Overseer has called for a renewed commitment to modesty, warning that church weddings could be cancelled over inappropriate dressing.'
 seo_title: 'Pastor Adeboye: Indecently Dressed Brides Will Be Walked Out of RCCG Weddings'
 tags:
