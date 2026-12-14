@@ -7,7 +7,7 @@ image: /assets/uploads/when-money-gets-tight-hold-your-marriage-closer.jpg
 image_position: center 30%
 summary: 'Financial hardship can test even the strongest marriages. But how couples treat each other during difficult seasons can make all the difference.'
 seo_title: 'When Money Gets Tight, Hold Your Marriage Closer: Marriage and Financial Hardship'
-category: Marriage & Relationships
+category: Marriage
 ---
 
 It is easy to love when life is going well. The bills are paid, careers are flourishing, the children are comfortable and there is enough money for the occasional holiday. But what happens when the business begins to struggle, the promotion never comes or the salary suddenly stops?

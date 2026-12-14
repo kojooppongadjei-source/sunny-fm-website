@@ -58,12 +58,6 @@ const COLLECTIONS = {
     urlPath: 'lifestyle',
     label: 'Lifestyle',
   },
-  'opinion': {
-    urlPath: 'opinion',
-    label: 'Opinion',
-    seoTitle: 'Opinion: Christian Lifestyle Columns & Commentary | Sunny 88.7 FM',
-    seoDescription: 'Opinion columns and commentary on faith, marriage, family, culture and everyday Christian living in Ghana, from Sunny 88.7 FM contributors.',
-  },
   'prayer-testimonies': {
     urlPath: 'prayer-testimonies',
     label: 'Prayer & Testimonies',
@@ -298,7 +292,7 @@ function buildCollection(collectionFolder, config) {
       submitted_by: data.submitted_by || null,
       preacher: data.preacher || null,
       preacher_bio: data.preacher_bio || null,
-      // Opinion-specific fields
+      // Writer byline fields (Lifestyle columns)
       author: data.author || null,
       author_title: data.author_title || null,
       author_photo: data.author_photo || null,
@@ -449,8 +443,8 @@ function buildCollection(collectionFolder, config) {
       </div>
     ` : '';
 
-    const isOpinion = config.urlPath === 'opinion';
-    const opinionAuthorHtml = isOpinion && post.author ? `
+    const isLifestyle = config.urlPath === 'lifestyle';
+    const lifestyleAuthorHtml = isLifestyle && post.author ? `
       <div style="display:flex;gap:16px;align-items:flex-start;background:var(--cream);border-radius:12px;padding:20px 24px;margin:28px 0 16px;">
         ${post.author_photo ? `<img src="${escapeHtml(post.author_photo)}" alt="${escapeHtml(post.author)}" loading="lazy" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;">` : ''}
         <div>
@@ -459,13 +453,13 @@ function buildCollection(collectionFolder, config) {
           ${post.author_bio ? `<div style="font-size:14px;line-height:1.7;color:#444;">${escapeHtml(post.author_bio)}</div>` : ''}
         </div>
       </div>` : '';
-    const opinionFooterHtml = isOpinion ? `
-      ${opinionAuthorHtml}
-      <p style="font-size:13px;color:#777;font-style:italic;margin:0 0 20px;">The views expressed in this article are the writer's own and do not necessarily reflect those of Sunny 88.7 FM.</p>
+    const lifestyleFooterHtml = isLifestyle ? `
+      ${lifestyleAuthorHtml}
+      ${post.author ? `<p style="font-size:13px;color:#777;font-style:italic;margin:0 0 20px;">The views expressed in this article are the writer's own and do not necessarily reflect those of Sunny 88.7 FM.</p>` : ''}
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;">
         <a href="https://wa.me/?text=${encodeURIComponent(post.title + '\n\nhttps://sunnygh.com' + post.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:11px 22px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;">💬 Share on WhatsApp</a>
         <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://sunnygh.com' + post.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#1877f2;color:#fff;padding:11px 22px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;">Share on Facebook</a>
-        <a href="/opinion/#write-for-us" style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--border);color:var(--dark);padding:11px 22px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;">✍️ Write for Sunny Opinion</a>
+        <a href="/lifestyle/#write-for-us" style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--border);color:var(--dark);padding:11px 22px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;">✍️ Write for Sunny Lifestyle</a>
       </div>` : '';
 
     const bodyHtml = `
@@ -479,7 +473,7 @@ function buildCollection(collectionFolder, config) {
       ${eventInfoHtml}
       <div class="post-body">${effectiveBodyHtml}</div>
       ${preacherBioHtml}
-      ${opinionFooterHtml}
+      ${lifestyleFooterHtml}
       ${dailyBreadPrayerHtml}
       ${dailyBreadShareHtml}
       ${config.urlPath === 'news' ? renderSisterSection('article') : ''}
@@ -572,7 +566,7 @@ function buildCollection(collectionFolder, config) {
         ? `<img class="post-card-img" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}"${post.image_position ? ` style="object-position:${escapeHtml(post.image_position)};"` : ''}>`
         : config.urlPath === 'daily-bread'
           ? `<div class="post-card-img" style="display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(135deg,#1a1200,#0A0E1A);">📖</div>`
-          : `<div class="post-card-img" style="display:flex;align-items:center;justify-content:center;font-size:32px;">${config.urlPath === 'preaching-teaching' ? '📖' : config.urlPath === 'prayer-testimonies' ? '🙏' : config.urlPath === 'lifestyle' ? '✨' : config.urlPath === 'opinion' ? '✍️' : config.urlPath === 'gospel-countdown' ? '🎵' : config.urlPath === 'worship-chart' ? '🌍' : config.urlPath === 'contemporary-chart' ? '🎧' : '📰'}</div>`;
+          : `<div class="post-card-img" style="display:flex;align-items:center;justify-content:center;font-size:32px;">${config.urlPath === 'preaching-teaching' ? '📖' : config.urlPath === 'prayer-testimonies' ? '🙏' : config.urlPath === 'lifestyle' ? '✨' : config.urlPath === 'gospel-countdown' ? '🎵' : config.urlPath === 'worship-chart' ? '🌍' : config.urlPath === 'contemporary-chart' ? '🎧' : '📰'}</div>`;
       const cardSummary = config.urlPath === 'daily-bread' && post.scripture_ref
         ? `<span style="color:var(--gold-dark);font-weight:700;">${escapeHtml(post.scripture_ref)}</span> — ${escapeHtml(post.summary)}`
         : escapeHtml(post.summary);
@@ -660,14 +654,14 @@ function buildCollection(collectionFolder, config) {
     ${testimonySuccessBanner}
     ${cardsHtml}
     ${testimonyForm}
-    ${config.urlPath === 'opinion' ? `
+    ${config.urlPath === 'lifestyle' ? `
     <div id="write-for-us" style="background:var(--cream);border-radius:16px;padding:2rem 1.5rem;margin-top:2rem;">
       <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-dark);font-weight:700;margin-bottom:8px;">Write for us</div>
       <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;margin-bottom:8px;">Have something to say?</h2>
-      <p style="font-size:14px;color:#555;margin-bottom:18px;line-height:1.7;">We welcome thoughtful opinion pieces on faith, marriage, family, culture, work and everyday Christian living. Send your article (600 to 1,200 words), a short bio and a clear photo of yourself. Our editors review every submission and may edit for length and clarity.</p>
+      <p style="font-size:14px;color:#555;margin-bottom:18px;line-height:1.7;">We welcome thoughtful lifestyle and opinion pieces on faith, marriage, family, culture, work and everyday Christian living. Send your article (600 to 1,200 words), a short bio and a clear photo of yourself. Our editors review every submission and may edit for length and clarity.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="mailto:info@sunnygh.com?subject=${encodeURIComponent('Opinion submission')}" style="display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;">✉️ Email info@sunnygh.com</a>
-        <a href="https://wa.me/233545223324?text=${encodeURIComponent('Hi Sunny FM, I would like to submit an opinion article.')}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;">💬 WhatsApp us</a>
+        <a href="mailto:info@sunnygh.com?subject=${encodeURIComponent('Lifestyle article submission')}" style="display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;">✉️ Email info@sunnygh.com</a>
+        <a href="https://wa.me/233545223324?text=${encodeURIComponent('Hi Sunny FM, I would like to submit a lifestyle article.')}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;">💬 WhatsApp us</a>
       </div>
     </div>` : ''}
   `;
@@ -692,7 +686,6 @@ function getCollectionEmoji(urlPath) {
   switch (urlPath) {
     case 'news': return '📰';
     case 'lifestyle': return '✨';
-    case 'opinion': return '✍️';
     case 'prayer-testimonies': return '🙏';
     case 'preaching-teaching': return '📖';
     case 'events': return '📅';
@@ -707,7 +700,6 @@ function getCollectionTagline(urlPath) {
   switch (urlPath) {
     case 'news': return 'The latest news and announcements from Sunny 88.7 FM and our community.';
     case 'lifestyle': return "Faith is not just for Sundays. It's how we love, parent, eat, work, and live.";
-    case 'opinion': return 'Columns and commentary on faith, family, culture and everyday Christian living, from voices across our community.';
     case 'prayer-testimonies': return "You don't have to carry it alone. Bring your needs to God with us — and be encouraged by what He has already done.";
     case 'preaching-teaching': return 'Catch up on sermons and teachings from our roster of pastors and ministers.';
     case 'events': return 'Crusades, conferences, and community programs from Sunny 88.7 FM.';
@@ -1867,7 +1859,7 @@ function injectHomepageCards(collectionsPosts) {
   const indexPath = path.join(ROOT, 'index.html');
   let html = fs.readFileSync(indexPath, 'utf8');
   html = html.replace(/<!-- SISTER STATION -->[\s\S]*?<!-- END SISTER STATION -->\n?/g, '');
-  html = html.replace(/<!-- OPINION -->[\s\S]*?<!-- END OPINION -->\n?/g, '');
+  html = html.replace(/<!-- (?:OPINION|LIFESTYLE ROW) -->[\s\S]*?<!-- END (?:OPINION|LIFESTYLE ROW) -->\n?/g, '');
 
   const newsPosts = (collectionsPosts['news'] || []).slice(0, 6);
   // The latest weekly Gospel Top 10 chart leads the Latest News row
@@ -1890,17 +1882,17 @@ function injectHomepageCards(collectionsPosts) {
     (match, open, close) => `${open}${eventsHtml}${close}`
   );
 
-  // Opinion columns row, sits right under Latest News (inserted after the news
+  // Lifestyle row, sits right under Latest News (inserted after the news
   // replacement above, because that regex expects news to be followed by PREACHING)
-  const opinionPosts = (collectionsPosts['opinion'] || []).slice(0, 6);
-  if (opinionPosts.length) {
-    const opinionCards = opinionPosts.map(p => renderNewsCardHtml({
+  const lifestylePosts = (collectionsPosts['lifestyle'] || []).slice(0, 6);
+  if (lifestylePosts.length) {
+    const lifestyleCards = lifestylePosts.map(p => renderNewsCardHtml({
       ...p,
-      category: p.author ? `Opinion · ${p.author}` : 'Opinion',
+      category: p.author ? `Lifestyle · ${p.author}` : (p.category || 'Lifestyle'),
       tags: [],
     })).join('');
     html = html.replace('<!-- PREACHING & TEACHING -->',
-      `<!-- OPINION -->\n<div class="section">\n  <div class="section-inner">\n    <div class="section-hdr">\n      <a href="/opinion/" class="section-title" style="text-decoration:none;">Opinion</a>\n      <a href="/opinion/" class="section-see-all">See all →</a>\n    </div>\n    <div class="scroll-row" id="opinion-row">${opinionCards}</div>\n  </div>\n</div>\n<!-- END OPINION -->\n\n<!-- PREACHING & TEACHING -->`);
+      `<!-- LIFESTYLE ROW -->\n<div class="section">\n  <div class="section-inner">\n    <div class="section-hdr">\n      <a href="/lifestyle/" class="section-title" style="text-decoration:none;">Lifestyle</a>\n      <a href="/lifestyle/" class="section-see-all">See all →</a>\n    </div>\n    <div class="scroll-row" id="lifestyle-row">${lifestyleCards}</div>\n  </div>\n</div>\n<!-- END LIFESTYLE ROW -->\n\n<!-- PREACHING & TEACHING -->`);
   }
 
   if (SISTER_NEWS.length) {
@@ -1909,7 +1901,7 @@ function injectHomepageCards(collectionsPosts) {
   }
 
   fs.writeFileSync(indexPath, html);
-  console.log(`Injected ${topChart ? 'Gospel Top 10 + ' : ''}${newsPosts.length} news card(s), ${opinionPosts.length} opinion card(s) and ${upcomingEvents.length} event card(s) into homepage.`);
+  console.log(`Injected ${topChart ? 'Gospel Top 10 + ' : ''}${newsPosts.length} news card(s), ${lifestylePosts.length} lifestyle card(s) and ${upcomingEvents.length} event card(s) into homepage.`);
 }
 
 // ── LINK HOMEPAGE PREACHING & TEACHING CARDS ──
@@ -2179,7 +2171,6 @@ const STATIC_PAGES = [
   { loc: 'https://sunnygh.com/start-right/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/time-with-ananse/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/lifestyle/', changefreq: 'weekly', priority: '0.7' },
-  { loc: 'https://sunnygh.com/opinion/', changefreq: 'weekly', priority: '0.7' },
   { loc: 'https://sunnygh.com/preaching-teaching/', changefreq: 'weekly', priority: '0.7' },
   { loc: 'https://sunnygh.com/gospel-countdown/', changefreq: 'weekly', priority: '0.7' },
   { loc: 'https://sunnygh.com/worship-chart/', changefreq: 'weekly', priority: '0.7' },

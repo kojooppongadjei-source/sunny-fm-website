@@ -233,3 +233,9 @@
   from = "/*"
   to = "/404.html"
   status = 404
+
+[[redirects]]
+  from = "/opinion/*"
+  to = "/lifestyle/:splat"
+  status = 301
+  force = true
