@@ -2,6 +2,7 @@
 category: Ministry
 title: A Medieval Church Burns, But a Village Refuses to Give Up
 date: 2026-12-15T19:20:00.000+00:00
+image: /assets/uploads/st-giles-church-noke-fire-sunny-fm.jpg
 summary: 'Fire gutted St Giles Church in Noke, near Oxford, days before Christmas. The church community has vowed to rebuild, and a fundraiser is already under way.'
 seo_title: 'St Giles Church, Noke: Village Vows to Rebuild After Fire'
 tags:

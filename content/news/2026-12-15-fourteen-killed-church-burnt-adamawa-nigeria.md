@@ -2,6 +2,7 @@
 category: News
 title: Fourteen Killed, Church and Homes Burnt in Attack on Adamawa Community in Nigeria
 date: 2026-12-15T19:30:00.000+00:00
+image: /assets/uploads/adamawa-mbalwaha-attack-burnt-homes-sunny-fm.jpg
 summary: 'Suspected Boko Haram fighters attacked Mbalwaha in Adamawa State, killing 14 people, abducting a nine-year-old girl and setting a church and dozens of homes ablaze.'
 seo_title: '14 Killed, Church Burnt in Adamawa Attack, Nigeria'
 tags:
