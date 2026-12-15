@@ -3,7 +3,6 @@ category: Ministry
 title: Gospel Star William Murphy Apologises After Urging Church Members to Use Credit Cards for Offerings
 date: 2026-12-15T19:40:00.000+00:00
 image: /assets/uploads/bishop-william-murphy-iii-sunny-fm.jpg
-image_position: 50% 25%
 summary: 'The Atlanta pastor and Grammy-nominated singer says a resurfaced sermon clip was offensive and confusing, but the debate over faith, giving and debt is far from over.'
 seo_title: 'William Murphy Apologises Over Credit Card Offering Sermon'
 tags:

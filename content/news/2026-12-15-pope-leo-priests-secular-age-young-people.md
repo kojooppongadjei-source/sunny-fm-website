@@ -3,7 +3,6 @@ category: Ministry
 title: Is the Church Losing Young People? Pope Leo Calls for a Rethink of Ministry
 date: 2026-12-15T19:25:00.000+00:00
 image: /assets/uploads/pope-leo-xiv-italian-clergy-sunny-fm.jpg
-image_position: 50% 30%
 summary: 'Meeting more than 3,000 priests, Pope Leo XIV said today is not an easy time for faith, and urged a fresh look at how the Church supports families and young people.'
 seo_title: 'Pope Leo XIV Calls Priests to Rethink Ministry in a Secular Age'
 tags:

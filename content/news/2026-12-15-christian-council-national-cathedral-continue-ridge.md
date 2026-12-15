@@ -3,7 +3,6 @@ category: News
 title: Ghana's Christian Leaders Back National Cathedral at Ridge, But Set Conditions
 date: 2026-12-15T19:35:00.000+00:00
 image: /assets/uploads/rev-enoch-nii-narh-thompson-christian-council-sunny-fm.jpg
-image_position: 50% 30%
 summary: 'The Christian Council of Ghana wants the project to continue under church leadership and private funding, but not before its finances and contracts are fully examined.'
 seo_title: 'Christian Council Backs National Cathedral at Ridge, With Conditions'
 tags:
