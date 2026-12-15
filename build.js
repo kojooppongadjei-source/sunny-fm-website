@@ -112,6 +112,7 @@ const GA_SNIPPET = `<!-- Google tag (gtag.js) -->
   gtag('config', 'G-W8W4N24JZK');
 </script>`;
 
+const LEGAL_LINKS = `<a href="/about/" style="color:inherit;">About Us</a> · <a href="/contact/" style="color:inherit;">Contact</a> · <a href="/privacy-policy/" style="color:inherit;">Privacy Policy</a> · <a href="/terms/" style="color:inherit;">Terms of Use</a>`;
 const ADSENSE_SNIPPET = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3442619894645176"
      crossorigin="anonymous"></script>`;
 
@@ -1626,8 +1627,11 @@ function injectSeoAndLegal() {
       if (canon && !/property="og:url"/.test(head)) tags.push(`<meta property="og:url" content="${canon[1]}">`);
       if (!/name="twitter:card"/.test(head)) tags.push(`<meta name="twitter:card" content="summary_large_image">`);
       if (tags.length) { html = html.replace('</head>', `<!--SEO-->${tags.join('')}<!--/SEO-->\n</head>`); ogCount++; }
+      if (/<!--LEGAL-->/.test(html) && !/<!--LEGAL-->[\s\S]*?href="\/about\/"[\s\S]*?<!--\/LEGAL-->/.test(html)) {
+        html = html.replace(/(<!--LEGAL--><div[^>]*>)([\s\S]*?)(<\/div><!--\/LEGAL-->)/, (m, a, inner, c) => a + inner.replace(/<a href="\/privacy-policy\/"[\s\S]*?Terms of Use<\/a>/, LEGAL_LINKS) + c);
+      }
       if (!/href="\/privacy-policy\/?"/.test(html)) {
-        const links = `<a href="/privacy-policy/" style="color:inherit;">Privacy Policy</a> · <a href="/terms/" style="color:inherit;">Terms of Use</a>`;
+        const links = LEGAL_LINKS;
         const idx = html.lastIndexOf('</footer>');
         if (idx !== -1) {
           html = html.slice(0, idx) + `<!--LEGAL--><div style="text-align:center;font-size:12px;opacity:.6;margin-top:14px;">${links}</div><!--/LEGAL-->` + html.slice(idx);
@@ -1635,6 +1639,9 @@ function injectSeoAndLegal() {
           html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, `<!--LEGAL--><div style="text-align:center;font-size:12px;color:#888;padding:18px 5% 90px;font-family:'Segoe UI',Arial,sans-serif;">© ${new Date().getFullYear()} Sunny 88.7 FM · ${links}</div><!--/LEGAL-->\n</body>`);
         }
         legalCount++;
+      }
+      if (!/href="\/about\/"/.test(html)) {
+        html = html.replace(/<a href="\/privacy-policy\/" style="([^"]*)">Privacy Policy<\/a>/, (m, st) => `<a href="/about/" style="${st}">About Us</a> · <a href="/contact/" style="${st}">Contact</a> · ${m}`);
       }
       if (html !== before) fs.writeFileSync(full, html);
     }
@@ -2189,6 +2196,8 @@ const STATIC_PAGES = [
   { loc: 'https://sunnygh.com/events/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/start-right/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/time-with-ananse/', changefreq: 'weekly', priority: '0.8' },
+  { loc: 'https://sunnygh.com/about/', changefreq: 'monthly', priority: '0.6' },
+  { loc: 'https://sunnygh.com/contact/', changefreq: 'monthly', priority: '0.6' },
   { loc: 'https://sunnygh.com/agape-global/', changefreq: 'monthly', priority: '0.7' },
   { loc: 'https://sunnygh.com/lifestyle/', changefreq: 'weekly', priority: '0.7' },
   { loc: 'https://sunnygh.com/psf-playlist/', changefreq: 'daily', priority: '0.7' },
