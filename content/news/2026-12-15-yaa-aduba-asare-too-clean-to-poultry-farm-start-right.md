@@ -32,7 +32,7 @@ It has not been an easy road. Yaa spoke honestly about the tears, the sleepless 
 
 ## "No excuses"
 
-Yaa was the first guest on Sunny 88.7 FM's **Start Right: Reset Series**. She shared one of her favourite quotes, from Rob Yeung's book on entrepreneurship:
+Yaa was the first guest on Sunny 88.7 FM's **Start Right: Reset Series**, in conversation with hosts **Jennifer J. Danquah** and **Agyemang Oppong Peprah**. She shared one of her favourite quotes, from Rob Yeung's book on entrepreneurship:
 
 > "In all you do, make sure to set aside time to think, discuss, plan and research without letting tiredness, work commitments, family engagements or laziness get in your way. No excuses!"
 
@@ -40,7 +40,9 @@ For every young person whose applications have gone unanswered, her journey is a
 
 > "A man's heart deviseth his way: but the LORD directeth his steps." (Proverbs 16:9, KJV)
 
-![Yaa Aduba Asare with the Start Right team at Sunny 88.7 FM](/assets/uploads/yaa-aduba-asare-start-right-team-sunny-fm.jpg)
+![Yaa Aduba Asare (centre) with hosts Jennifer J. Danquah and Agyemang Oppong Peprah at Sunny 88.7 FM](/assets/uploads/yaa-aduba-asare-start-right-team-sunny-fm.jpg)
+
+*Yaa Aduba Asare (centre) with hosts Jennifer J. Danquah (left) and Agyemang Oppong Peprah (right).*
 
 **Watch the full conversation in the video above, and catch more of the Start Right: Reset Series on Sunny 88.7 FM.**
 
