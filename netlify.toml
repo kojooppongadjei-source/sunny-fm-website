@@ -239,3 +239,14 @@
   to = "/lifestyle/:splat"
   status = 301
   force = true
+
+# Project Nyame Nsa rebranded as Agape Global (Dec 2026)
+[[redirects]]
+  from = "/nyame-nsa/*"
+  to = "/agape-global/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/nyame-nsa"
+  to = "/agape-global/"
+  status = 301
