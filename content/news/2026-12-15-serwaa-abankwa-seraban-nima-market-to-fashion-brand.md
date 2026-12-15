@@ -2,6 +2,7 @@
 category: Business
 title: 'From Nima Market to Her Own Fashion Brand: Serwaa Abankwa on Building Seraban'
 date: 2026-12-15T21:00:00.000+00:00
+youtube_id: 9MzsgvGaXeQ
 image: /assets/uploads/serwaa-abankwa-seraban-sunny-fm.jpg
 summary: 'She learnt to sell at Nima market beside her grandmother and once dreamed of law. Seven years after founding Seraban, Serwaa Abankwa shared how faith and structure carried her through.'
 seo_title: 'Serwaa Abankwa: How Seraban Grew From Nima Market Roots'
@@ -48,5 +49,7 @@ Her story is a reminder that a setback is not the end of the road for anyone who
 ![Serwaa Abankwa (centre) with hosts Jennifer J. Danquah and Agyemang Oppong Peprah at Sunny 88.7 FM](/assets/uploads/serwaa-abankwa-jennifer-agyemang-sunny-fm.jpg)
 
 *Serwaa Abankwa (centre) with hosts Jennifer J. Danquah (left) and Agyemang Oppong Peprah (right).*
+
+**Watch the full conversation in the video above.**
 
 *Ready to reset your year? Join us at the [Start Right Conference 2027](/start-right/) on Saturday, 30 January 2027, in Accra.*
