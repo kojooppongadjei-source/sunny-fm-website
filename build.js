@@ -2265,6 +2265,32 @@ injectStarcomFooterLine();
 injectSeoAndLegal();
 injectChristmasTheme();
 
+// lastmod for static pages: the last git commit that touched the page's file,
+// or the newest post under that path (e.g. / and /news/) if that is more recent.
+// Skipped in a shallow clone, where every file would show the same latest commit.
+function gitLastModified(relFile) {
+  try {
+    const { execSync } = require('child_process');
+    if (gitLastModified.shallow === undefined) {
+      gitLastModified.shallow = execSync('git rev-parse --is-shallow-repository', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() === 'true';
+    }
+    if (gitLastModified.shallow) return null;
+    const out = execSync(`git log -1 --format=%cI -- "${relFile}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    return out ? out.split('T')[0] : null;
+  } catch (e) { return null; }
+}
+for (const page of STATIC_PAGES) {
+  const p = new URL(page.loc).pathname;
+  const file = p.endsWith('/') ? p.slice(1) + 'index.html' : p.slice(1);
+  const dates = [gitLastModified(file)];
+  for (const post of allPostUrls) {
+    if (post.lastmod && post.loc !== page.loc && new URL(post.loc).pathname.startsWith(p)) dates.push(post.lastmod);
+  }
+  const today = new Date().toISOString().split('T')[0];
+  const newest = dates.filter(d => d && d <= today).sort().pop();
+  if (newest) page.lastmod = newest;
+}
+
 // Generate sitemap.xml: static pages + every individual post
 const sitemapEntries = [...STATIC_PAGES, ...allPostUrls];
 // Sitemap URLs must be ASCII: percent-encode characters like en dashes (–) in slugs,
