@@ -61,3 +61,7 @@ With the retreat venue, Aqua Safari, already flagging limited remaining room ava
 For registration and enquiries, call or WhatsApp **054-522-3324** Sunny FM's team will walk you through the process.
 
 Don't miss August 27th.
+
+---
+
+*The Sunny FM Couples Retreat returns in 2027. [Register your interest for Couples Retreat 2027](/couples-retreat/).*

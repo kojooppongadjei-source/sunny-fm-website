@@ -881,6 +881,14 @@ function buildResourcePages() {
       a: "Sunny 88.7 FM is one of Ghana's leading Christian radio stations, broadcasting worship music, gospel, preaching and devotions live from Accra since 2002. You can <a href=\"/listen-live/\">listen to Sunny FM live here</a>, free.",
     },
     {
+      q: 'What are the gospel radio stations in Ghana?',
+      a: 'Gospel radio stations in Ghana include Sunny 88.7 FM and Potters Radio 98.7 in Accra, Sweet Melodies 94.3 FM, Spirit 88.3 FM in Kumasi, Shaft FM 98.1 in Obuasi and Life FM in Offinso, plus online stations such as Sam Bennah Radio. Sunny FM also counts down Ghana\'s favourite gospel songs every week on the <a href="/gospel-countdown/">Top 10 Gospel Countdown</a>.',
+    },
+    {
+      q: 'Which online radio stations in Accra play gospel music?',
+      a: 'Sunny 88.7 FM streams gospel and worship music live from Accra 24/7 at <a href="/listen-live/">sunnygh.com/listen-live</a>, free and with no app needed. Potters Radio, Sweet Melodies and Sam Bennah Radio also stream online.',
+    },
+    {
       q: 'Which Christian radio stations are in Accra?',
       a: 'Christian and gospel stations serving Accra include Sunny 88.7 FM, Potters Radio 98.7 and Sweet Melodies 94.3 FM, plus online stations such as Sam Bennah Radio.',
     },
@@ -914,10 +922,10 @@ function buildResourcePages() {
 
   const body = `
     <div class="eyebrow">Guide · ${new Date().getFullYear()}</div>
-    <h1 class="post-title">Christian Radio Stations in Ghana</h1>
+    <h1 class="post-title">Christian &amp; Gospel Radio Stations in Ghana</h1>
     <div class="post-meta">Updated ${formatDate(new Date().toISOString())}</div>
     <div class="post-body">
-      <p>Looking for a Christian or gospel radio station in Ghana? This guide lists Christian radio stations you can tune into on FM or stream free online, from Accra to Kumasi and beyond. Whether you want worship music, gospel hits, Bible teaching or a morning devotion, there's a station here for you.</p>
+      <p>Looking for a Christian or gospel radio station in Ghana? This guide to gospel radio stations in Ghana lists Christian radio stations you can tune into on FM or stream free online, from Accra to Kumasi and beyond. Whether you want worship music, gospel hits, Bible teaching or a morning devotion, there's a station here for you.</p>
       <p>Want to start listening right now? <a href="/listen-live/"><strong>Press play on Sunny 88.7 FM live</strong></a>, Ghana's premier Christian radio station, streaming 24/7 from Accra.</p>
     </div>
 
@@ -973,9 +981,9 @@ ${faqHtml}
   ];
 
   const html = pageShell({
-    title: 'Christian Radio Stations in Ghana',
-    seoTitle: `Christian Radio Stations in Ghana (${new Date().getFullYear()} Guide) — Listen Live | Sunny FM`,
-    description: 'Christian and gospel radio stations in Ghana: Sunny 88.7 FM, Spirit 88.3 FM, Potters Radio, Sweet Melodies and more. Find stations in Accra and Kumasi and listen live online, free.',
+    title: 'Christian & Gospel Radio Stations in Ghana',
+    seoTitle: `Christian & Gospel Radio Stations in Ghana (${new Date().getFullYear()} Guide) — Accra & Kumasi | Sunny FM`,
+    description: 'Gospel and Christian radio stations in Ghana: Sunny 88.7 FM, Spirit 88.3 FM, Potters Radio, Sweet Melodies and more. Find gospel radio stations in Accra and Kumasi and listen live online, free.',
     bodyHtml: body,
     url: '/christian-radio-stations-ghana/',
     jsonLd,
@@ -1234,6 +1242,92 @@ ${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHt
   console.log('Built resource page: how-to-watch-sunny-tv');
 }
 buildHowToWatchSunnyTvPage();
+
+function buildCouplesRetreatPage() {
+  const WA = 'https://wa.me/233545223324?text=' + encodeURIComponent('Hi Sunny FM, please keep me updated about the Couples Retreat 2027.');
+  const faqs = [
+    ['What is the Sunny FM Couples Retreat?', 'The Sunny FM Couples Retreat is an annual Christian marriage retreat in Ghana organised by Sunny 88.7 FM. Married couples get away together for several days of teaching, honest conversation, fellowship and rest, with a supervised programme for their children.'],
+    ['When is the next Couples Retreat?', 'The Couples Retreat 2027 is planned for the third quarter of 2027 (July to September). Dates, venue and price will be announced on Sunny 88.7 FM and on this page. Register your interest to be told first.'],
+    ['How much did the 2026 Couples Retreat cost?', 'The 2026 Couples Retreat at Aqua Safari Resort cost GH₵9,999 per couple. Pricing for 2027 will be announced with the dates.'],
+    ['Can we bring our children?', 'Yes. In 2026 The WIT School ran a four-day children\'s programme at the retreat, with games, learning, Christian activities and supervised outdoor fun, so parents could take part fully.'],
+    ['Is the retreat only for couples with problems?', 'No. Most couples come to invest in a marriage that is already good. In 2026 the retreat was about 80% booked a month before it began, and around 20 of the bookings were couples attending for the first time.'],
+  ];
+  const body = `
+    <div class="eyebrow">Sunny FM Events</div>
+    <h1 class="post-title">Couples Retreat Ghana — Sunny FM Couples Retreat 2027</h1>
+    <div class="post-body">
+      <p>The <strong>Sunny FM Couples Retreat</strong> is a Christian marriage retreat in Ghana, organised every year by Sunny 88.7 FM. It gives married couples time away together to reconnect, refresh and rediscover each other, with teaching, honest conversation, fellowship and rest, while the children enjoy a supervised programme of their own.</p>
+
+      <h2>Couples Retreat 2027</h2>
+      <p>The next Couples Retreat is planned for <strong>the third quarter of 2027</strong>. Dates, venue and price will be announced on Sunny 88.7 FM and here. Places filled fast in 2026, so register your interest below and we'll tell you first.</p>
+
+      <form name="couples-retreat-2027-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/couples-retreat/thank-you/" style="display:grid;gap:12px;max-width:520px;margin:22px 0 10px;padding:20px;border:1px solid var(--gold);border-radius:14px;background:#fff9ec;">
+        <input type="hidden" name="form-name" value="couples-retreat-2027-interest">
+        <p style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label style="font-size:14px;font-weight:700;">Your names (husband &amp; wife)<input name="names" required style="display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:8px;font:inherit;"></label>
+        <label style="font-size:14px;font-weight:700;">Phone / WhatsApp<input name="phone" type="tel" required style="display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:8px;font:inherit;"></label>
+        <label style="font-size:14px;font-weight:700;">Email (optional)<input name="email" type="email" style="display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:8px;font:inherit;"></label>
+        <label style="font-size:14px;font-weight:700;">Will you bring children?
+          <select name="children" style="display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:8px;font:inherit;"><option>No</option><option>Yes</option><option>Not sure yet</option></select></label>
+        <button type="submit" style="border:0;cursor:pointer;padding:13px 20px;border-radius:8px;font:inherit;font-weight:700;background:var(--gold-dark);color:#fff;">Register our interest</button>
+      </form>
+      <p>Prefer WhatsApp? <a href="${WA}" target="_blank" rel="noopener">Message Sunny FM on WhatsApp</a> and we'll add you to the list.</p>
+
+      <h2>Couples Retreat 2026: A Time to Reconnect, Refresh and Rediscover</h2>
+      <p>The 2026 retreat ran from <strong>27 to 30 August 2026 at Aqua Safari Resort</strong>, at GH₵9,999 per couple. It was about 80% booked a month before it began, with around 20 first-time couples among the bookings. <a href="/news/couples-retreat-2026/">See the 2026 retreat details</a>.</p>
+      <ul>
+        <li><a href="/news/marriage-doesnt-just-happen-kobna-jackson-couples-retreat/">Marriage doesn't just happen</a>: Kobina Jackson, founder of Doubles – The Marriage Conversation, on intentionality ahead of the retreat.</li>
+        <li><a href="/news/whit-school-partners-sunny-fm-couples-retreat/">The WIT School</a> gave children their own four-day Aqua Safari programme.</li>
+        <li><a href="/news/kino-international-hotel-partners-sunny-fm-couples-retreat/">Kinno International Hotel</a>, Tema, joined as a partner.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHtml(a)}</p>`).join('\n')}
+
+      <p>More from Sunny FM: <a href="/events/">upcoming events</a> · <a href="/lifestyle/">marriage and family articles</a> · <a href="/listen-live/">listen live</a></p>
+    </div>
+  `;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': 'https://sunnygh.com/couples-retreat/#page', url: 'https://sunnygh.com/couples-retreat/',
+        name: 'Sunny FM Couples Retreat — Christian marriage retreat in Ghana',
+        publisher: { '@type': 'RadioStation', name: 'Sunny 88.7 FM', url: 'https://sunnygh.com/' } },
+      { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ],
+  };
+  let html = pageShell({
+    title: 'Couples Retreat Ghana — Sunny FM Couples Retreat 2027',
+    seoTitle: 'Couples Retreat Ghana 2027 — Christian Marriage Retreat | Sunny 88.7 FM',
+    description: 'The Sunny FM Couples Retreat is an annual Christian marriage retreat in Ghana. Couples Retreat 2027 is coming in Q3 2027. Register your interest, and see the 2026 retreat at Aqua Safari.',
+    bodyHtml: body,
+    url: '/couples-retreat/',
+    jsonLd,
+  });
+  let outDir = path.join(ROOT, 'couples-retreat');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html);
+
+  html = pageShell({
+    title: 'Thank you — Couples Retreat 2027',
+    description: 'Thank you for registering your interest in the Sunny FM Couples Retreat 2027.',
+    bodyHtml: `
+    <div class="eyebrow">Couples Retreat 2027</div>
+    <h1 class="post-title">Thank you! You're on the list.</h1>
+    <div class="post-body">
+      <p>We'll let you know first when the dates, venue and price for the Sunny FM Couples Retreat 2027 are announced.</p>
+      <p>"Two are better than one, because they have a good return for their labour." (Ecclesiastes 4:9)</p>
+      <p><a href="/couples-retreat/">Back to the Couples Retreat page</a> · <a href="/listen-live/">Listen to Sunny FM live</a></p>
+    </div>`,
+    url: '/couples-retreat/thank-you/',
+    noindex: true,
+  });
+  outDir = path.join(ROOT, 'couples-retreat', 'thank-you');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html);
+  console.log('Built resource page: couples-retreat');
+}
+buildCouplesRetreatPage();
 
 function buildSelfServiceAdvertPage() {
   const body = `
@@ -2212,6 +2306,7 @@ const STATIC_PAGES = [
   { loc: 'https://sunnygh.com/how-to-watch-sunny-tv/', changefreq: 'monthly', priority: '0.7' },
   { loc: 'https://sunnygh.com/news/', changefreq: 'daily', priority: '0.8' },
   { loc: 'https://sunnygh.com/events/', changefreq: 'weekly', priority: '0.8' },
+  { loc: 'https://sunnygh.com/couples-retreat/', changefreq: 'monthly', priority: '0.8' },
   { loc: 'https://sunnygh.com/start-right/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/time-with-ananse/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/about/', changefreq: 'monthly', priority: '0.6' },

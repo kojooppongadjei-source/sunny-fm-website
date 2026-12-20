@@ -57,3 +57,7 @@ The partnership forms part of Sunny FM's activities celebrating marriage and rel
 Kinno International Hotel is located in Tema Community 12, close to the Tema General Hospital and just off the motorway.
 
 The hotel says more information about its accommodation, dining and hospitality packages is available through its official digital platforms.
+
+---
+
+*The Sunny FM Couples Retreat returns in 2027. [Register your interest for Couples Retreat 2027](/couples-retreat/).*

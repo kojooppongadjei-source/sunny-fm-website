@@ -69,3 +69,7 @@ She encouraged parents not to see bringing their children as a burden.
 The WIT School is located in East Legon, about five minutes from American House, and can be contacted on 0242 338 1111.
 
 The partnership forms part of Sunny FM's effort to make its annual Couples Retreat a complete family experience, while still giving couples the opportunity to step away from everyday routines and intentionally reconnect.
+
+---
+
+*The Sunny FM Couples Retreat returns in 2027. [Register your interest for Couples Retreat 2027](/couples-retreat/).*
