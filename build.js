@@ -889,6 +889,10 @@ function buildResourcePages() {
       a: 'Sunny 88.7 FM streams gospel and worship music live from Accra 24/7 at <a href="/listen-live/">sunnygh.com/listen-live</a>, free and with no app needed. Potters Radio, Sweet Melodies and Sam Bennah Radio also stream online.',
     },
     {
+      q: 'Which radio station airs Alpha Hour in Accra?',
+      a: 'Sunny 88.7 FM airs Alpha Hour with Pastor Elvis Agyemang in Accra overnight, and Spirit 88.3 FM airs it in Kumasi. See <a href="/alpha-hour/">how to listen to Alpha Hour on radio</a>.',
+    },
+    {
       q: 'Which Christian radio stations are in Accra?',
       a: 'Christian and gospel stations serving Accra include Sunny 88.7 FM, Potters Radio 98.7 and Sweet Melodies 94.3 FM, plus online stations such as Sam Bennah Radio.',
     },
@@ -1335,6 +1339,68 @@ ${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHt
   console.log('Built resource page: couples-retreat');
 }
 buildCouplesRetreatPage();
+
+function buildAlphaHourPage() {
+  const faqs = [
+    ['Which radio station airs Alpha Hour in Accra?', 'Sunny 88.7 FM airs Alpha Hour in Accra. Tune to 88.7 FM overnight from around midnight, or stream Sunny FM live at sunnygh.com/listen-live.'],
+    ['Which radio station airs Alpha Hour in Kumasi?', 'Spirit 88.3 FM, Sunny FM\'s sister station, airs Alpha Hour in Kumasi and the Ashanti Region. Tune to 88.3 FM or stream it at spiritgh.com.'],
+    ['What time is Alpha Hour on Sunny FM?', 'Alpha Hour airs overnight on Sunny 88.7 FM, from around midnight. Check the Sunny FM programme schedule at sunnygh.com/listen-live for tonight\'s exact time.'],
+    ['Can I listen to Alpha Hour on the radio from outside Ghana?', 'Yes. Stream Sunny 88.7 FM live at sunnygh.com/listen-live from anywhere in the world, including the UK, USA and Europe. Alpha Hour airs from around midnight Ghana time (GMT).'],
+    ['What is Alpha Hour?', 'Alpha Hour is a one-hour midnight prayer meeting led by Pastor Elvis Agyemang of Grace Mountain Ministry in Accra. It began online and is now carried by radio and TV stations across Ghana, including Sunny 88.7 FM and Spirit 88.3 FM.'],
+  ];
+  const body = `
+    <div class="eyebrow">Listen</div>
+    <h1 class="post-title">Alpha Hour on Radio in Accra &amp; Kumasi — Sunny 88.7 FM and Spirit 88.3 FM</h1>
+    <div class="post-body">
+      <p>Looking for the radio station that airs <strong>Alpha Hour</strong>? Join the midnight prayer on <strong>Sunny 88.7 FM in Accra</strong> and <strong>Spirit 88.3 FM in Kumasi</strong>. Both stations carry Alpha Hour with Pastor Elvis Agyemang overnight, from around midnight.</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px;">
+        <a href="/listen-live/" style="display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;background:var(--gold-dark);color:#fff;text-decoration:none;">▶ Listen to Sunny 88.7 FM live</a>
+        <a href="https://spiritgh.com" target="_blank" rel="noopener" style="display:inline-block;padding:11px 18px;border:1px solid var(--gold);border-radius:999px;font-weight:700;color:var(--gold-dark);text-decoration:none;background:#fff9ec;">Spirit 88.3 FM, Kumasi</a>
+      </p>
+
+      <h2>How to listen to Alpha Hour on radio</h2>
+      <ul>
+        <li><strong>In Accra:</strong> tune to <strong>88.7 FM</strong> (Sunny FM).</li>
+        <li><strong>In Kumasi and the Ashanti Region:</strong> tune to <strong>88.3 FM</strong> (Spirit FM).</li>
+        <li><strong>Online, anywhere in the world:</strong> press play at <a href="/listen-live/">sunnygh.com/listen-live</a>. It works on your phone, laptop or smart TV browser, with no app or sign-up needed.</li>
+      </ul>
+
+      <h2>What time is Alpha Hour on Sunny FM?</h2>
+      <p>Alpha Hour airs overnight on Sunny 88.7 FM, from around midnight Ghana time (GMT). For tonight's exact time, see the <a href="/listen-live/">Sunny FM programme schedule</a>.</p>
+
+      <h2>About Alpha Hour</h2>
+      <p>Alpha Hour is a one-hour midnight prayer meeting led by Pastor Elvis Agyemang, founder of Grace Mountain Ministry in Accra. It began as an online prayer meeting and is now carried by radio and TV stations across Ghana. Sunny 88.7 FM and Spirit 88.3 FM carry the broadcast so you can pray along on FM radio, at home or on the move.</p>
+
+      <h2>Frequently asked questions</h2>
+${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHtml(a)}</p>`).join('\n')}
+
+      <p>More from Sunny FM: <a href="/christian-radio-stations-ghana/">Christian &amp; gospel radio stations in Ghana</a> · <a href="/preaching-teaching/">preaching and teaching</a> · <a href="/pray/">send a prayer request</a></p>
+    </div>
+  `;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'RadioStation', '@id': 'https://sunnygh.com/#radiostation', name: 'Sunny 88.7 FM', url: 'https://sunnygh.com/',
+        address: { '@type': 'PostalAddress', addressLocality: 'Accra', addressCountry: 'GH' } },
+      { '@type': 'RadioStation', name: 'Spirit 88.3 FM', url: 'https://spiritgh.com/',
+        address: { '@type': 'PostalAddress', addressLocality: 'Kumasi', addressCountry: 'GH' } },
+      { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ],
+  };
+  const html = pageShell({
+    title: 'Alpha Hour on Radio in Accra & Kumasi — Sunny 88.7 FM and Spirit 88.3 FM',
+    seoTitle: 'Alpha Hour Radio Station in Accra & Kumasi — Listen Live on Sunny 88.7 FM',
+    description: 'Which radio station airs Alpha Hour? Listen to Alpha Hour with Pastor Elvis Agyemang on Sunny 88.7 FM in Accra and Spirit 88.3 FM in Kumasi, or stream it live online, from around midnight.',
+    bodyHtml: body,
+    url: '/alpha-hour/',
+    jsonLd,
+  });
+  const outDir = path.join(ROOT, 'alpha-hour');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html);
+  console.log('Built resource page: alpha-hour');
+}
+buildAlphaHourPage();
 
 function buildSelfServiceAdvertPage() {
   const body = `
@@ -2307,6 +2373,7 @@ function injectSelfServiceAdsBox() {
 const STATIC_PAGES = [
   { loc: 'https://sunnygh.com/', changefreq: 'daily', priority: '1.0' },
   { loc: 'https://sunnygh.com/listen-live/', changefreq: 'daily', priority: '0.9' },
+  { loc: 'https://sunnygh.com/alpha-hour/', changefreq: 'monthly', priority: '0.8' },
   { loc: 'https://sunnygh.com/christian-radio-stations-ghana/', changefreq: 'weekly', priority: '0.7' },
   { loc: 'https://sunnygh.com/watch-tv/', changefreq: 'daily', priority: '0.9' },
   { loc: 'https://sunnygh.com/christian-tv-stations-ghana/', changefreq: 'weekly', priority: '0.7' },
