@@ -1255,11 +1255,17 @@ function buildCouplesRetreatPage() {
   const body = `
     <div class="eyebrow">Sunny FM Events</div>
     <h1 class="post-title">Couples Retreat Ghana — Sunny FM Couples Retreat 2027 at Royal Senchi</h1>
+    <img src="/assets/uploads/royal-senchi-aerial-couples-retreat-2027.jpg" alt="Aerial view of Royal Senchi Resort on the Volta River, Akosombo, venue of the Sunny FM Couples Retreat 2027" width="1024" height="682" style="width:100%;height:auto;border-radius:14px;margin:8px 0 18px;">
     <div class="post-body">
       <p>The <strong>Sunny FM Couples Retreat</strong> is a Christian marriage retreat in Ghana, organised every year by Sunny 88.7 FM. It gives married couples time away together to reconnect, refresh and rediscover each other, with teaching, honest conversation, fellowship and rest, while the children enjoy a supervised programme of their own.</p>
 
       <h2>Couples Retreat 2027</h2>
       <p>The Couples Retreat 2027 is going to <strong>Royal Senchi Resort, Akosombo</strong>, by the Volta River, in <strong>the third quarter of 2027</strong>. Exact dates and price will be announced on Sunny 88.7 FM and here. Places filled fast in 2026, so register your interest below and we'll tell you first.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px;">
+        <img src="/assets/uploads/royal-senchi-room-couples-retreat-2027.jpg" alt="Guest room at Royal Senchi Resort, Akosombo" width="1024" height="683" loading="lazy" style="width:100%;height:auto;border-radius:10px;">
+        <img src="/assets/uploads/royal-senchi-dining-couples-retreat-2027.jpg" alt="Dining hall at Royal Senchi Resort, Akosombo" width="1024" height="683" loading="lazy" style="width:100%;height:auto;border-radius:10px;">
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">Royal Senchi Resort, Akosombo: riverside rooms, dining and grounds on the Volta.</p>
 
       <form name="couples-retreat-2027-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/couples-retreat/thank-you/" style="display:grid;gap:12px;max-width:520px;margin:22px 0 10px;padding:20px;border:1px solid var(--gold);border-radius:14px;background:#fff9ec;">
         <input type="hidden" name="form-name" value="couples-retreat-2027-interest">
@@ -1301,6 +1307,7 @@ ${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHt
     seoTitle: 'Couples Retreat Ghana 2027 at Royal Senchi, Akosombo | Sunny 88.7 FM',
     description: 'The Sunny FM Couples Retreat 2027, a Christian marriage retreat in Ghana, is going to Royal Senchi Resort, Akosombo, in Q3 2027. Register your interest now.',
     bodyHtml: body,
+    ogImage: 'https://sunnygh.com/assets/uploads/royal-senchi-aerial-couples-retreat-2027.jpg',
     url: '/couples-retreat/',
     jsonLd,
   });
