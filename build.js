@@ -1402,6 +1402,119 @@ ${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHt
 }
 buildAlphaHourPage();
 
+// ---- Crossover / Watch Night services guide (31 Dec 2026) ----
+// To add a church: append to CROSSOVER_LISTINGS (from the submission form in Netlify Forms), then deploy.
+const CROSSOVER_YEAR = 2026;
+const CROSSOVER_LISTINGS = [
+  { church: 'Calvary Charismatic Centre (CCC)', city: 'Kumasi', area: 'Ayigya, Kumasi', time: '7:00 PM',
+    start: '2026-12-31T19:00:00+00:00', note: '31st Watch Night Service. Online church also available.',
+    url: 'https://ccckumasi.org/' },
+];
+function buildCrossoverPage() {
+  const Y = CROSSOVER_YEAR, NY = Y + 1;
+  const byCity = (c) => CROSSOVER_LISTINGS.filter(l => l.city === c);
+  const card = (l) => `
+        <div style="border:1px solid var(--border);border-radius:14px;padding:18px;background:#fff;">
+          <h3 style="margin:0 0 4px;font-size:18px;">${escapeHtml(l.church)}</h3>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">📍 ${escapeHtml(l.area)} · 🕖 ${escapeHtml(l.time)}, Thursday 31 December ${Y}</div>
+          ${l.note ? `<p style="font-size:14.5px;color:#444;margin:0 0 8px;">${escapeHtml(l.note)}</p>` : ''}
+          ${l.url ? `<a href="${l.url}" target="_blank" rel="noopener" style="font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;">Church website →</a>` : ''}
+        </div>`;
+  const section = (city) => {
+    const list = byCity(city);
+    return `
+      <h2>Crossover services in ${city} ${Y}</h2>
+      ${list.length ? `<div style="display:grid;gap:12px;margin:10px 0 20px;">${list.map(card).join('')}</div>`
+        : `<p>Listings for ${city} are coming in. Is your church holding a 31st night service in ${city}? <a href="#add-your-church">Add it free below</a>.</p>`}`;
+  };
+  const faqs = [
+    [`When is the crossover service ${Y}?`, `Crossover (watch night) services in Ghana are held on the night of Thursday 31 December ${Y}, usually starting between 7pm and 10pm and running past midnight into Friday 1 January ${NY}.`],
+    ['What is a watch night or 31st night service?', 'A watch night service, also called a crossover or 31st night service, is a church service on New Year\'s Eve where Christians thank God for the year that is ending and pray into the new year. In Ghana, churches of every denomination hold one, with worship, testimonies, a New Year message and prayer at midnight.'],
+    [`Where can I find a crossover service in Accra or Kumasi?`, `This page lists crossover services in Accra and Kumasi for ${Y}, and churches add their services as they announce them. Most churches also hold a 31st night service at their own branches, so check with your local church.`],
+    ['Can I add my church\'s crossover service to this list?', 'Yes, it is free. Fill in the form on this page with your church name, location and start time, and Sunny FM will add it after checking the details.'],
+    ['Can I join a crossover service if I can\'t go to church?', 'Yes. Many Ghanaian churches stream their 31st night service online, and you can listen to Sunny 88.7 FM live at sunnygh.com/listen-live as you cross into the new year.'],
+  ];
+  const body = `
+    <div class="eyebrow">31st Night · ${Y}</div>
+    <h1 class="post-title">Crossover &amp; Watch Night Services ${Y} in Accra and Kumasi</h1>
+    <div class="post-body">
+      <p>Where are you crossing over into ${NY}? This is Sunny 88.7 FM's guide to <strong>crossover services</strong>, also called <strong>watch night</strong> or <strong>31st night services</strong>, on <strong>Thursday 31 December ${Y}</strong> in Accra, Kumasi and across Ghana. Churches are adding their services as they announce them, so check back.</p>
+      <p><a href="#add-your-church"><strong>Church leaders: add your crossover service free →</strong></a></p>
+${section('Accra')}
+${section('Kumasi')}
+
+      <h2>Can't make it to church on the 31st?</h2>
+      <p>Cross into ${NY} with worship and the Word on <a href="/listen-live/">Sunny 88.7 FM live</a>, wherever you are, or watch <a href="/watch-tv/">Sunny TV</a> on the Sunny TV app.</p>
+
+      <h2>Planning your 31st night</h2>
+      <ul>
+        <li><strong>Go early.</strong> Popular services fill up and traffic builds after 8pm, especially in Accra.</li>
+        <li><strong>Plan your ride home</strong> before you leave. If you're travelling by road after midnight, travel with others and don't rush.</li>
+        <li><strong>Keep children close</strong> in crowds, and agree a meeting point.</li>
+        <li><strong>Bring your thanksgiving.</strong> Many churches take a special New Year offering, and some ask you to bring anointing oil or your Bible.</li>
+      </ul>
+
+      <h2 id="add-your-church">Add your church's crossover service</h2>
+      <p>It's free. Sunny FM checks every listing before it appears on this page.</p>
+      <form name="crossover-${Y}-listing" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/crossover-services/thank-you/" style="display:grid;gap:12px;max-width:560px;margin:14px 0 10px;padding:20px;border:1px solid var(--gold);border-radius:14px;background:#fff9ec;">
+        <input type="hidden" name="form-name" value="crossover-${Y}-listing">
+        <p style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        ${[['church','Church name','text',true],['location','Location (area and city)','text',true],['start_time','Start time on 31 December','text',true],['speaker','Main speaker or ministers (optional)','text',false],['website','Website or social media link (optional)','url',false],['contact_name','Your name','text',true],['contact_phone','Your phone / WhatsApp','tel',true]]
+          .map(([n,l,t,r]) => `<label style="font-size:14px;font-weight:700;">${l}<input name="${n}" type="${t}"${r ? ' required' : ''} style="display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:8px;font:inherit;"></label>`).join('\n        ')}
+        <button type="submit" style="border:0;cursor:pointer;padding:13px 20px;border-radius:8px;font:inherit;font-weight:700;background:var(--gold-dark);color:#fff;">Submit our service</button>
+      </form>
+
+      <h2>Frequently asked questions</h2>
+${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHtml(a)}</p>`).join('\n')}
+
+      <p>More from Sunny FM: <a href="/events/">events</a> · <a href="/start-right/">Start Right Conference ${NY}</a> · <a href="/daily-bread/">Daily Bread devotional</a></p>
+    </div>
+  `;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...CROSSOVER_LISTINGS.map(l => ({
+        '@type': 'Event', name: `${l.church} — Crossover / Watch Night Service ${Y}`,
+        startDate: l.start, ...(l.end ? { endDate: l.end } : {}),
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+        location: { '@type': 'Place', name: l.church, address: { '@type': 'PostalAddress', addressLocality: l.area, addressCountry: 'GH' } },
+        organizer: { '@type': 'Organization', name: l.church, ...(l.url ? { url: l.url } : {}) },
+        isAccessibleForFree: true,
+      })),
+      { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ],
+  };
+  let html = pageShell({
+    title: `Crossover & Watch Night Services ${Y} in Accra and Kumasi`,
+    seoTitle: `Crossover Services ${Y} in Accra & Kumasi — 31st Night Watch Night Church Guide | Sunny FM`,
+    description: `Find a crossover service for 31 December ${Y}: watch night and 31st night church services in Accra and Kumasi, with times and locations. Churches can add their service free.`,
+    bodyHtml: body,
+    url: '/crossover-services/',
+    jsonLd,
+  });
+  let outDir = path.join(ROOT, 'crossover-services');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html);
+  html = pageShell({
+    title: 'Thank you — crossover service submitted',
+    description: 'Thank you for submitting your church\'s crossover service.',
+    bodyHtml: `
+    <div class="eyebrow">31st Night · ${Y}</div>
+    <h1 class="post-title">Thank you! We've received your service.</h1>
+    <div class="post-body">
+      <p>Sunny FM will check the details and add your church to the crossover services guide shortly.</p>
+      <p><a href="/crossover-services/">Back to the crossover services guide</a></p>
+    </div>`,
+    url: '/crossover-services/thank-you/',
+    noindex: true,
+  });
+  outDir = path.join(ROOT, 'crossover-services', 'thank-you');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html);
+  console.log(`Built resource page: crossover-services (${CROSSOVER_LISTINGS.length} listing(s))`);
+}
+buildCrossoverPage();
+
 function buildSelfServiceAdvertPage() {
   const body = `
     <div class="eyebrow">Self Service</div>
@@ -2380,6 +2493,7 @@ const STATIC_PAGES = [
   { loc: 'https://sunnygh.com/how-to-watch-sunny-tv/', changefreq: 'monthly', priority: '0.7' },
   { loc: 'https://sunnygh.com/news/', changefreq: 'daily', priority: '0.8' },
   { loc: 'https://sunnygh.com/events/', changefreq: 'weekly', priority: '0.8' },
+  { loc: 'https://sunnygh.com/crossover-services/', changefreq: 'daily', priority: '0.9' },
   { loc: 'https://sunnygh.com/couples-retreat/', changefreq: 'monthly', priority: '0.8' },
   { loc: 'https://sunnygh.com/start-right/', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://sunnygh.com/time-with-ananse/', changefreq: 'weekly', priority: '0.8' },
@@ -2433,6 +2547,16 @@ buildTop10HubPage(collectionsPosts);
 injectStarcomFooterLine();
 injectSeoAndLegal();
 injectChristmasTheme();
+(function injectCrossoverLinkOnEvents() {
+  const f = path.join(ROOT, 'events', 'index.html');
+  if (!fs.existsSync(f)) return;
+  let h = fs.readFileSync(f, 'utf8');
+  if (h.includes('/crossover-services/')) return;
+  const marker = '<p>Crusades, conferences, and community programs from Sunny 88.7 FM.</p>';
+  if (!h.includes(marker)) return;
+  h = h.replace(marker, marker + `\n      <p style="margin-top:10px;"><a href="/crossover-services/" style="font-weight:700;color:var(--gold-dark);">⛪ Crossover &amp; Watch Night Services ${CROSSOVER_YEAR} in Accra and Kumasi →</a></p>`);
+  fs.writeFileSync(f, h);
+})();
 
 // lastmod for static pages: the last git commit that touched the page's file,
 // or the newest post under that path (e.g. / and /news/) if that is more recent.
