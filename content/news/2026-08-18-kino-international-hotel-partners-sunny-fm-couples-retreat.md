@@ -60,4 +60,4 @@ The hotel says more information about its accommodation, dining and hospitality 
 
 ---
 
-*The Sunny FM Couples Retreat returns in 2027. [Register your interest for Couples Retreat 2027](/couples-retreat/).*
+*The Sunny FM Couples Retreat returns in 2027 at Royal Senchi Resort, Akosombo. [Register your interest for Couples Retreat 2027](/couples-retreat/).*

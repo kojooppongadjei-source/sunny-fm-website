@@ -1247,19 +1247,19 @@ function buildCouplesRetreatPage() {
   const WA = 'https://wa.me/233545223324?text=' + encodeURIComponent('Hi Sunny FM, please keep me updated about the Couples Retreat 2027.');
   const faqs = [
     ['What is the Sunny FM Couples Retreat?', 'The Sunny FM Couples Retreat is an annual Christian marriage retreat in Ghana organised by Sunny 88.7 FM. Married couples get away together for several days of teaching, honest conversation, fellowship and rest, with a supervised programme for their children.'],
-    ['When is the next Couples Retreat?', 'The Couples Retreat 2027 is planned for the third quarter of 2027 (July to September). Dates, venue and price will be announced on Sunny 88.7 FM and on this page. Register your interest to be told first.'],
+    ['When and where is the next Couples Retreat?', 'The Couples Retreat 2027 will be held at Royal Senchi Resort in Akosombo, in the third quarter of 2027 (July to September). Exact dates and price will be announced on Sunny 88.7 FM and on this page. Register your interest to be told first.'],
     ['How much did the 2026 Couples Retreat cost?', 'The 2026 Couples Retreat at Aqua Safari Resort cost GH₵9,999 per couple. Pricing for 2027 will be announced with the dates.'],
     ['Can we bring our children?', 'Yes. In 2026 The WIT School ran a four-day children\'s programme at the retreat, with games, learning, Christian activities and supervised outdoor fun, so parents could take part fully.'],
     ['Is the retreat only for couples with problems?', 'No. Most couples come to invest in a marriage that is already good. In 2026 the retreat was about 80% booked a month before it began, and around 20 of the bookings were couples attending for the first time.'],
   ];
   const body = `
     <div class="eyebrow">Sunny FM Events</div>
-    <h1 class="post-title">Couples Retreat Ghana — Sunny FM Couples Retreat 2027</h1>
+    <h1 class="post-title">Couples Retreat Ghana — Sunny FM Couples Retreat 2027 at Royal Senchi</h1>
     <div class="post-body">
       <p>The <strong>Sunny FM Couples Retreat</strong> is a Christian marriage retreat in Ghana, organised every year by Sunny 88.7 FM. It gives married couples time away together to reconnect, refresh and rediscover each other, with teaching, honest conversation, fellowship and rest, while the children enjoy a supervised programme of their own.</p>
 
       <h2>Couples Retreat 2027</h2>
-      <p>The next Couples Retreat is planned for <strong>the third quarter of 2027</strong>. Dates, venue and price will be announced on Sunny 88.7 FM and here. Places filled fast in 2026, so register your interest below and we'll tell you first.</p>
+      <p>The Couples Retreat 2027 is going to <strong>Royal Senchi Resort, Akosombo</strong>, by the Volta River, in <strong>the third quarter of 2027</strong>. Exact dates and price will be announced on Sunny 88.7 FM and here. Places filled fast in 2026, so register your interest below and we'll tell you first.</p>
 
       <form name="couples-retreat-2027-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/couples-retreat/thank-you/" style="display:grid;gap:12px;max-width:520px;margin:22px 0 10px;padding:20px;border:1px solid var(--gold);border-radius:14px;background:#fff9ec;">
         <input type="hidden" name="form-name" value="couples-retreat-2027-interest">
@@ -1297,9 +1297,9 @@ ${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHt
     ],
   };
   let html = pageShell({
-    title: 'Couples Retreat Ghana — Sunny FM Couples Retreat 2027',
-    seoTitle: 'Couples Retreat Ghana 2027 — Christian Marriage Retreat | Sunny 88.7 FM',
-    description: 'The Sunny FM Couples Retreat is an annual Christian marriage retreat in Ghana. Couples Retreat 2027 is coming in Q3 2027. Register your interest, and see the 2026 retreat at Aqua Safari.',
+    title: 'Couples Retreat Ghana — Sunny FM Couples Retreat 2027 at Royal Senchi',
+    seoTitle: 'Couples Retreat Ghana 2027 at Royal Senchi, Akosombo | Sunny 88.7 FM',
+    description: 'The Sunny FM Couples Retreat 2027, a Christian marriage retreat in Ghana, is going to Royal Senchi Resort, Akosombo, in Q3 2027. Register your interest now.',
     bodyHtml: body,
     url: '/couples-retreat/',
     jsonLd,
@@ -1315,7 +1315,7 @@ ${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHt
     <div class="eyebrow">Couples Retreat 2027</div>
     <h1 class="post-title">Thank you! You're on the list.</h1>
     <div class="post-body">
-      <p>We'll let you know first when the dates, venue and price for the Sunny FM Couples Retreat 2027 are announced.</p>
+      <p>We'll let you know first when the dates and price for the Sunny FM Couples Retreat 2027 at Royal Senchi Resort are announced.</p>
       <p>"Two are better than one, because they have a good return for their labour." (Ecclesiastes 4:9)</p>
       <p><a href="/couples-retreat/">Back to the Couples Retreat page</a> · <a href="/listen-live/">Listen to Sunny FM live</a></p>
     </div>`,
