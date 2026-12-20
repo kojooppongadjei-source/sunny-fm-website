@@ -890,7 +890,7 @@ function buildResourcePages() {
     },
     {
       q: 'Which radio station airs Alpha Hour in Accra?',
-      a: 'Sunny 88.7 FM airs Alpha Hour with Pastor Elvis Agyemang in Accra overnight, and Spirit 88.3 FM airs it in Kumasi. See <a href="/alpha-hour/">how to listen to Alpha Hour on radio</a>.',
+      a: 'Sunny 88.7 FM airs Alpha Hour with Pastor Elvis Agyemang in Accra at 12 midnight, Monday to Saturday, and Spirit 88.3 FM airs it in Kumasi. See <a href="/alpha-hour/">how to listen to Alpha Hour on radio</a>.',
     },
     {
       q: 'Which Christian radio stations are in Accra?',
@@ -1342,17 +1342,17 @@ buildCouplesRetreatPage();
 
 function buildAlphaHourPage() {
   const faqs = [
-    ['Which radio station airs Alpha Hour in Accra?', 'Sunny 88.7 FM airs Alpha Hour in Accra. Tune to 88.7 FM overnight from around midnight, or stream Sunny FM live at sunnygh.com/listen-live.'],
-    ['Which radio station airs Alpha Hour in Kumasi?', 'Spirit 88.3 FM, Sunny FM\'s sister station, airs Alpha Hour in Kumasi and the Ashanti Region. Tune to 88.3 FM or stream it at spiritgh.com.'],
-    ['What time is Alpha Hour on Sunny FM?', 'Alpha Hour airs overnight on Sunny 88.7 FM, from around midnight. Check the Sunny FM programme schedule at sunnygh.com/listen-live for tonight\'s exact time.'],
-    ['Can I listen to Alpha Hour on the radio from outside Ghana?', 'Yes. Stream Sunny 88.7 FM live at sunnygh.com/listen-live from anywhere in the world, including the UK, USA and Europe. Alpha Hour airs from around midnight Ghana time (GMT).'],
+    ['Which radio station airs Alpha Hour in Accra?', 'Sunny 88.7 FM airs Alpha Hour in Accra. Tune to 88.7 FM at 12 midnight, Monday to Saturday, or stream Sunny FM live at sunnygh.com/listen-live.'],
+    ['Which radio station airs Alpha Hour in Kumasi?', 'Spirit 88.3 FM, Sunny FM\'s sister station, airs Alpha Hour in Kumasi and the Ashanti Region at 12 midnight, Monday to Saturday. Tune to 88.3 FM or stream it at spiritgh.com.'],
+    ['What time is Alpha Hour on Sunny FM?', 'Alpha Hour airs live at 12 midnight (Ghana time, GMT), Monday to Saturday, on Sunny 88.7 FM in Accra and Spirit 88.3 FM in Kumasi. There is no Alpha Hour on Sunday nights.'],
+    ['Can I listen to Alpha Hour on the radio from outside Ghana?', 'Yes. Stream Sunny 88.7 FM live at sunnygh.com/listen-live from anywhere in the world, including the UK, USA and Europe. Alpha Hour airs at 12 midnight Ghana time (GMT), Monday to Saturday. That is midnight in the UK in winter and 1am in summer, and 7pm Eastern Time in the US (8pm in summer).'],
     ['What is Alpha Hour?', 'Alpha Hour is a one-hour midnight prayer meeting led by Pastor Elvis Agyemang of Grace Mountain Ministry in Accra. It began online and is now carried by radio and TV stations across Ghana, including Sunny 88.7 FM and Spirit 88.3 FM.'],
   ];
   const body = `
     <div class="eyebrow">Listen</div>
     <h1 class="post-title">Alpha Hour on Radio in Accra &amp; Kumasi — Sunny 88.7 FM and Spirit 88.3 FM</h1>
     <div class="post-body">
-      <p>Looking for the radio station that airs <strong>Alpha Hour</strong>? Join the midnight prayer on <strong>Sunny 88.7 FM in Accra</strong> and <strong>Spirit 88.3 FM in Kumasi</strong>. Both stations carry Alpha Hour with Pastor Elvis Agyemang overnight, from around midnight.</p>
+      <p>Looking for the radio station that airs <strong>Alpha Hour</strong>? Join the midnight prayer on <strong>Sunny 88.7 FM in Accra</strong> and <strong>Spirit 88.3 FM in Kumasi</strong>. Both stations carry Alpha Hour with Pastor Elvis Agyemang <strong>live at 12 midnight, Monday to Saturday</strong>.</p>
       <p style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px;">
         <a href="/listen-live/" style="display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;background:var(--gold-dark);color:#fff;text-decoration:none;">▶ Listen to Sunny 88.7 FM live</a>
         <a href="https://spiritgh.com" target="_blank" rel="noopener" style="display:inline-block;padding:11px 18px;border:1px solid var(--gold);border-radius:999px;font-weight:700;color:var(--gold-dark);text-decoration:none;background:#fff9ec;">Spirit 88.3 FM, Kumasi</a>
@@ -1366,7 +1366,7 @@ function buildAlphaHourPage() {
       </ul>
 
       <h2>What time is Alpha Hour on Sunny FM?</h2>
-      <p>Alpha Hour airs overnight on Sunny 88.7 FM, from around midnight Ghana time (GMT). For tonight's exact time, see the <a href="/listen-live/">Sunny FM programme schedule</a>.</p>
+      <p><strong>Alpha Hour airs live at 12 midnight, Monday to Saturday</strong> (Ghana time, GMT), on Sunny 88.7 FM and Spirit 88.3 FM. There is no Alpha Hour on Sunday nights. Listening from abroad? 12 midnight in Ghana is midnight in the UK in winter (1am in summer) and 7pm Eastern Time in the US (8pm in summer). See the full <a href="/listen-live/">Sunny FM programme schedule</a>.</p>
 
       <h2>About Alpha Hour</h2>
       <p>Alpha Hour is a one-hour midnight prayer meeting led by Pastor Elvis Agyemang, founder of Grace Mountain Ministry in Accra. It began as an online prayer meeting and is now carried by radio and TV stations across Ghana. Sunny 88.7 FM and Spirit 88.3 FM carry the broadcast so you can pray along on FM radio, at home or on the move.</p>
@@ -1390,7 +1390,7 @@ ${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHt
   const html = pageShell({
     title: 'Alpha Hour on Radio in Accra & Kumasi — Sunny 88.7 FM and Spirit 88.3 FM',
     seoTitle: 'Alpha Hour Radio Station in Accra & Kumasi — Listen Live on Sunny 88.7 FM',
-    description: 'Which radio station airs Alpha Hour? Listen to Alpha Hour with Pastor Elvis Agyemang on Sunny 88.7 FM in Accra and Spirit 88.3 FM in Kumasi, or stream it live online, from around midnight.',
+    description: 'Which radio station airs Alpha Hour? Listen to Alpha Hour with Pastor Elvis Agyemang on Sunny 88.7 FM in Accra and Spirit 88.3 FM in Kumasi at 12 midnight, Monday to Saturday, or stream it live online.',
     bodyHtml: body,
     url: '/alpha-hour/',
     jsonLd,
