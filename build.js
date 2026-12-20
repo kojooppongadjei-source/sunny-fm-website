@@ -1060,7 +1060,7 @@ buildResourcePages();
 
 function buildChristianTvPage() {
   const stations = [
-    { name: 'Sunny TV', location: 'Accra, Greater Accra', featured: true, url: '/watch-tv/', cta: 'Watch Sunny TV live →',
+    { name: 'Sunny TV', location: 'Accra, Greater Accra', featured: true, url: '/watch-tv/', cta: 'Watch Sunny TV live →', url2: '/how-to-watch-sunny-tv/', cta2: 'Get the app for your TV →',
       desc: 'A Christian television station broadcasting gospel music, worship, church services and preaching from Accra, 24 hours a day. Sister station of Sunny 88.7 FM — watch free on the Sunny TV app for Fire TV, Google TV, Android TV, LG Smart TV, iPhone and Android, or online.' },
     { name: 'Pent TV', location: 'Accra, Greater Accra',
       desc: 'The television network of The Church of Pentecost, broadcasting sermons, Bible teaching and family-friendly programming.' },
@@ -1088,12 +1088,13 @@ function buildChristianTvPage() {
           </div>
           <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">${escapeHtml(s.location)}</div>
           <p style="font-size:14.5px;color:#444;margin-bottom:${s.url ? '12px' : '0'};">${escapeHtml(s.desc)}</p>
-          ${s.url ? `<a href="${s.url}" style="font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;">${escapeHtml(s.cta)}</a>` : ''}
+          ${s.url ? `<a href="${s.url}" style="font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;">${escapeHtml(s.cta)}</a>` : ''}${s.url2 ? `<span style="color:var(--muted);margin:0 8px;">·</span><a href="${s.url2}" style="font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;">${escapeHtml(s.cta2)}</a>` : ''}
         </div>`).join('\n');
 
   const faqs = [
     ['What are the Christian TV stations in Ghana?', 'Christian TV stations in Ghana include Sunny TV, Pent TV, AGTV, Genesis TV, Hope Channel Ghana, Lumen Christi TV, Dominion TV, Praise TV and MBN TV.'],
     ['Can I watch Ghanaian Christian TV online for free?', 'Yes. Sunny TV streams live and free at sunnygh.com/watch-tv, and many other Ghanaian Christian channels stream online too, so you can watch from anywhere in the world.'],
+    ['Can I watch Ghanaian Christian TV on Google TV, Fire TV or LG Smart TV?', 'Yes. Sunny TV has its own free app for Amazon Fire TV and Firestick, Google TV, Android TV and LG Smart TV, as well as iPhone and Android. Search "Sunny TV" in your TV\'s app store, or follow the step-by-step guide at sunnygh.com/how-to-watch-sunny-tv. Many other Ghanaian Christian channels can be watched through YouTube or your TV\'s web browser.'],
     ['Is there a Christian TV station in Accra?', 'Yes. Sunny TV is a Christian television station based in Accra, broadcasting gospel music, worship, church services and preaching 24/7.'],
     ['Is there a Catholic TV station in Ghana?', 'Yes. Lumen Christi TV is a Catholic television channel in Ghana.'],
   ];
@@ -1113,6 +1114,8 @@ ${cards}
     <div class="post-body">
       <h2>How to watch Christian TV online in Ghana</h2>
       <p>Many Ghanaian Christian channels, including Sunny TV, stream live online for free. Open the station's website on your phone, tablet, laptop or smart TV browser and press play — no decoder or sign-up needed. Prefer radio? See our guide to <a href="/christian-radio-stations-ghana/">Christian radio stations in Ghana</a>.</p>
+      <h2>How to watch Christian TV on a smart TV</h2>
+      <p>Sunny TV has its own free app for Amazon Fire TV and Firestick, Google TV, Android TV and LG Smart TV, so you can watch Ghanaian Christian TV straight from your TV's home screen. See <a href="/how-to-watch-sunny-tv/">how to watch Sunny TV on your TV</a> for step-by-step instructions for each device.</p>
 
       <h2>Frequently asked questions</h2>
 ${faqs.map(([q,a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHtml(a)}</p>`).join('\n')}
@@ -1181,6 +1184,7 @@ function buildHowToWatchSunnyTvPage() {
     ]},
   ];
   const faqs = [
+    ['Is there a Sunny TV app for smart TVs?', 'Yes. Sunny TV has its own free app for Amazon Fire TV and Firestick, Google TV, Android TV and LG Smart TV. Search "Sunny TV" in your TV\'s app store to install it.'],
     ['Is the Sunny TV app free?', 'Yes. The Sunny TV app is free to download and watch on every platform.'],
     ['Which devices can I watch Sunny TV on?', 'Amazon Fire TV and Firestick, Google TV, Android TV, LG Smart TV, iPhone, iPad, Android phones and tablets, and any web browser at sunnygh.com/watch-tv.'],
     ['Can I watch Sunny TV outside Ghana?', 'Yes. Sunny TV streams worldwide, so viewers in the diaspora can watch on the app or online.'],
@@ -1191,6 +1195,9 @@ function buildHowToWatchSunnyTvPage() {
     <div class="post-meta">Updated ${formatDate(new Date().toISOString())}</div>
     <div class="post-body">
       <p>Sunny TV, the Christian TV station from Accra, Ghana, is free to watch on the Sunny TV app for Amazon Fire TV, Google TV, Android TV, LG Smart TV, iPhone, iPad and Android — or live online. Jump to your device:</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px;">${[
+        ['Amazon Fire TV', L.fire], ['Google TV & Android', L.play], ['LG Smart TV', L.lg], ['iPhone & iPad', L.ios],
+      ].map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" style="display:inline-block;padding:9px 16px;border:1px solid var(--gold);border-radius:999px;font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;background:#fff9ec;">Get Sunny TV for ${n}</a>`).join('')}</p>
       <ul>${sections.map(x => `<li><a href="#${x.id}">${x.h.replace('How to watch Sunny TV on ', '').replace('How to watch Sunny TV ', '')}</a></li>`).join('')}</ul>
 ${sections.map(x => `      <h2 id="${x.id}">${x.h}</h2>\n      <ol>${x.steps.map(t => `<li>${t}</li>`).join('')}</ol>`).join('\n')}
       <h2>Frequently asked questions</h2>
@@ -1198,10 +1205,21 @@ ${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHt
       <p><a href="/watch-tv/">Watch Sunny TV live now →</a></p>
     </div>
   `;
+  const station = { '@id': 'https://sunnygh.com/watch-tv/#station' };
+  const free = { '@type': 'Offer', price: '0', priceCurrency: 'USD' };
+  const app = (type, name, os, u) => ({ '@type': type, name, operatingSystem: os, applicationCategory: 'EntertainmentApplication', installUrl: u, url: u, offers: free, publisher: station });
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    '@graph': [
+      { '@type': 'WebPage', '@id': 'https://sunnygh.com/how-to-watch-sunny-tv/#page', url: 'https://sunnygh.com/how-to-watch-sunny-tv/',
+        name: 'How to Watch Sunny TV on Fire TV, Google TV, LG, iPhone & Android', about: station },
+      app('SoftwareApplication', 'Sunny TV for Fire TV', 'Fire OS', L.fire),
+      app('MobileApplication', 'Sunny TV', 'Android, Android TV, Google TV', L.play),
+      app('SoftwareApplication', 'Sunny TV for LG Smart TV', 'webOS', L.lg),
+      app('MobileApplication', 'Sunny TV GH', 'iOS, iPadOS', L.ios),
+      { '@type': 'FAQPage',
+        mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ],
   };
   const html = pageShell({
     title: 'How to Watch Sunny TV on Fire TV, Google TV, LG, iPhone & Android',
