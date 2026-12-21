@@ -1368,6 +1368,9 @@ function buildAlphaHourPage() {
       <h2>What time is Alpha Hour on Sunny FM?</h2>
       <p><strong>Alpha Hour airs live at 12 midnight, Monday to Saturday</strong> (Ghana time, GMT), on Sunny 88.7 FM and Spirit 88.3 FM. There is no Alpha Hour on Sunday nights. Listening from abroad? 12 midnight in Ghana is midnight in the UK in winter (1am in summer) and 7pm Eastern Time in the US (8pm in summer). See the full <a href="/listen-live/">Sunny FM programme schedule</a>.</p>
 
+      <h2>Alpha Hour Convocation 2026: 31st Night at the Accra Sports Stadium</h2>
+      <p>Alpha Hour crosses over into 2027 at the <strong>Alpha Hour Convocation</strong>, two nights at the <strong>Accra Sports Stadium</strong> on Wednesday 30 and Thursday 31 December 2026. The 31st night service starts at <strong>6:00 PM</strong>, with Pastor Elvis Agyemang and ministers including Diana Hamilton, Piesie Esther, MOG, Uncle Ato and Joe Beecham. Registration is on <a href="https://elvisagyemang.org/" target="_blank" rel="noopener">Pastor Agyemang's website</a>. Looking for other services that night? See our guide to <a href="/crossover-services/">crossover and watch night services in Accra and Kumasi</a>.</p>
+
       <h2>About Alpha Hour</h2>
       <p>Alpha Hour is a one-hour midnight prayer meeting led by Pastor Elvis Agyemang, founder of Grace Mountain Ministry in Accra. It began as an online prayer meeting and is now carried by radio and TV stations across Ghana. Sunny 88.7 FM and Spirit 88.3 FM carry the broadcast so you can pray along on FM radio, at home or on the move.</p>
 
@@ -1406,6 +1409,10 @@ buildAlphaHourPage();
 // To add a church: append to CROSSOVER_LISTINGS (from the submission form in Netlify Forms), then deploy.
 const CROSSOVER_YEAR = 2026;
 const CROSSOVER_LISTINGS = [
+  { church: 'Alpha Hour Convocation 2026 — Pastor Elvis Agyemang (Grace Mountain Ministry)', city: 'Accra', area: 'Accra Sports Stadium, Accra', time: '6:00 PM',
+    start: '2026-12-31T18:00:00+00:00',
+    note: 'The 31st night of the two-night Alpha Hour Convocation (first night Wednesday 30 December). Ministering: Diana Hamilton, Piesie Esther, MOG, Uncle Ato, Joe Beecham and others. Register on Pastor Agyemang\'s website.',
+    url: 'https://elvisagyemang.org/' },
   { church: 'Calvary Charismatic Centre (CCC)', city: 'Kumasi', area: 'Ayigya, Kumasi', time: '7:00 PM',
     start: '2026-12-31T19:00:00+00:00', note: '31st Watch Night Service. Online church also available.',
     url: 'https://ccckumasi.org/' },
