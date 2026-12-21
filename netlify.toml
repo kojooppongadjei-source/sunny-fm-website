@@ -53,6 +53,22 @@
   to = "/directory/"
   status = 301
 
+# Short links for on-air mentions
+[[redirects]]
+  from = "/crossover"
+  to = "/crossover-services/"
+  status = 301
+
+[[redirects]]
+  from = "/alpha"
+  to = "/alpha-hour/"
+  status = 301
+
+[[redirects]]
+  from = "/retreat"
+  to = "/couples-retreat/"
+  status = 301
+
 # Short links: sunnygh.com/watch -> Watch Sunny TV
 [[redirects]]
   from = "/watch"
