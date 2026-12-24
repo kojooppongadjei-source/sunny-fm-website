@@ -101,6 +101,12 @@
   to = "/how-to-watch-sunny-tv/"
   status = 301
 
+# On-air link: sunnygh.com/app -> sends each phone to its app store (page: app/index.html)
+[[redirects]]
+  from = "/app"
+  to = "/app/"
+  status = 301
+
 [[redirects]]
   from = "/apps"
   to = "/how-to-watch-sunny-tv/"

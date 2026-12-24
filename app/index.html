@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W8W4N24JZK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W8W4N24JZK');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the Free Sunny TV App | Sunny TV Ghana</title>
+<meta name="description" content="Get the free Sunny TV app for your phone or smart TV: worship, prayer, preaching and gospel music from Accra, Ghana.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://sunnygh.com/app/">
+<link rel="icon" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunnygh.com/app/">
+<meta property="og:title" content="Get the free Sunny TV app">
+<meta property="og:description" content="Worship, prayer, preaching and gospel music from Accra, free on your phone and smart TV.">
+<meta property="og:image" content="https://sunnygh.com/assets/sunny-tv-banner.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#12161C;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5}
+.app{max-width:460px;margin:0 auto;padding:36px 20px 40px;text-align:center}
+.app img{height:96px;width:auto;max-width:100%}
+.app h1{font-size:26px;line-height:1.25;margin:18px 0 8px}
+.app p{margin:0 0 20px;color:#4A5868}
+.app .btn{display:block;padding:15px 18px;margin:0 0 12px;border-radius:12px;border:1px solid #D6DCE4;color:#12161C;text-decoration:none;font-weight:700}
+.app .btn.main{background:#C8920A;border-color:#C8920A;color:#12161C}
+.app .btn:focus-visible{outline:3px solid #1D5FA5;outline-offset:2px}
+.app .web{color:#1D5FA5}
+</style>
+</head>
+<body>
+<main class="app">
+  <img src="/assets/sunny-tv-logo.png" alt="Sunny TV">
+  <h1>Get the free Sunny TV app</h1>
+  <p id="app-note">Choose your phone or TV.</p>
+  <a class="btn" data-p="android" href="https://play.google.com/store/apps/details?id=com.sunnytv.sunnytv">Android phone or tablet</a>
+  <a class="btn" data-p="ios" href="https://apps.apple.com/app/sunny-tv-gh/id6752662936">iPhone or iPad</a>
+  <a class="btn" data-p="tv" href="/how-to-watch-sunny-tv/">Smart TV or Firestick</a>
+  <p style="margin-top:18px"><a class="web" data-p="web" href="/watch-tv/">Watch online without the app</a></p>
+</main>
+<script>
+// Sends each device to the right place. Add ?stay=1 to see this page without being moved on.
+// Tag a link to track it, e.g. /app/?utm_source=facebook&utm_medium=social&utm_campaign=sunnytv
+(function(){
+  var ua=navigator.userAgent, q=new URLSearchParams(location.search);
+  var tv=/Web0S|WebOS|SMART-TV|SmartTV|Tizen|GoogleTV|Android TV|BRAVIA|CrKey|\bAFT[A-Z0-9]+|\bTV\b/i.test(ua);
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var p=tv?'tv':ios?'ios':/Android/i.test(ua)?'android':'other';
+  var src=(q.get('utm_source')||'direct').slice(0,40);
+
+  var utm=new URLSearchParams();
+  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))utm.set(k,q.get(k).slice(0,60));});
+  if(!utm.get('utm_source')){utm.set('utm_source','sunnygh.com');utm.set('utm_medium','app-link');}
+  var play=document.querySelector('[data-p="android"]');
+  play.href+='&referrer='+encodeURIComponent(utm.toString());
+
+  document.querySelectorAll('a[data-p]').forEach(function(a){
+    a.addEventListener('click',function(){gtag('event','app_link_click',{app_platform:a.dataset.p,app_source:src});});
+  });
+  var btn=document.querySelector('[data-p="'+p+'"]');
+  if(btn)btn.classList.add('main');
+  if(q.get('stay'))return;
+
+  var to=btn?btn.href:'/how-to-watch-sunny-tv/', gone=false;
+  if(p==='ios'||p==='android')document.getElementById('app-note').textContent='Opening your app store. If nothing happens, tap your phone below.';
+  function go(){if(!gone){gone=true;location.replace(to);}}
+  gtag('event','app_link_open',{app_platform:p,app_source:src,event_callback:go});
+  setTimeout(go,900);
+})();
+</script>
+</body>
+</html>
