@@ -495,7 +495,8 @@ function buildCollection(collectionFolder, config) {
         },
         image: post.image ? [`https://sunnygh.com${post.image}`] : undefined,
         description: post.summary || post.title,
-        endDate: post.event_end_date || post.event_date,
+        // No finish time given: the date alone says it ends that day, rather than the moment it starts.
+        endDate: post.event_end_date || new Date(post.event_date).toISOString().slice(0, 10),
         performer: {
           '@type': 'PerformingGroup',
           name: post.performer || 'Sunny 88.7 FM',
@@ -1406,9 +1407,10 @@ buildAlphaHourPage();
 // ---- Crossover / Watch Night services guide (31 Dec 2026) ----
 // To add a church: append to CROSSOVER_LISTINGS (from the submission form in Netlify Forms), then deploy.
 const CROSSOVER_YEAR = 2026;
+const CROSSOVER_IMAGE = '/assets/uploads/crossover-services-2026.jpg';
 const CROSSOVER_LISTINGS = [
   { church: 'Alpha Hour Convocation 2026 — Pastor Elvis Agyemang (Grace Mountain Ministry)', city: 'Accra', area: 'Accra Sports Stadium, Accra', time: '6:00 PM',
-    start: '2026-12-31T18:00:00+00:00',
+    start: '2026-12-31T18:00:00+00:00', ministers: ['Pastor Elvis Agyemang', 'Diana Hamilton', 'Piesie Esther', 'MOG', 'Uncle Ato', 'Joe Beecham'],
     note: 'The 31st night of the two-night Alpha Hour Convocation (first night Wednesday 30 December). Ministering: Diana Hamilton, Piesie Esther, MOG, Uncle Ato, Joe Beecham and others. Register on Pastor Agyemang\'s website.',
     url: 'https://elvisagyemang.org/' },
   { church: 'Calvary Charismatic Centre (CCC)', city: 'Kumasi', area: 'Ayigya, Kumasi', time: '7:00 PM',
@@ -1443,6 +1445,7 @@ function buildCrossoverPage() {
     <div class="eyebrow">31st Night · ${Y}</div>
     <h1 class="post-title">Crossover &amp; Watch Night Services ${Y} in Accra and Kumasi</h1>
     <div class="post-body">
+      <img src="${CROSSOVER_IMAGE}" alt="Crossover services ${Y}, Thursday 31 December, Accra and Kumasi" width="1200" height="675" style="width:100%;height:auto;border-radius:14px;margin:0 0 18px;">
       <p>Where are you crossing over into ${NY}? This is Sunny 88.7 FM's guide to <strong>crossover services</strong>, also called <strong>watch night</strong> or <strong>31st night services</strong>, on <strong>Thursday 31 December ${Y}</strong> in Accra, Kumasi and across Ghana. Churches are adding their services as they announce them, so check back.</p>
       <p><a href="#add-your-church"><strong>Church leaders: add your crossover service free →</strong></a></p>
 ${section('Accra')}
@@ -1480,7 +1483,11 @@ ${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHt
     '@graph': [
       ...CROSSOVER_LISTINGS.map(l => ({
         '@type': 'Event', name: `${l.church} — Crossover / Watch Night Service ${Y}`,
-        startDate: l.start, ...(l.end ? { endDate: l.end } : {}),
+        description: `${l.church}: 31st night watch night service in ${l.city} on Thursday 31 December ${Y}, starting at ${l.time}. ${l.note || ''}`.trim(),
+        image: [`https://sunnygh.com${l.image || CROSSOVER_IMAGE}`],
+        // Watch night services run past midnight, so without an exact finish time they end on 1 January.
+        startDate: l.start, endDate: l.end || `${NY}-01-01`,
+        performer: (l.ministers || [l.church]).map(name => ({ '@type': l.ministers ? 'Person' : 'Organization', name })),
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
         location: { '@type': 'Place', name: l.church, address: { '@type': 'PostalAddress', addressLocality: l.area, addressCountry: 'GH' } },
         organizer: { '@type': 'Organization', name: l.church, ...(l.url ? { url: l.url } : {}) },
