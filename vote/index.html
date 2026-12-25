@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vote: Listeners' Top 10 Gospel Songs of 2026 | Sunny 88.7 FM</title>
+  <meta name="description" content="Vote for your favourite Ghana gospel songs of 2026. Pick up to five, then hear the Listeners' Top 10 counted down on Sunny 88.7 FM at New Year.">
+  <link rel="canonical" href="https://sunnygh.com/vote/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sunnygh.com/vote/">
+  <meta property="og:title" content="Which gospel song was your song of 2026?">
+  <meta property="og:description" content="Pick up to five. You choose the Listeners' Top 10 of 2026 on Sunny 88.7 FM.">
+  <meta name="theme-color" content="#FFB800">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/sunny-forms.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8W4N24JZK"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W8W4N24JZK');</script>
+  <style>
+    h1 { max-width: 12ch; }
+    .when { display: inline-block; margin-top: 18px; background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 12px; padding: 9px 16px; font-weight: 600; font-size: 15px; }
+    .songs { display: grid; gap: 8px; margin: 0 0 18px; }
+    .song { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 60px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
+    .song:hover { border-color: var(--ink); }
+    .song input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+    .song:has(input:checked) { border-color: var(--ink); background: var(--sun-soft); }
+    .song:has(input:focus-visible) { outline: 3px solid var(--sun); outline-offset: 2px; }
+    .song:has(input:disabled) { opacity: .5; cursor: default; }
+    .s-title { display: block; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+    .s-artist { display: block; font-size: 14.5px; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+    .tally { position: sticky; top: 0; z-index: 3; margin: 0 -20px 14px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--line); font-weight: 700; border-radius: 16px 16px 0 0; }
+    @media (min-width: 560px) { .tally { margin: 0 -28px 14px; padding: 12px 28px; } }
+    .own { margin: 0 0 24px; padding: 0; border: 0; }
+    .own summary { padding: 10px 0; font-weight: 600; color: var(--sky); cursor: pointer; }
+    .own .row { margin-top: 8px; }
+    .part { margin: 0 0 14px; font: 800 22px/1.2 var(--display); letter-spacing: -.01em; }
+    .bars { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
+    .g { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 60px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; background: #fff; }
+    .g > * { position: relative; }
+    .g .fill { position: absolute; inset: 0 auto 0 0; background: var(--sun-soft); transition: width .6s ease; }
+    .g input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+    .g:has(input:checked) { border-color: var(--ink); }
+    .g:has(input:focus-visible) { outline: 3px solid var(--sun); outline-offset: 2px; }
+    .g.locked { grid-template-columns: minmax(0, 1fr) auto; cursor: default; }
+    .pct { font: 800 20px/1 var(--display); font-variant-numeric: tabular-nums; }
+    .out { list-style: none; margin: 0; padding: 0; }
+    .out li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+    .out li:first-child { border-top: 0; }
+    .out .rank { font: 800 26px/1 var(--display); text-align: center; font-variant-numeric: tabular-nums; }
+    .out li.no1 .rank { font-size: 44px; }
+    .out li.no1 .s-title { font: 800 26px/1.1 var(--display); }
+    .mine { margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: var(--sun-soft); font-weight: 600; }
+    .gap { margin-top: 20px; }
+    .small-print { margin: 18px 0 48px; font-size: 14px; color: var(--muted); }
+    .load { color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { .g .fill { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span>Sunny 88.7 FM</a>
+    <a class="home-link" href="/listen-live/">Listen live</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="sun" aria-hidden="true"></div>
+      <p class="heard">Listeners' Top 10 of 2026</p>
+      <h1 data-h1>Which gospel song was your song of 2026?</h1>
+      <p class="lede" data-lede>Pick up to five. Your votes decide the countdown we play on Sunny 88.7 FM at New Year.</p>
+      <span class="when" data-when hidden></span>
+    </section>
+
+    <div class="wrap">
+      <div class="card" data-loading><p class="load" style="margin:0">Loading the songs…</p></div>
+
+      <!-- 1. Voting -->
+      <div class="card" data-vote hidden>
+        <form id="vote-form" novalidate>
+          <div class="tally" aria-live="polite" data-tally>Pick up to 5 songs</div>
+          <div class="songs" data-songs role="group" aria-label="Songs"></div>
+          <details class="own">
+            <summary>My song isn't here</summary>
+            <div class="row">
+              <div class="field"><label for="ownSong">Song</label><input id="ownSong" type="text" maxlength="100"></div>
+              <div class="field"><label for="ownArtist">Artist</label><input id="ownArtist" type="text" maxlength="100"></div>
+            </div>
+            <p class="hint" style="margin:-8px 0 0">It must be a Ghanaian gospel song released in 2026. It counts as one of your five.</p>
+          </details>
+          <h2 class="part">Your details</h2>
+          <div data-who></div>
+          <div class="form-error" role="alert"></div>
+          <button class="btn" type="submit">Send my vote</button>
+        </form>
+        <div class="success" role="status" tabindex="-1">
+          <div class="tick" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2>Your vote is in</h2>
+          <p data-voted></p>
+          <div class="btn-stack"><a class="btn btn-wa" data-share target="_blank" rel="noopener">Ask friends to vote on WhatsApp</a></div>
+        </div>
+      </div>
+
+      <!-- 2. Votes being counted -->
+      <div class="card" data-closed hidden>
+        <h2 class="part">Voting has closed</h2>
+        <p style="margin:0">We're counting. The ten finalists appear here soon, and then you can predict which one is No. 1.</p>
+      </div>
+
+      <!-- 3. Predictions, before and during the show -->
+      <div class="card" data-guess hidden>
+        <h2 class="part" data-gtitle>Who's No. 1?</h2>
+        <p class="mine" data-mine hidden></p>
+        <form id="guess-form" novalidate>
+          <ul class="bars" data-bars></ul>
+          <div data-gform>
+            <div data-who></div>
+            <div class="form-error" role="alert"></div>
+            <button class="btn" type="submit">Send my prediction</button>
+            <p class="hint" data-gnote></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- 4. Songs revealed so far -->
+      <div class="card gap" data-out hidden>
+        <h2 class="part" data-outtitle>The countdown so far</h2>
+        <ol class="out" data-outlist reversed></ol>
+      </div>
+
+      <p class="small-print">One vote per phone number. We use your number only to count your vote once and to reach you about this countdown. It is never shown here or read on air.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap"><a href="/">Sunny 88.7 FM</a>. <a href="/listen-live/">Listen live</a> or see this week's <a href="/top-10/">Top 10 Gospel Countdown</a>.</div>
+  </footer>
+
+  <template id="who">
+    <div class="row">
+      <div class="field"><label>Your name <input name="name" type="text" autocomplete="name" maxlength="80"></label></div>
+      <div class="field"><label>Phone number <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="024 123 4567"></label></div>
+    </div>
+    <div class="field"><label>Where are you listening from? <span class="opt">(optional)</span> <input name="location" type="text" maxlength="80"></label></div>
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+  </template>
+
+  <script>
+  (function () {
+    var API = '/api/vote', MAX = 5, ME = 'sunny-vote-me', state = null, order = null, timer = null;
+    function $(s, r) { return (r || document).querySelector(s); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function mem(v) { try { if (v) localStorage.setItem(ME, JSON.stringify(v)); return JSON.parse(localStorage.getItem(ME) || '{}') || {}; } catch (e) { return v || {}; } }
+    function day(iso) { return new Date(iso).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); }
+    function clock(iso) { return new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).replace(':00', '').replace(/\s/g, '').toLowerCase(); }
+    var vform = $('#vote-form'), gform = $('#guess-form');
+
+    document.querySelectorAll('[data-who]').forEach(function (d) {
+      d.appendChild($('#who').content.cloneNode(true));
+      var me = mem(); ['name', 'phone', 'location'].forEach(function (k) { if (me[k]) $('[name=' + k + ']', d).value = me[k]; });
+    });
+    function who(form) { var o = {}; ['name', 'phone', 'location', 'website'].forEach(function (k) { o[k] = $('[name=' + k + ']', form).value.trim(); }); return o; }
+    function fail(form, msg) { var b = $('.form-error', form); b.textContent = msg; b.classList.add('show'); b.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    function whoError(w) {
+      if (!w.name) return 'Enter your name.';
+      if (w.phone.replace(/\D/g, '').length < 9) return "Enter a phone number like 024 123 4567. If you're outside Ghana, start with + and your country code.";
+    }
+    function send(form, label, body) {
+      var btn = $('button[type=submit]', form); $('.form-error', form).classList.remove('show');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.'); return d; }); })
+        .finally(function () { btn.disabled = false; btn.textContent = label; });
+    }
+
+    // ---- voting
+    function drawSongs(songs) {
+      if (order) return; // draw once, so a refresh never clears someone's picks
+      order = songs.slice();
+      for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+      $('[data-songs]').innerHTML = order.map(function (s) {
+        return '<label class="song"><input type="checkbox" value="' + esc(s.id) + '"><span><span class="s-title">' + esc(s.song) + '</span><span class="s-artist">' + esc(s.artist) + '</span></span></label>';
+      }).join('');
+    }
+    function ownFilled() { return !!($('#ownSong').value.trim() || $('#ownArtist').value.trim()); }
+    function tally() {
+      var n = vform.querySelectorAll('.song input:checked').length + (ownFilled() ? 1 : 0);
+      vform.querySelectorAll('.song input').forEach(function (c) { c.disabled = !c.checked && n >= MAX; });
+      $('[data-tally]').textContent = n === 0 ? 'Pick up to ' + MAX + ' songs' : n >= MAX ? n + ' of ' + MAX + ' picked. Untick one to swap it.' : n + ' of ' + MAX + ' picked';
+      return n;
+    }
+    vform.addEventListener('change', tally); vform.addEventListener('input', tally);
+    vform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var w = who(vform), n = tally();
+      if (!n) return fail(vform, 'Pick at least one song.');
+      if (n > MAX) return fail(vform, 'Pick up to ' + MAX + ' songs, counting the one you typed in.');
+      if (ownFilled() && !($('#ownSong').value.trim() && $('#ownArtist').value.trim())) return fail(vform, 'Enter both the song and the artist for the one you typed in.');
+      var bad = whoError(w); if (bad) return fail(vform, bad);
+      var picks = [].map.call(vform.querySelectorAll('.song input:checked'), function (c) { return c.value; });
+      send(vform, 'Send my vote', Object.assign({ action: 'vote', picks: picks, ownSong: $('#ownSong').value, ownArtist: $('#ownArtist').value }, w)).then(function () {
+        mem(Object.assign(mem(), { name: w.name, phone: w.phone, location: w.location, voted: true }));
+        if (window.gtag) gtag('event', 'listeners_top_10_vote');
+        voted(true);
+      }).catch(function (x) { fail(vform, x.message); });
+    });
+    function voted(focus) {
+      var box = $('[data-vote] .success');
+      $('[data-voted]').textContent = 'Come back after ' + day(state.voteClose) + ' to predict the No. 1, then listen on ' + day(state.airAt) + ' at ' + clock(state.airAt) + '.';
+      $('[data-share]').href = 'https://wa.me/?text=' + encodeURIComponent("I just voted for the Listeners' Top 10 gospel songs of 2026 on Sunny 88.7 FM. Vote for yours: https://sunnygh.com/vote/");
+      vform.hidden = true; box.classList.add('show'); if (focus) box.focus();
+    }
+
+    // ---- predictions
+    function drawGuess(d) {
+      var me = mem(), open = d.guessesOpen, left = d.left || [];
+      var chosen = ($('input[name=pick]:checked', gform) || {}).value;
+      var mine = me.guess && left.concat(d.revealed).filter(function (s) { return s.id === me.guess; })[0];
+      if (!left.some(function (s) { return s.id === chosen; })) chosen = mine && mine.id;
+      $('[data-bars]').innerHTML = left.map(function (s) {
+        return '<li><label class="g' + (open ? '' : ' locked') + '"><span class="fill" style="width:' + s.pct + '%"></span>' +
+          (open ? '<input type="radio" name="pick" value="' + esc(s.id) + '"' + (s.id === chosen ? ' checked' : '') + '>' : '') +
+          '<span><span class="s-title">' + esc(s.song) + '</span><span class="s-artist">' + esc(s.artist) + '</span></span><span class="pct">' + s.pct + '%</span></label></li>';
+      }).join('');
+      $('[data-gform]').hidden = !open;
+      $('[data-gtitle]').textContent = open ? "Who's No. 1?" : 'Predictions are closed';
+      $('[data-gnote]').textContent = (d.guessTotal ? d.guessTotal + (d.guessTotal === 1 ? ' listener has' : ' listeners have') + ' predicted so far. ' : '') + 'You can change your prediction until only two songs are left.';
+      var box = $('[data-mine]'); box.hidden = !mine;
+      if (mine) {
+        var gone = d.revealed.filter(function (s) { return s.id === mine.id; })[0];
+        box.textContent = gone ? '“' + mine.song + '” came in at No. ' + gone.rank + '.' + (open ? ' Pick again from the songs still to come.' : '') : 'You predicted “' + mine.song + '”.';
+      }
+    }
+    gform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var p = $('input[name=pick]:checked', gform), w = who(gform);
+      if (!p) return fail(gform, 'Pick the song you think is No. 1.');
+      var bad = whoError(w); if (bad) return fail(gform, bad);
+      send(gform, 'Send my prediction', Object.assign({ action: 'guess', pick: p.value }, w)).then(function (d) {
+        mem(Object.assign(mem(), { name: w.name, phone: w.phone, location: w.location, guess: d.pick }));
+        if (window.gtag) gtag('event', 'listeners_top_10_guess');
+        drawGuess(state); $('[data-mine]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }).catch(function (x) { fail(gform, x.message); load(); });
+    });
+
+    function drawOut(d) {
+      $('[data-outtitle]').textContent = d.stage === 'done' ? "The Listeners' Top " + d.size + ' of 2026' : 'The countdown so far';
+      $('[data-outlist]').innerHTML = d.revealed.map(function (s) {
+        return '<li' + (s.rank === 1 ? ' class="no1"' : '') + '><span class="rank">' + s.rank + '</span><span><span class="s-title">' + esc(s.song) + '</span><span class="s-artist">' + esc(s.artist) + '</span></span></li>';
+      }).join('');
+    }
+
+    function render(d) {
+      state = d; MAX = d.maxPicks || MAX;
+      var st = d.stage, show = day(d.airAt) + ' at ' + clock(d.airAt);
+      $('[data-loading]').hidden = true;
+      $('[data-vote]').hidden = st !== 'vote'; $('[data-closed]').hidden = st !== 'closed';
+      $('[data-guess]').hidden = !(st === 'predict' || st === 'live'); $('[data-out]').hidden = !(d.revealed && d.revealed.length);
+      var w = $('[data-when]'); w.hidden = false;
+      if (st === 'vote') {
+        w.textContent = 'Vote by ' + day(d.voteClose) + '. On air ' + show + '.';
+        drawSongs(d.songs); tally(); if (mem().voted) voted();
+      } else {
+        w.textContent = st === 'done' ? 'Thank you for voting' : st === 'live' ? 'On air now on 88.7 FM' : 'On air ' + show;
+        $('[data-h1]').textContent = st === 'closed' ? 'The votes are in.' : st === 'done' ? 'You chose the songs of 2026.' : "Who's your No.\u00a01?";
+        $('[data-lede]').textContent = st === 'closed' ? "Thank you for choosing the Listeners' Top 10 of 2026." : st === 'done' ? "Here is the Listeners' Top 10, from your votes." : 'These songs made the Listeners’ Top 10. Predict which one listeners voted No. 1.';
+        if (d.left) drawGuess(d); if (d.revealed) drawOut(d);
+      }
+      clearTimeout(timer);
+      var wait = st === 'live' ? 10000 : (st === 'predict' || st === 'closed') ? 30000 : st === 'vote' ? 300000 : 0;
+      if (wait) timer = setTimeout(load, wait);
+    }
+    function load() {
+      return fetch(API).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(render).catch(function () {
+        if (!state) $('[data-loading] p').textContent = "The songs didn't load. Check your connection and refresh the page.";
+        clearTimeout(timer); timer = setTimeout(load, 20000);
+      });
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else load(); });
+    load();
+  })();
+  </script>
+</body>
+</html>

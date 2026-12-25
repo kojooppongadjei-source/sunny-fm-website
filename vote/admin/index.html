@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Listeners' Top 10: Studio | Sunny 88.7 FM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/sunny-forms.css">
+  <style>
+    .top, main { max-width: 1040px; }
+    main { margin: 0 auto; padding: 0 20px 60px; }
+    h1 { max-width: none; font-size: 34px; }
+    h2 { margin: 0 0 6px; font: 800 22px/1.2 var(--display); }
+    .card { margin-bottom: 18px; }
+    .login { max-width: 420px; margin: 40px auto; }
+    .btn { width: auto; min-height: 48px; font-size: 16px; }
+    .hint { margin: 0 0 14px; }
+    .cols { display: grid; gap: 18px; } @media (min-width: 860px) { .cols { grid-template-columns: 1fr 1fr; align-items: start; } .cols > * { min-width: 0; } }
+    .dates { display: grid; gap: 14px; align-items: end; } @media (min-width: 700px) { .dates { grid-template-columns: 1fr 1fr auto; } }
+    .dates label { font-weight: 600; } .dates input { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 12px; font: inherit; border: 1.5px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; } td, th { padding: 9px 6px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { border: 0; font-size: 13px; color: var(--muted); font-weight: 600; } .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .m { color: var(--muted); font-size: 14px; } tr.shown td { opacity: .45; } tr.cut td { border-top: 2px solid var(--ink); }
+    td select { min-height: 40px; padding: 6px 10px; font-size: 14px; min-width: 150px; }
+    .next { font: 800 30px/1.15 var(--display); margin: 6px 0 2px; } .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="top"><a class="brand" href="/vote/"><span class="brand-dot" aria-hidden="true"></span>Listeners' Top 10</a><a class="home-link" href="/studio/">Studio</a></header>
+  <main>
+    <div class="card login" data-login>
+      <h2>Studio sign-in</h2><p class="hint">Use the same password as the Studio page.</p>
+      <form><input type="password" name="key" aria-label="Password" autocomplete="current-password" required><button class="btn" style="margin-top:12px">Open</button></form>
+      <div class="form-error" style="margin:14px 0 0" data-loginerr></div>
+    </div>
+    <div data-app hidden>
+      <div class="form-error" data-err role="alert"></div>
+      <div class="card" data-now></div>
+      <div class="cols">
+        <div class="card"><h2 data-ctitle>Votes</h2><p class="hint" data-cnote></p><div class="scroll"><table data-chart></table></div></div>
+        <div>
+          <div class="card" data-rightcard hidden><h2>Predicted No. 1 correctly</h2><p class="hint">Earliest first. Their numbers are private: read out names only.</p><div class="scroll"><table data-right></table></div></div>
+          <div class="card"><h2>Songs listeners typed in</h2><p class="hint">Join misspellings to the right song, and leave out anything that isn't a 2026 Ghanaian gospel release.</p><div class="scroll"><table data-writes></table></div></div>
+        </div>
+      </div>
+      <div class="card" data-datecard><h2>Dates</h2><p class="hint">Ghana time. The public page changes as soon as you save.</p>
+        <form class="dates"><label>Voting closes <input type="datetime-local" name="voteClose" required></label><label>Countdown on air <input type="datetime-local" name="airAt" required></label><button class="btn">Save dates</button></form></div>
+    </div>
+  </main>
+  <script>
+  (function () {
+    var KEY = 'sunny-studio-vote', key = '', d = null, busy = false, timer; try { key = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    function $(s) { return document.querySelector(s); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function when(iso) { return new Date(iso).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' }); }
+    function err(m) { var b = $('[data-err]'); b.textContent = m || ''; b.classList.toggle('show', !!m); if (m) b.scrollIntoView({ block: 'center' }); }
+    function call(body) {
+      return fetch('/api/vote' + (body ? '' : '?action=studio'), { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json', 'x-admin-key': key }, body: body ? JSON.stringify(body) : undefined })
+        .then(function (r) { return r.json().then(function (x) { if (!r.ok) { var e = new Error(x.error || 'Something went wrong.'); e.status = r.status; throw e; } return x; }); });
+    }
+    function act(body) { if (busy) return; busy = true; err(); call(body).then(render).catch(function (e) { err(e.message); if (e.status === 409) load(); }).then(function () { busy = false; }); }
+    function name(s) { return '<b>' + esc(s.song) + '</b><div class="m">' + esc(s.artist) + '</div>'; }
+
+    function render(x) {
+      d = x; $('[data-login]').hidden = true; $('[data-app]').hidden = false;
+      var n = d.top ? d.top.length : 0, left = n - d.revealed, h = '';
+      if (d.stage === 'vote') h = '<h2>Voting is open</h2><p class="hint" style="margin:0">' + d.ballots + (d.ballots === 1 ? ' listener has' : ' listeners have') + ' voted. Voting closes ' + when(d.voteClose) + '. Keep the running order off air until the show.</p>';
+      else if (d.stage === 'closed') h = '<h2>Voting has closed</h2><p class="hint">' + d.ballots + ' listeners voted. Check the typed-in songs and any ties, then lock the Top 10. The finalists go on the public page in A to Z order and predictions open.</p><button class="btn" data-do="lock">Lock the Top 10 and open predictions</button>';
+      else if (d.stage === 'done') h = '<h2>The countdown is finished</h2><p class="next">No. 1: ' + esc(d.top[0].song) + '</p><p class="hint" style="margin:0">' + esc(d.top[0].artist) + '</p><div class="acts"><button class="btn btn-plain" data-do="undo">Undo the last reveal</button></div>';
+      else {
+        var s = d.top[left - 1];
+        h = '<h2>' + (d.revealed ? 'Countdown running' : 'Predictions are open') + '</h2><p class="hint" style="margin:0">' + d.guesses.total + ' predictions' + (d.guessesOpen ? '' : ', now closed') + '. Tap reveal as you announce each song on air. Listeners see it within about 15 seconds.</p>' +
+          '<p class="next">Next: No. ' + left + ', ' + esc(s.song) + '</p><p class="hint" style="margin:0">' + esc(s.artist) + '</p>' +
+          '<div class="acts"><button class="btn" data-do="reveal">Reveal No. ' + left + '</button>' + (d.revealed ? '<button class="btn btn-plain" data-do="undo">Undo the last reveal</button>' : '<button class="btn btn-plain" data-do="unlock">Unlock the Top 10</button>') + '</div>';
+      }
+      $('[data-now]').innerHTML = h;
+      var rows = d.top || d.songs.filter(function (s, i) { return i < 25; });
+      $('[data-ctitle]').textContent = d.top ? 'The locked Top ' + n : 'Votes so far';
+      $('[data-cnote]').textContent = d.top ? 'The percentage is how many listeners predict it as No. 1.' : 'Private. The line marks the Top 10. "Tie" means equal votes with the song above; shortlist order decides unless more votes come in.';
+      $('[data-chart]').innerHTML = '<tr><th>#</th><th>Song</th><th class="n">Votes</th>' + (d.top ? '<th class="n">Predicted</th>' : '') + '</tr>' + rows.map(function (s, i) {
+        var tie = i && s.votes && s.votes === rows[i - 1].votes;
+        return '<tr class="' + (d.top && i >= left ? 'shown' : '') + (!d.top && i === 10 ? ' cut' : '') + '"><td>' + (i + 1) + '</td><td>' + name(s) + '</td><td class="n">' + s.votes + (tie ? '<div class="m">Tie</div>' : '') + '</td>' +
+          (d.top ? '<td class="n">' + (d.guesses.total ? Math.round((d.guesses.by[s.id] || 0) / d.guesses.total * 100) : 0) + '%</td>' : '') + '</tr>';
+      }).join('');
+      $('[data-writes]').innerHTML = d.writeIns.length ? '<tr><th>Typed in</th><th class="n">Votes</th><th>Count as</th></tr>' + d.writeIns.map(function (w) {
+        var o = [[w.id, 'Its own song'], ['', 'Leave out']].concat(d.shortlist.map(function (s) { return [s.id, s.song]; }));
+        return '<tr><td>' + name(w) + '</td><td class="n">' + w.votes + '</td><td><select aria-label="Count ' + esc(w.song) + ' as" data-w="' + esc(w.id) + '"' + (d.top ? ' disabled' : '') + '>' + o.map(function (p) { return '<option value="' + esc(p[0]) + '"' + (p[0] === w.countAs ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('') + '</select></td></tr>';
+      }).join('') : '<tr><td class="m">None yet.</td></tr>';
+      $('[data-rightcard]').hidden = d.stage !== 'done';
+      $('[data-right]').innerHTML = d.right.length ? d.right.map(function (w) { return '<tr><td><b>' + esc(w.name) + '</b><div class="m">' + esc(w.location) + '</div></td><td><a href="tel:' + esc(w.phone) + '">' + esc(w.phone) + '</a></td></tr>'; }).join('') : '<tr><td class="m">Nobody predicted it.</td></tr>';
+      var f = $('.dates'); if (!f.contains(document.activeElement)) ['voteClose', 'airAt'].forEach(function (k) { f[k].value = d[k].slice(0, 16); });
+      $('[data-datecard]').hidden = d.stage === 'live' || d.stage === 'done';
+      clearTimeout(timer); timer = setTimeout(load, d.top ? 15000 : 60000);
+    }
+    function load() {
+      if (document.activeElement && document.activeElement.matches('select, .dates input')) { clearTimeout(timer); timer = setTimeout(load, 10000); return; }
+      return call().then(render).catch(function (e) {
+        if (e.status === 401) { key = ''; try { sessionStorage.removeItem(KEY); } catch (x) {} $('[data-login]').hidden = false; $('[data-app]').hidden = true; var b = $('[data-loginerr]'); b.textContent = 'Wrong password.'; b.classList.add('show'); }
+        else { err('The page could not refresh. Trying again.'); clearTimeout(timer); timer = setTimeout(load, 10000); }
+      });
+    }
+    $('.login form').addEventListener('submit', function (e) { e.preventDefault(); key = e.target.key.value.trim(); try { sessionStorage.setItem(KEY, key); } catch (x) {} load(); });
+    $('.dates').addEventListener('submit', function (e) { e.preventDefault(); document.activeElement.blur(); act({ action: 'dates', voteClose: e.target.voteClose.value + 'Z', airAt: e.target.airAt.value + 'Z' }); });
+    document.addEventListener('change', function (e) { if (e.target.dataset.w) { e.target.blur(); act({ action: 'countAs', id: e.target.dataset.w, to: e.target.value }); } });
+    document.addEventListener('click', function (e) {
+      var a = e.target.dataset && e.target.dataset.do; if (!a) return;
+      if (a === 'reveal') act({ action: 'reveal', from: d.revealed });
+      else if (a === 'undo') act({ action: 'reveal', undo: true, from: d.revealed });
+      else if (a === 'lock') { if (confirm('Lock the Top 10? The finalists go on the public page.')) act({ action: 'lock' }); }
+      else if (a === 'unlock') { if (confirm('Unlock the Top 10? Predictions pause until you lock it again.')) act({ action: 'unlock' }); }
+    });
+    if (key) load();
+  })();
+  </script>
+</body>
+</html>

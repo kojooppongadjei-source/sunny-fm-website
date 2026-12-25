@@ -2045,6 +2045,7 @@ function injectYourDay() {
           <div class="yd-actions">
             <span class="yd-btn yd-btn-gold">See the full Top 10 →</span>
           </div>
+          ${Date.now() < Date.UTC(2027, 0, 3) ? `<div class="yd-small">Listeners' Top 10 of 2026: <span class="yd-link" onclick="event.preventDefault();location.href='/vote/';">Vote for your song of the year</span></div>` : ''}
           <div class="yd-small">Want a song played? <span class="yd-link" onclick="event.preventDefault();location.href='/psf-playlist/';">Pick the PSF playlist &amp; win</span></div>
         </div>
       </a>` : `
@@ -2506,6 +2507,7 @@ const STATIC_PAGES = [
   { loc: 'https://sunnygh.com/contact/', changefreq: 'monthly', priority: '0.6' },
   { loc: 'https://sunnygh.com/agape-global/', changefreq: 'monthly', priority: '0.7' },
   { loc: 'https://sunnygh.com/lifestyle/', changefreq: 'weekly', priority: '0.7' },
+  { loc: 'https://sunnygh.com/vote/', changefreq: 'daily', priority: '0.8' },
   { loc: 'https://sunnygh.com/psf-playlist/', changefreq: 'daily', priority: '0.7' },
   { loc: 'https://sunnygh.com/preaching-teaching/', changefreq: 'weekly', priority: '0.7' },
   { loc: 'https://sunnygh.com/gospel-countdown/', changefreq: 'weekly', priority: '0.7' },
