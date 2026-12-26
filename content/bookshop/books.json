@@ -37,7 +37,8 @@
       "price": 70,
       "available": true,
       "cover": "/assets/bookshop/word-therapy.jpg",
-      "description": "A book on meditating on the Word of God."
+      "description": "A book on meditating on the Word of God.",
+      "isbn": "9798699803484"
     },
     {
       "slug": "grandpa-and-kofis-adventures-1",
@@ -126,7 +127,8 @@
       "price": 70,
       "available": true,
       "cover": "/assets/bookshop/missing-nuggets-volume-1.jpg",
-      "description": "Short pieces of wisdom for living a successful Christian life."
+      "description": "Short pieces of wisdom for living a successful Christian life.",
+      "isbn": "9789988328399"
     },
     {
       "slug": "wedding-bells",
@@ -137,7 +139,9 @@
       "price": 70,
       "available": true,
       "cover": "/assets/bookshop/wedding-bells.jpg",
-      "description": "From Hannah Abrahams-Appiah, author of Get It Right and Hurricane Love."
+      "description": "A story about one bride's last 24 hours before her wedding, and the choice she has made.",
+      "isbn": "9789988386252",
+      "details": "Charlotte feels lonely, so she decides to marry a handsome young man she is sure God has chosen for her. Then comes the day before the wedding, and 24 hours of drama.\n\nThis story is meant to get people talking and thinking carefully about how they choose a marriage partner. A good pick for single adults, engaged couples and church groups."
     }
   ],
   "authors": [
@@ -151,7 +155,7 @@
     },
     {
       "name": "George Babafemi",
-      "bio": "George Babafemi is the Executive Director at eTranzact Ghana, a Bible teacher, conference speaker and marriage counsellor. He started the Club633 radio programme on integrity in business, which led to the BacktoBaze Movement."
+      "bio": "George Babafemi is a pastor, conference speaker and marriage counsellor, and the Executive Director of eTranzact Ghana. He started the Club633 radio programme on integrity in business, which led to the BacktoBaze Movement, and teaches how to apply the Bible to everyday life and work."
     },
     {
       "name": "William Burckson",
