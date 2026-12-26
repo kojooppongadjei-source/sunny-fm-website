@@ -38,6 +38,7 @@ const SONGS = [
   ["woye-ohen", "Woye Ohen", "Christiana Attafuah"],
   ["hallelujah-medley", "Hallelujah Medley", "Wake Up Music (Pastor Elvis Agyemang)"],
   ["obiaa-wayeyi-nwom", "Obiaa × Wayeyi Nwom", "Wake Up Music (Pastor Elvis Agyemang)"],
+  ["obiaa-yesu-te-ase-daa", "Obiaa Yesu Te Ase Daa", "Wake Up Music (Pastor Elvis Agyemang)"],
   ["jehovah", "Jehovah", "Joe Mettle ft Hle & Prophet Edem"],
   ["my-sanctuary", "My Sanctuary", "Team Eternity Ghana"],
   ["the-hope-medley", "The Hope Medley", "Vessel Chordrick"],
