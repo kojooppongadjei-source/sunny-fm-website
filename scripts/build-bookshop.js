@@ -43,6 +43,7 @@ body.bs-has .xm-fab{bottom:calc(var(--bs-h,76px) + 14px)!important}body.bs-has .
 .bs-detail .bs-sub{font-size:20px;color:var(--muted);margin:0 0 10px;line-height:1.4}
 .bs-detail .bs-price{font-size:26px;margin:18px 0}.bs-detail .bs-price.ask{font-size:18px}
 .bs-acts{display:flex;gap:12px;flex-wrap:wrap}.bs-acts .bs-add{margin:0;padding:15px 24px;font-size:16px}.bs-acts .btn-ghost{padding:15px 24px}
+.bs-about{max-width:38em;margin-top:28px}.bs-about h2{font-size:20px;color:var(--navy);margin:24px 0 6px}.bs-about p{margin:0 0 12px}
 .bs-how{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 28px;margin-bottom:40px}.bs-how h2{margin:0 0 6px;font-size:20px;color:var(--navy)}.bs-how p{margin:0}
 @media (max-width:760px){.bs-grid{grid-template-columns:1fr 1fr;gap:26px 16px}.bs-detail{grid-template-columns:1fr;gap:26px}.bs-detail .bs-cover{max-width:270px;margin:0 auto}}
 `;
@@ -165,6 +166,8 @@ ${how}
   for (const b of shop.books) {
     const more = shop.books.filter(x => x !== b).sort((x, y) => ((y.author === b.author) * 2 + (y.category === b.category)) - ((x.author === b.author) * 2 + (x.category === b.category))).slice(0, 4);
     const ld = { '@context': 'https://schema.org', '@type': b.price ? ['Book', 'Product'] : 'Book', name: b.title, author: { '@type': 'Person', name: b.author }, image: new URL(b.cover, SITE).href, description: b.description, url: SITE + bookUrl(b) };
+    if (b.isbn) ld.isbn = String(b.isbn).replace(/[^0-9X]/gi, '');
+    const bio = ((shop.authors || []).find(a => a && a.name === b.author) || {}).bio;
     if (b.price) ld.offers = { '@type': 'Offer', price: b.price, priceCurrency: 'GHS', availability: `https://schema.org/${b.available ? 'InStock' : 'OutOfStock'}`, url: SITE + bookUrl(b) };
     const ask = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(`Hello Sunny Bookshop, I have a question about "${b.title}" by ${b.author} on sunnygh.com.`)}`;
     write(b.slug, shell({
@@ -172,7 +175,7 @@ ${how}
       url: bookUrl(b), image: b.cover, baseCss, shop, jsonLd: ld,
       body: `<div class="crumbs"><a href="/">Home</a> / <a href="/for-sale/">For Sale</a> / <a href="${BASE}">Bookshop</a> / ${esc(b.title)}</div>
 <div class="bs-detail"><div><img class="bs-cover" src="${esc(b.cover)}" width="720" height="1020" alt="Cover of ${esc(b.title)} by ${esc(b.author)}" fetchpriority="high"></div>
-<div><span class="eyebrow">${esc(b.category)}</span><h1>${esc(b.title)}</h1>${b.subtitle ? `<p class="bs-sub">${esc(b.subtitle)}</p>` : ''}<div class="bs-by" style="font-size:17px">by ${esc(b.author)}</div>${priceHtml(b)}<div class="bs-acts">${addHtml(b, shop)}<a class="btn btn-ghost" href="${esc(ask)}" target="_blank" rel="noopener">Ask about this book</a></div><p style="margin-top:24px;max-width:36em">${esc(b.description)}</p></div></div>
+<div><span class="eyebrow">${esc(b.category)}</span><h1>${esc(b.title)}</h1>${b.subtitle ? `<p class="bs-sub">${esc(b.subtitle)}</p>` : ''}<div class="bs-by" style="font-size:17px">by ${esc(b.author)}</div>${priceHtml(b)}<div class="bs-acts">${addHtml(b, shop)}<a class="btn btn-ghost" href="${esc(ask)}" target="_blank" rel="noopener">Ask about this book</a></div><div class="bs-about"><h2>About the book</h2>${String(b.details || b.description || '').split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('')}${bio ? `<h2>About the author</h2><p>${esc(bio)}</p>` : ''}${b.isbn ? `<p class="bs-by">ISBN ${esc(b.isbn)}</p>` : ''}</div></div></div>
 <h2 class="sec-h">More books</h2><div class="bs-grid">${more.map(x => card(x, 9)).join('\n')}</div>
 ${how}`,
     }));

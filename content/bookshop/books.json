@@ -2,15 +2,164 @@
   "whatsapp": "233545223324",
   "phone_display": "054 522 3324",
   "books": [
-    { "slug": "when-jesus-stopped", "title": "When Jesus Stopped", "subtitle": "His Conversation with Women in the Bible", "author": "Dr. Thelma Frimpong Mensah", "category": "Faith & devotion", "price": 70, "available": true, "cover": "/assets/bookshop/when-jesus-stopped.jpg", "description": "A devotional on the conversations Jesus had with women in the Bible." },
-    { "slug": "hurricane-love", "title": "Hurricane Love", "subtitle": "Navigating the Unpredictable Storms Facing Marriages", "author": "Hannah Abrahams-Appiah", "category": "Marriage & relationships", "price": 70, "available": true, "cover": "/assets/bookshop/hurricane-love.jpg", "description": "A book for couples on getting through the storms that hit a marriage without warning." },
-    { "slug": "word-therapy", "title": "Word Therapy", "subtitle": "A Hidden Mystery of Bible Meditation", "author": "George Babafemi", "category": "Faith & devotion", "price": 70, "available": true, "cover": "/assets/bookshop/word-therapy.jpg", "description": "A book on meditating on the Word of God." },
-    { "slug": "grandpa-and-kofis-adventures-2", "title": "Grandpa & Kofi's Adventures 2", "subtitle": "", "author": "Hannah Abrahams-Appiah", "category": "Stories", "price": 70, "available": true, "cover": "/assets/bookshop/grandpa-and-kofis-adventures-2.jpg", "description": "The second book of adventures with Kofi and his grandpa." },
-    { "slug": "the-risk-of-being-gifted", "title": "The Risk of Being Gifted", "subtitle": "How your personal culture can neutralise your advantage", "author": "William Burckson", "category": "Personal growth", "price": 70, "available": true, "cover": "/assets/bookshop/the-risk-of-being-gifted.jpg", "description": "Why talent alone is not enough, and how your personal culture can cancel out the advantage your gift gives you." },
-    { "slug": "get-it-right", "title": "Get It Right", "subtitle": "Marriage Is Not a Game of Chance", "author": "Hannah Abrahams-Appiah", "category": "Marriage & relationships", "price": 70, "available": true, "cover": "/assets/bookshop/get-it-right.jpg", "description": "A book on approaching marriage with care instead of leaving it to chance." },
-    { "slug": "rough-roads-beautiful-destinations", "title": "Rough Roads, Beautiful Destinations", "subtitle": "When God Seems Silent", "author": "Dr. Thelma Frimpong Mensah", "category": "Faith & devotion", "price": 70, "available": true, "cover": "/assets/bookshop/rough-roads-beautiful-destinations.jpg", "description": "For anyone on a hard road, wondering why God seems silent." },
-    { "slug": "the-importance-of-relationships-and-marriage", "title": "The Importance of Relationships and Marriage", "subtitle": "", "author": "Samuel V. K. A. Kisseadoo", "category": "Marriage & relationships", "price": 70, "available": true, "cover": "/assets/bookshop/the-importance-of-relationships-and-marriage.jpg", "description": "On the value of relationships in our friendships, courtships, marriages and family life." },
-    { "slug": "missing-nuggets-volume-1", "title": "Missing Nuggets, Volume 1", "subtitle": "Titbits to living a successful Christian life", "author": "George Babafemi", "category": "Faith & devotion", "price": 70, "available": true, "cover": "/assets/bookshop/missing-nuggets-volume-1.jpg", "description": "Short pieces of wisdom for living a successful Christian life." },
-    { "slug": "wedding-bells", "title": "Wedding Bells", "subtitle": "", "author": "Hannah Abrahams-Appiah", "category": "Marriage & relationships", "price": 70, "available": true, "cover": "/assets/bookshop/wedding-bells.jpg", "description": "From Hannah Abrahams-Appiah, author of Get It Right and Hurricane Love." }
+    {
+      "slug": "when-jesus-stopped",
+      "title": "When Jesus Stopped",
+      "subtitle": "His Conversation with Women in the Bible",
+      "author": "Dr. Thelma Frimpong Mensah",
+      "category": "Faith & devotion",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/when-jesus-stopped.jpg",
+      "description": "A devotional on twelve moments when Jesus stopped for women in the Bible.",
+      "isbn": "9789988433666",
+      "details": "In crowds, on dusty roads and in the temple courts, Jesus kept stopping for people others had learned to walk past. Often, those people were women.\n\nThis devotional takes you slowly through twelve of those moments. You listen in on each conversation, then ask what it shows you about Jesus and what it could mean for your own life."
+    },
+    {
+      "slug": "hurricane-love",
+      "title": "Hurricane Love",
+      "subtitle": "Navigating the Unpredictable Storms Facing Marriages",
+      "author": "Hannah Abrahams-Appiah",
+      "category": "Marriage & relationships",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/hurricane-love.jpg",
+      "description": "Stories of marriages under pressure, with lessons and counsel for couples.",
+      "isbn": "9789988396169",
+      "details": "Every marriage meets storms, and some grow into hurricanes. Certain couples come through stronger, while others are left broken.\n\nThrough stories of different marriages, this book looks at what those storms are like. It offers lessons and counsel, and gives couples and groups plenty to talk about."
+    },
+    {
+      "slug": "word-therapy",
+      "title": "Word Therapy",
+      "subtitle": "A Hidden Mystery of Bible Meditation",
+      "author": "George Babafemi",
+      "category": "Faith & devotion",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/word-therapy.jpg",
+      "description": "A book on meditating on the Word of God."
+    },
+    {
+      "slug": "grandpa-and-kofis-adventures-1",
+      "title": "Grandpa & Kofi's Adventures 1",
+      "subtitle": "",
+      "author": "Hannah Abrahams-Appiah",
+      "category": "Stories",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/grandpa-and-kofis-adventures-1.jpg",
+      "description": "A story that helps children swap too much screen time for better habits.",
+      "isbn": "9789988383947",
+      "details": "Grandpa comes to the city to see a doctor and stays with his daughter's family. He soon notices that his grandson Kofi can hardly leave his screen.\n\nSo Grandpa brings out football, storytelling and other things to do together. Kofi picks up new habits and life lessons, and his storytelling makes him a hero at school. A good choice for parents who want to help a child cut down on screen time."
+    },
+    {
+      "slug": "the-risk-of-being-gifted",
+      "title": "The Risk of Being Gifted",
+      "subtitle": "How your personal culture can neutralise your advantage",
+      "author": "William Burckson",
+      "category": "Personal growth",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/the-risk-of-being-gifted.jpg",
+      "description": "Why talent alone is not enough, and how your personal culture can cancel out your advantage.",
+      "isbn": "9789988433581",
+      "details": "Many gifted people never fulfil their purpose, and it is not always for lack of support or opportunity. William Burckson argues that the hidden culture of a person's life is often the reason.\n\nHe treats every gift as something God invests in us, to be looked after with character, discipline, right thinking and spiritual maturity. He also shows why some people multiply what they are given while others bury it."
+    },
+    {
+      "slug": "grandpa-and-kofis-adventures-2",
+      "title": "Grandpa & Kofi's Adventures 2",
+      "subtitle": "",
+      "author": "Hannah Abrahams-Appiah",
+      "category": "Stories",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/grandpa-and-kofis-adventures-2.jpg",
+      "description": "Kofi leaves the city for a holiday in the village with Grandpa, and comes to see life differently.",
+      "isbn": "9789988386245",
+      "details": "Kofi is sent to spend time with Grandpa in the village, where daily life is nothing like the city he knows.\n\nAs he adjusts, he learns empathy and appreciation, and begins to let go of the sense of entitlement he had been picking up. It turns out to be a holiday he won't forget."
+    },
+    {
+      "slug": "get-it-right",
+      "title": "Get It Right",
+      "subtitle": "Marriage Is Not a Game of Chance",
+      "author": "Hannah Abrahams-Appiah",
+      "category": "Marriage & relationships",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/get-it-right.jpg",
+      "description": "Biblical principles on marriage, for single adults and married couples.",
+      "isbn": "9789988295806",
+      "details": "When should you marry? Whom can you marry? What should each person expect, and what is each one's role?\n\nHannah Abrahams-Appiah answers from the Word of God, and looks at both the visible and the hidden realities of married life. Written for single adults as well as those already married."
+    },
+    {
+      "slug": "rough-roads-beautiful-destinations",
+      "title": "Rough Roads, Beautiful Destinations",
+      "subtitle": "When God Seems Silent",
+      "author": "Dr. Thelma Frimpong Mensah",
+      "category": "Faith & devotion",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/rough-roads-beautiful-destinations.jpg",
+      "description": "For anyone in a season of waiting, wondering why God seems silent.",
+      "isbn": "9789988433659",
+      "details": "This book is for people in God's waiting room. It doesn't promise to make a hard season comfortable. It points instead to three men who held on to God when letting go would have been easy to understand, and to where their rough roads led.\n\nRead it if you are caught between faith and doubt, or between a promise and its delay, and need a reminder that you have not been forgotten."
+    },
+    {
+      "slug": "the-importance-of-relationships-and-marriage",
+      "title": "The Importance of Relationships and Marriage",
+      "subtitle": "",
+      "author": "Samuel V. K. A. Kisseadoo",
+      "category": "Marriage & relationships",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/the-importance-of-relationships-and-marriage.jpg",
+      "description": "At least 46 practical steps for better friendships, courtship, marriage and family life.",
+      "isbn": "9789988517007",
+      "details": "Dr. Kisseadoo believes that marriage and family problems are, at heart, relationship problems. Learn to relate well to God and to people, and you are better prepared for marriage and family life.\n\nHe sets out at least 46 practical steps for building good relationships and 35 things that can damage them. He also gives guidance on repairing what is broken and preventing separation and divorce."
+    },
+    {
+      "slug": "missing-nuggets-volume-1",
+      "title": "Missing Nuggets, Volume 1",
+      "subtitle": "Titbits to living a successful Christian life",
+      "author": "George Babafemi",
+      "category": "Faith & devotion",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/missing-nuggets-volume-1.jpg",
+      "description": "Short pieces of wisdom for living a successful Christian life."
+    },
+    {
+      "slug": "wedding-bells",
+      "title": "Wedding Bells",
+      "subtitle": "",
+      "author": "Hannah Abrahams-Appiah",
+      "category": "Marriage & relationships",
+      "price": 70,
+      "available": true,
+      "cover": "/assets/bookshop/wedding-bells.jpg",
+      "description": "From Hannah Abrahams-Appiah, author of Get It Right and Hurricane Love."
+    }
+  ],
+  "authors": [
+    {
+      "name": "Dr. Thelma Frimpong Mensah",
+      "bio": "Dr. Thelma Frimpong Mensah is a Deaconess of the Church of Pentecost and the ESG Manager of ARB Apex Bank PLC. She holds a doctorate in Finance, and also works in marriage counselling and youth mentoring."
+    },
+    {
+      "name": "Hannah Abrahams-Appiah",
+      "bio": "Hannah Abrahams-Appiah is a pastor with the King's Generals' International Church and Missions Director of the Holy Worldwide Revival Missions. A geologist and environmental scientist by training, she is passionate about nurturing the next generation."
+    },
+    {
+      "name": "George Babafemi",
+      "bio": "George Babafemi is the Executive Director at eTranzact Ghana, a Bible teacher, conference speaker and marriage counsellor. He started the Club633 radio programme on integrity in business, which led to the BacktoBaze Movement."
+    },
+    {
+      "name": "William Burckson",
+      "bio": "William Burckson is an author, conference speaker and licensed counsellor, and a former banker. He founded Kingdom Expression Ministries Worldwide and Kingdom-Minded Network."
+    },
+    {
+      "name": "Samuel V. K. A. Kisseadoo",
+      "bio": "Rev. Dr. Samuel Kisseadoo is a biology professor, evangelist, and marriage and family counsellor. He is the founder and President of Fruitful Ministries International."
+    }
   ]
 }

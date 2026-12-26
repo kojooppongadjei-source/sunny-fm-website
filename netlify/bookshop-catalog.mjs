@@ -12,12 +12,16 @@ export default {
     "title": "Word Therapy",
     "pesewas": 7000
   },
-  "grandpa-and-kofis-adventures-2": {
-    "title": "Grandpa & Kofi's Adventures 2",
+  "grandpa-and-kofis-adventures-1": {
+    "title": "Grandpa & Kofi's Adventures 1",
     "pesewas": 7000
   },
   "the-risk-of-being-gifted": {
     "title": "The Risk of Being Gifted",
+    "pesewas": 7000
+  },
+  "grandpa-and-kofis-adventures-2": {
+    "title": "Grandpa & Kofi's Adventures 2",
     "pesewas": 7000
   },
   "get-it-right": {

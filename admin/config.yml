@@ -218,4 +218,15 @@ collections:
               - { label: "Price in GHS (blank shows 'Ask for price')", name: "price", widget: "number", value_type: "float", min: 0, required: false }
               - { label: "In stock", name: "available", widget: "boolean", default: true, required: false }
               - { label: "Front cover", name: "cover", widget: "image" }
-              - { label: "Short description", name: "description", widget: "text" }
+              - { label: "Short description (one sentence)", name: "description", widget: "text" }
+              - { label: "About the book (leave a blank line between paragraphs)", name: "details", widget: "text", required: false }
+              - { label: "ISBN", name: "isbn", widget: "string", required: false }
+          - label: "Authors"
+            label_singular: "Author"
+            name: "authors"
+            widget: "list"
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name (exactly as written on the book above)", name: "name", widget: "string" }
+              - { label: "About the author", name: "bio", widget: "text" }
