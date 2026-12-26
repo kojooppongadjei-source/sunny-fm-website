@@ -631,7 +631,7 @@ var DAYS=[
     {t:'10:00',p:'BackToBaze',cls:'t-show'},
     {t:'11:00',p:'Shiloh Hour',cls:'t-preach'},
     {t:'11:30',p:'Fountain Gate',cls:'t-preach'},
-    {t:'12:00',p:'Sunny TCA Gospel Countdown',cls:'t-music',sub:'Music Programme'},
+    {t:'12:00',p:'Sunny Top 10 Gospel Countdown',cls:'t-music',sub:'Music Programme'},
     {t:'13:00',p:'TWB — Vickie',cls:'t-music',sub:'Music Programme'},
     {t:'14:00',p:'Steve Show',cls:'t-show'},
     {t:'14:30',p:'Radiant Place',cls:'t-preach'},
@@ -727,7 +727,7 @@ function updateNowPlaying(){
   document.getElementById('sfl-now-name').textContent=sl.p;
   document.getElementById('sfl-now-time').textContent=fmt12(sl.t)+(nx?' – '+fmt12(nx.t):'');
 
-  var PRESENTERS={'Inspirational Morning Drive':'Jennifer & Agyemang · Sunny FM 88.7','PSF Drive':'Sunny FM 88.7 · Positive Soul Food','Positive Soul Food — PSF':'Sunny FM 88.7 · Positive Soul Food','Sunset Drive':'Baaba & Vickie · Sunny FM 88.7','Sunday Gospel Café':'Sunny FM 88.7','Praise Live':'Sunny FM 88.7','Sunny TCA Gospel Countdown':'Sunny FM 88.7','TWB — Vickie':'Vickie · Sunny FM 88.7','Steve Show':'Steve · Sunny FM 88.7','Alpha Hour':'Sunny FM 88.7 · Overnight','Alpha Hour Broadcast Live':'Sunny FM 88.7 · Overnight','Music':'Sunny FM 88.7'};
+  var PRESENTERS={'Inspirational Morning Drive':'Jennifer & Agyemang · Sunny FM 88.7','PSF Drive':'Sunny FM 88.7 · Positive Soul Food','Positive Soul Food — PSF':'Sunny FM 88.7 · Positive Soul Food','Sunset Drive':'Baaba & Vickie · Sunny FM 88.7','Sunday Gospel Café':'Sunny FM 88.7','Praise Live':'Sunny FM 88.7','Sunny Top 10 Gospel Countdown':'Sunny FM 88.7','TWB — Vickie':'Vickie · Sunny FM 88.7','Steve Show':'Steve · Sunny FM 88.7','Alpha Hour':'Sunny FM 88.7 · Overnight','Alpha Hour Broadcast Live':'Sunny FM 88.7 · Overnight','Music':'Sunny FM 88.7'};
   if(!streamPlaying){
     document.getElementById('sfl-ptitle').textContent=sl.p;
     document.getElementById('sfl-pstation').textContent=PRESENTERS[sl.p]||'Sunny FM 88.7';

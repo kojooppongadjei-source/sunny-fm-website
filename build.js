@@ -76,8 +76,8 @@ const COLLECTIONS = {
   },
   'gospel-countdown': {
     urlPath: 'gospel-countdown',
-    label: 'Sunny TCA Top 10 Gospel Countdown',
-    seoTitle: 'Ghana Gospel Top 10 Songs This Week — Top 10 Gospel Countdown | Sunny FM',
+    label: 'Sunny Top 10 Gospel Countdown',
+    seoTitle: 'Ghana Gospel Top 10 Songs This Week | Sunny Top 10 Gospel Countdown',
     seoDescription: "This week's top 10 gospel songs in Ghana, counted down every week on Sunny 88.7 FM — new entries, climbers and the No. 1 song, plus every past edition of the chart.",
   },
   'worship-chart': {
@@ -881,7 +881,7 @@ function buildResourcePages() {
     },
     {
       q: 'What are the gospel radio stations in Ghana?',
-      a: 'Gospel radio stations in Ghana include Sunny 88.7 FM and Potters Radio 98.7 in Accra, Sweet Melodies 94.3 FM, Spirit 88.3 FM in Kumasi, Shaft FM 98.1 in Obuasi and Life FM in Offinso, plus online stations such as Sam Bennah Radio. Sunny FM also counts down Ghana\'s favourite gospel songs every week on the <a href="/gospel-countdown/">Top 10 Gospel Countdown</a>.',
+      a: 'Gospel radio stations in Ghana include Sunny 88.7 FM and Potters Radio 98.7 in Accra, Sweet Melodies 94.3 FM, Spirit 88.3 FM in Kumasi, Shaft FM 98.1 in Obuasi and Life FM in Offinso, plus online stations such as Sam Bennah Radio. Sunny FM also counts down Ghana\'s favourite gospel songs every week on the <a href="/gospel-countdown/">Sunny Top 10 Gospel Countdown</a>.',
     },
     {
       q: 'Which online radio stations in Accra play gospel music?',
@@ -913,7 +913,7 @@ function buildResourcePages() {
     },
     {
       q: 'Where can I find this week\'s top gospel songs in Ghana?',
-      a: 'Sunny FM counts down Ghana\'s favourite gospel songs every week on the <a href="/gospel-countdown/">Top 10 Gospel Countdown</a>.',
+      a: 'Sunny FM counts down Ghana\'s favourite gospel songs every week on the <a href="/gospel-countdown/">Sunny Top 10 Gospel Countdown</a>.',
     },
   ];
 
@@ -943,7 +943,7 @@ ${stationCardsHtml}
       <p>Know a Christian station we've missed? Email <a href="mailto:info@sunnygh.com">info@sunnygh.com</a> and we'll consider adding it.</p>
 
       <h2>About Sunny 88.7 FM</h2>
-      <p>Sunny 88.7 FM has broadcast positive soul music from Accra since 2002. The station plays worship and gospel music alongside preaching and teaching, prayer, family and lifestyle conversations, and the weekly <a href="/gospel-countdown/">Top 10 Gospel Countdown</a> of Ghana's favourite gospel songs. Sunny FM is part of the Starcom Group, together with sister stations Spirit 88.3 FM in Kumasi and Shaft FM in Obuasi. There's also <a href="/watch-tv/">Sunny TV</a>, which you can watch live online.</p>
+      <p>Sunny 88.7 FM has broadcast positive soul music from Accra since 2002. The station plays worship and gospel music alongside preaching and teaching, prayer, family and lifestyle conversations, and the weekly <a href="/gospel-countdown/">Sunny Top 10 Gospel Countdown</a> of Ghana's favourite gospel songs. Sunny FM is part of the Starcom Group, together with sister stations Spirit 88.3 FM in Kumasi and Shaft FM in Obuasi. There's also <a href="/watch-tv/">Sunny TV</a>, which you can watch live online.</p>
 
       <h2>How to listen to Christian radio online in Ghana</h2>
       <p>Most Christian and gospel stations in Ghana stream live online for free. Here's how to listen to Sunny FM:</p>
@@ -1023,12 +1023,12 @@ function buildTop10HubPage(allPostsByCollection) {
   Christian worship radio.
 </p>
 
-<h2 style="font-size:20px;font-weight:800;margin-bottom:14px;">🎵 Sunny TCA Top 10 Gospel Countdown</h2>
+<h2 style="font-size:20px;font-weight:800;margin-bottom:14px;">🎵 Sunny Top 10 Gospel Countdown</h2>
 <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Ghana's favourite gospel songs, ranked every week on Sunny 88.7 FM.</p>
 <div class="top10-list" style="margin-bottom:36px;">
   ${gospelPosts.slice(0, 3).map(p => renderChartCard(p, 'gospel-countdown', '🎵')).join('')}
 </div>
-<a href="/gospel-countdown/" class="back-link" style="margin-bottom:36px;display:inline-flex;">See all Gospel Countdown editions →</a>
+<a href="/gospel-countdown/" class="back-link" style="margin-bottom:36px;display:inline-flex;">See all countdown editions →</a>
 
 <h2 style="font-size:20px;font-weight:800;margin-bottom:14px;margin-top:20px;">🌍 International Christian Worship Chart</h2>
 <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Tracking the world's most-played Christian worship songs on radio, powered by Muzooka's music recognition technology.</p>
@@ -1058,7 +1058,7 @@ function buildTop10HubPage(allPostsByCollection) {
   const html = pageShell({
     title: 'Top 10 Charts',
     seoTitle: 'Christian Music Charts — Gospel, Worship & Contemporary Top 10 | Sunny 88.7 FM',
-    description: "All of Sunny 88.7 FM's Christian music charts in one place — the Sunny TCA Top 10 Gospel Countdown for Ghana's favourite gospel songs, the International Christian Worship Chart and the International Christian Contemporary Chart.",
+    description: "All of Sunny 88.7 FM's Christian music charts in one place — the Sunny Top 10 Gospel Countdown for Ghana's favourite gospel songs, the International Christian Worship Chart and the International Christian Contemporary Chart.",
     bodyHtml: body,
     url: '/top-10/',
   });
@@ -1984,7 +1984,7 @@ function injectStarcomFooterLine() {
 // ── "YOUR DAY WITH SUNNY" homepage block ──────────────────────────────────
 // Replaces the old Lifestyle Shows block. Three cards that update themselves:
 //   1. On Air Now / Up Next  — from the schedule in _includes/footer-player.html
-//   2. This Week's #1        — from the latest Top 10 Gospel Countdown post
+//   2. This Week's #1        — from the latest Sunny Top 10 Gospel Countdown post
 //   3. Need Prayer?          — sends listeners to /pray/
 // To sell the block, fill in YOUR_DAY_SPONSOR, e.g.
 //   { name: 'Acme Ltd', logo: '/assets/sponsors/acme.png', url: 'https://acme.com' }
@@ -2044,7 +2044,7 @@ function injectYourDay() {
 
   const chartCard = no1 ? `
       <a class="yd-card yd-chart" href="${escapeHtml(no1.url)}">
-        ${no1.image ? `<img class="yd-chart-img" src="${escapeHtml(no1.image)}" alt="Top 10 Gospel Countdown cover" loading="lazy" width="640" height="360">` : ''}
+        ${no1.image ? `<img class="yd-chart-img" src="${escapeHtml(no1.image)}" alt="Sunny Top 10 Gospel Countdown cover" loading="lazy" width="640" height="360">` : ''}
         <div class="yd-body">
           <div class="yd-eyebrow">🏆 This week's No. 1</div>
           <div class="yd-title">${escapeHtml(no1.song)}</div>
@@ -2058,7 +2058,7 @@ function injectYourDay() {
       </a>` : `
       <a class="yd-card yd-chart" href="/gospel-countdown/">
         <div class="yd-body">
-          <div class="yd-eyebrow">🏆 Top 10 Gospel Countdown</div>
+          <div class="yd-eyebrow">🏆 Sunny Top 10 Gospel Countdown</div>
           <div class="yd-title">Ghana's favourite gospel songs this week</div>
           <div class="yd-actions"><span class="yd-btn yd-btn-gold">See the countdown →</span></div>
         </div>

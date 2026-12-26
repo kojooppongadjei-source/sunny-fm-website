@@ -1,6 +1,6 @@
 ---
-title: "Top 10 Gospel Countdown – Week Ending December 12, 2026"
-seo_title: "Top 10 Gospel Countdown — Hottest New Ghana Gospel Songs of 2026 (Week Ending Dec 12)"
+title: "Sunny Top 10 Gospel Countdown – Week Ending December 12, 2026"
+seo_title: "Sunny Top 10 Gospel Countdown — Hottest New Ghana Gospel Songs of 2026 (Week Ending Dec 12)"
 date: 2026-12-12T17:00:00.000+00:00
 image: /assets/uploads/sunny-gospel-top-10-cover.jpg
 summary: >
@@ -27,6 +27,6 @@ Vessel Chordrick's "Menye Wo Den Nie (Live)" with Team Eternity Ghana and Team E
 | 9 | Esther Smith Tribute I | Team Eternity Ghana | ⬇ 7 |
 | 10 | Prayer Praise Africa | Siisi Baidoo | 🆕 |
 
-*The Top 10 Gospel Countdown counts only songs released in 2026, ranked by their weekly growth on Spotify, YouTube and Audiomack.*
+*The Sunny Top 10 Gospel Countdown counts only songs released in 2026, ranked by their weekly growth on Spotify, YouTube and Audiomack.*
 
-Listen to the Top 10 Gospel Countdown on **Sunny 88.7 FM**, **Spirit 88.3 FM** and **Shaft FM**, or [stream live](/listen-live/) on sunnygh.com.
+Listen to the Sunny Top 10 Gospel Countdown on **Sunny 88.7 FM**, **Spirit 88.3 FM** and **Shaft FM**, or [stream live](/listen-live/) on sunnygh.com.
