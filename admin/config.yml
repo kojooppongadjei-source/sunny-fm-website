@@ -193,3 +193,29 @@ collections:
       - { label: "Advertiser Contact (for your reference only, not shown publicly)", name: "advertiser_contact", widget: "string", required: false }
       - { label: "Payment Reference (from Paystack, for your reference)", name: "payment_reference", widget: "string", required: false }
       - { label: "Amount Paid (GHS, for your reference)", name: "amount_paid", widget: "string", required: false }
+
+  - name: "bookshop"
+    label: "Bookshop"
+    files:
+      - name: "books"
+        label: "Books and prices"
+        file: "content/bookshop/books.json"
+        format: "json"
+        fields:
+          - { label: "WhatsApp number for orders (international, digits only)", name: "whatsapp", widget: "string", pattern: ["^[0-9]{10,15}$", "Digits only, e.g. 233545223324"] }
+          - { label: "Phone number shown on the page", name: "phone_display", widget: "string" }
+          - label: "Books"
+            label_singular: "Book"
+            name: "books"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Web address (leave blank for a new book; don't change it later)", name: "slug", widget: "string", required: false }
+              - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+              - { label: "Author", name: "author", widget: "string" }
+              - { label: "Category", name: "category", widget: "select", options: ["Faith & devotion", "Marriage & relationships", "Personal growth", "Stories"] }
+              - { label: "Price in GHS (blank shows 'Ask for price')", name: "price", widget: "number", value_type: "float", min: 0, required: false }
+              - { label: "In stock", name: "available", widget: "boolean", default: true, required: false }
+              - { label: "Front cover", name: "cover", widget: "image" }
+              - { label: "Short description", name: "description", widget: "text" }

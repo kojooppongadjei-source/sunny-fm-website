@@ -2558,6 +2558,7 @@ linkHomepagePreachingCards(collectionsPosts);
 injectDailyBreadIntoLifestyle(collectionsPosts);
 injectSelfServiceAdsBox();
 buildTop10HubPage(collectionsPosts);
+STATIC_PAGES.push(...require('./scripts/build-bookshop')(ROOT));
 injectStarcomFooterLine();
 injectSeoAndLegal();
 injectChristmasTheme();

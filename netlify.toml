@@ -53,6 +53,17 @@
   to = "/directory/"
   status = 301
 
+# On-air links: sunnygh.com/books and /bookshop -> Sunny Bookshop
+[[redirects]]
+  from = "/books"
+  to = "/for-sale/bookshop/"
+  status = 301
+
+[[redirects]]
+  from = "/bookshop"
+  to = "/for-sale/bookshop/"
+  status = 301
+
 # Short links for on-air mentions
 [[redirects]]
   from = "/crossover"

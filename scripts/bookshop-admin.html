@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Bookshop orders</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#F7F9FC;color:#132033;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:24px 18px}h1{color:#0B2545;margin:0 0 14px}input,select,button{font:inherit;padding:10px 12px;border:1px solid #B9C6D8;border-radius:9px;background:#fff}button{background:#0A7467;color:#fff;border:0;font-weight:700;cursor:pointer}.o{background:#fff;border:1px solid #E3E9F2;border-radius:14px;padding:18px;margin:14px 0}.h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.m{color:#5A6B82}p{margin:8px 0;white-space:pre-line}.need{color:#9A5B00;font-weight:700}[hidden]{display:none!important}</style></head>
+<body><main><h1>Bookshop orders</h1>
+<form id="login"><label for="key">Admin key</label><br><input id="key" type="password" autocomplete="current-password"> <button>Open orders</button></form><p id="err" role="alert" style="color:#B42318"></p>
+<div id="app" hidden><div class="h"><b id="sum"></b><span><label><input type="checkbox" id="all"> Show unpaid and cancelled</label> <button type="button" id="ref">Refresh</button></span></div><div id="list"></div></div></main>
+<script>
+var K='',D=[],$=function(i){return document.getElementById(i)};try{K=sessionStorage.getItem('bkKey')||''}catch(e){}
+function call(o,q){return fetch('/api/bookshop'+(q||''),Object.assign({headers:{'content-type':'application/json','x-admin-key':K}},o)).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})}
+function cedi(n){return 'GH₵'+Number(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function load(){return call({},'?action=list').then(function(d){D=d.orders;try{sessionStorage.setItem('bkKey',K)}catch(e){}$('login').hidden=true;$('app').hidden=false;$('err').textContent='';draw()})}
+function draw(){var ok=['paid','sent','delivered'],p=D.filter(function(o){return ok.includes(o.status)});$('sum').textContent=p.length+' paid order(s) · '+cedi(p.reduce(function(n,o){return n+o.paid},0))+' collected';$('list').textContent='';
+($('all').checked?D:p).forEach(function(o){var c=el('div',null,'o'),h=el('div',null,'h'),s=el('select');s.setAttribute('aria-label','Status of '+o.ref);['pending','paid','sent','delivered','cancelled'].forEach(function(x){var q=el('option',x);q.selected=x===o.status;s.append(q)});
+s.onchange=function(){call({method:'POST',body:JSON.stringify({action:'setStatus',ref:o.ref,status:s.value})}).then(load).catch(function(e){$('err').textContent=e.message})};
+h.append(el('b',o.ref+' · '+o.name+' · '+cedi(o.paid)+' paid'),s);var t=el('p');var a=el('a',o.phone);a.href='tel:'+o.phone;t.append(a,document.createTextNode(' · '+new Date(o.createdAt).toLocaleString('en-GB')));t.className='m';
+c.append(h,t,el('p',o.items.map(function(i){return i.qty+' x '+i.title}).join('\n')),o.delivery?el('p','Deliver to: '+o.delivery.area+'\n'+o.delivery.address):el('p','No delivery request yet','need'));$('list').append(c)});if(!$('list').children.length)$('list').append(el('p','No orders yet.'))}
+$('login').onsubmit=function(e){e.preventDefault();K=$('key').value;load().catch(function(x){$('err').textContent=x.message})};$('ref').onclick=function(){load().catch(function(x){$('err').textContent=x.message})};$('all').onchange=draw;if(K)load().catch(function(){});
+</script></body></html>
