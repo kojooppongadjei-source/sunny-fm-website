@@ -84,91 +84,24 @@
   }
 
   /* ============ 4. Christmas music player ============ */
-  // Built-in music-box carols, synthesised in the browser (public-domain melodies, no downloads).
-  // Notes are NAME:LENGTH in beats; "|" marks a bar. bass = one note per bar.
-  var CAROLS = [
-    { title: 'Silent Night', by: 'Franz Gruber, 1818', beat: .25, bass: 'C3 C3 C3 C3 G2 G2 C3 C3 F2 F2 C3 C3 F2 F2 C3 C3 G2 G2 C3 C3 C3 G2 C3',
-      notes: 'G4:3 A4:1 G4:2|E4:6|G4:3 A4:1 G4:2|E4:6|D5:4 D5:2|B4:6|C5:4 C5:2|G4:6|A4:4 A4:2|C5:3 B4:1 A4:2|G4:3 A4:1 G4:2|E4:6|A4:4 A4:2|C5:3 B4:1 A4:2|G4:3 A4:1 G4:2|E4:6|D5:4 D5:2|F5:3 D5:1 B4:2|C5:6|E5:6|C5:3 G4:1 E4:2|G4:3 F4:1 D4:2|C4:12' },
-    { title: 'Hark! The Herald Angels Sing', by: 'Felix Mendelssohn, 1840', beat: .42,
-      notes: 'D4:1 G4:1 G4:1.5 F#4:.5 G4:1 B4:1 B4:1 A4:1 D5:1 D5:1 D5:1.5 C5:.5 B4:1 A4:1 B4:2 D4:1 G4:1 G4:1.5 F#4:.5 G4:1 B4:1 B4:1 A4:1 D5:1 A4:1 A4:1.5 F#4:.5 F#4:1 E4:1 D4:2 D5:1 D5:1 D5:1 G4:1 C5:1 B4:1 B4:1 A4:1 D5:1 D5:1 D5:1 G4:1 C5:1 B4:1 B4:1 A4:1 E5:1 E5:1 E5:1 D5:1 C5:1 B4:1 C5:2 A4:1 B4:.5 C5:.5 D5:1.5 G4:.5 G4:1 A4:1 B4:2 E5:1.5 E5:.5 E5:1 D5:1 C5:1 B4:1 C5:2 A4:1 B4:.5 C5:.5 D5:1.5 G4:.5 G4:1 A4:1 G4:3' },
-    { title: 'Joy to the World', by: 'Isaac Watts / Lowell Mason, 1839', beat: .5,
-      notes: 'D5:1 C#5:.75 B4:.25 A4:1.5 G4:.5 F#4:1 E4:1 D4:1.5 A4:.5 B4:1.5 B4:.5 C#5:1.5 C#5:.5 D5:3 D5:.5 D5:.5 C#5:.5 B4:.5 A4:.5 A4:.75 G4:.25 F#4:.5 D5:.5 D5:.5 C#5:.5 B4:.5 A4:.5 A4:.75 G4:.25 F#4:.5 F#4:.5 F#4:.5 F#4:.5 F#4:.5 F#4:.75 G4:.25 A4:1.5 G4:.25 F#4:.25 E4:.5 E4:.5 E4:.5 E4:.25 F#4:.25 G4:1.5 F#4:.25 E4:.25 D4:.5 D5:1 B4:.5 A4:.75 G4:.25 F#4:.5 G4:.5 F#4:1 E4:1 D4:3' },
-    { title: 'We Wish You a Merry Christmas', by: 'Traditional English carol', beat: .38,
-      notes: 'D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:2 D4:1 G4:1 G4:1 G4:1 F#4:2 F#4:1 G4:1 F#4:1 E4:1 D4:2 A4:1 B4:1 A4:1 G4:1 D5:1 D4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:3' }
-  ];
-
   var tracks = [{ kind: 'live', title: 'Sunny 88.7 FM — Live', sub: 'Christmas on air, live from Accra', icon: '📻' }];
-  CAROLS.forEach(function (c) { tracks.push({ kind: 'box', title: c.title, sub: 'Music box · ' + c.by, icon: '🎵', carol: c }); });
 
   var cur = -1, playing = false, vol = parseFloat(store('xm-vol') || '0.8');
-  var fileAudio = null, liveAudio = null, actx = null, master = null, boxTimer = null, boxStart = 0, boxLen = 0, progTimer = null;
-
-  // --- Web Audio music box ---
-  var SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-  function freq(name) { var m = /^([A-G])(#|b)?(\d)$/.exec(name); var s = SEMI[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (+m[3] + 1) * 12; return 440 * Math.pow(2, (s - 69) / 12); }
-  function ensureCtx() {
-    if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
-    var AC = window.AudioContext || window.webkitAudioContext; actx = new AC();
-    master = actx.createGain(); master.gain.value = vol * .5;
-    var delay = actx.createDelay(), fb = actx.createGain(), lp = actx.createBiquadFilter(), wet = actx.createGain();
-    delay.delayTime.value = .27; fb.gain.value = .28; lp.type = 'lowpass'; lp.frequency.value = 2600; wet.gain.value = .35;
-    master.connect(actx.destination); master.connect(delay); delay.connect(lp); lp.connect(fb); fb.connect(delay); lp.connect(wet); wet.connect(actx.destination);
-  }
-  function chime(f, t, len, amp) {
-    var g = actx.createGain(), o1 = actx.createOscillator(), o2 = actx.createOscillator(), o3 = actx.createOscillator(), g2 = actx.createGain(), g3 = actx.createGain();
-    o1.frequency.value = f; o2.frequency.value = f * 2; o3.frequency.value = f * 4.2; o3.type = 'sine';
-    g2.gain.value = .35; g3.gain.value = .08;
-    o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g); g.connect(master);
-    var end = t + Math.max(1.2, len * 1.6);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + .006); g.gain.exponentialRampToValueAtTime(.0008, end);
-    [o1, o2, o3].forEach(function (o) { o.start(t); o.stop(end + .05); });
-  }
-  function bassNote(f, t, len) {
-    var g = actx.createGain(), o = actx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.connect(g); g.connect(master);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + len);
-    o.start(t); o.stop(t + len + .05);
-  }
-  function parseCarol(c) {
-    var ev = [], t = 0, bars = c.notes.split('|'), bass = c.bass ? c.bass.split(' ') : [];
-    bars.forEach(function (bar, bi) {
-      var barStart = t;
-      bar.trim().split(/\s+/).forEach(function (tok) { var p = tok.split(':'), d = parseFloat(p[1]); ev.push({ t: t, f: freq(p[0]) * 2, d: d }); t += d; });
-      if (bass[bi]) ev.push({ t: barStart, f: freq(bass[bi]) * 2, d: t - barStart, bass: true });
-    });
-    return { ev: ev, beats: t };
-  }
-  function playCarol(c) {
-    ensureCtx();
-    var p = c._p || (c._p = parseCarol(c)), i = 0, t0 = actx.currentTime + .1;
-    boxStart = t0; boxLen = p.beats * c.beat + 1.5;
-    clearInterval(boxTimer);
-    boxTimer = setInterval(function () {
-      var horizon = actx.currentTime + .4;
-      while (i < p.ev.length && t0 + p.ev[i].t * c.beat < horizon) {
-        var e = p.ev[i], at = t0 + e.t * c.beat;
-        if (e.bass) bassNote(e.f / 2, at, e.d * c.beat); else chime(e.f, at, e.d * c.beat, .32);
-        i++;
-      }
-      if (i >= p.ev.length && actx.currentTime > t0 + boxLen) { clearInterval(boxTimer); next(); }
-    }, 60);
-  }
-  function stopBox() { clearInterval(boxTimer); boxTimer = null; if (master) { var m = master; m.gain.setTargetAtTime(0, actx.currentTime, .05); master = null; setTimeout(function () { try { m.disconnect(); } catch (e) {} }, 400); actx.close && actx.close(); actx = null; } }
+  var fileAudio = null, liveAudio = null, progTimer = null;
 
   // --- transport ---
   function stopAll() {
-    stopBox();
     if (fileAudio) { fileAudio.pause(); }
     if (liveAudio) { liveAudio.pause(); liveAudio.src = ''; liveAudio = null; }
   }
   function silenceSiteBar() { if (typeof window.sfpPause === 'function') window.sfpPause(); }
   function play(idx) {
-    if (idx < 0) idx = tracks.length - 1; if (idx >= tracks.length) idx = 1; // loop over carols, skip live on wrap
+    if (idx < 0) idx = tracks.length - 1; if (idx >= tracks.length) idx = tracks.length > 1 ? 1 : 0; // loop over songs, skip live on wrap
     stopAll(); silenceSiteBar(); cur = idx; var tr = tracks[idx];
-    if (tr.kind === 'box') playCarol(tr.carol);
-    else if (tr.kind === 'live') {
+    if (tr.kind === 'live') {
       liveAudio = new Audio(LIVE_STREAM); liveAudio.volume = vol;
       liveAudio.play().catch(function () { setNow('Tap play to listen live'); });
-      liveAudio.onerror = function () { setNow('Live stream unavailable — try a carol'); setPlaying(false); };
+      liveAudio.onerror = function () { setNow('Live stream unavailable — try a song'); setPlaying(false); };
     } else {
       if (!fileAudio) { fileAudio = new Audio(); fileAudio.preload = 'none'; fileAudio.onended = next; fileAudio.onerror = next; }
       fileAudio.src = tr.src; fileAudio.volume = vol; fileAudio.play().catch(function () {});
@@ -197,7 +130,7 @@
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Sunny Christmas music player');
   panel.innerHTML =
     '<div class="xm-head"><h3>🎄 Sunny Christmas Carols</h3><p>Celebrating the birth of Jesus Christ</p><button class="xm-close" aria-label="Close">×</button></div>' +
-    '<div class="xm-now"><div class="xm-art">⭐</div><div class="xm-meta"><div class="xm-title">Choose a carol</div><div class="xm-sub">or listen to Sunny 88.7 FM live</div><div class="xm-bar"><span></span></div></div></div>' +
+    '<div class="xm-now"><div class="xm-art">⭐</div><div class="xm-meta"><div class="xm-title">Choose a Christmas song</div><div class="xm-sub">or listen to Sunny 88.7 FM live</div><div class="xm-bar"><span></span></div></div></div>' +
     '<div class="xm-ctrls"><button class="xm-prev" aria-label="Previous">' + ICON.prev + '</button><button class="xm-play" aria-label="Play">' + ICON.play + '</button><button class="xm-next" aria-label="Next">' + ICON.next + '</button>' +
     '<label class="xm-vol" title="Volume">🔊<input type="range" min="0" max="1" step="0.05" aria-label="Volume"></label></div>' +
     '<div class="xm-list"></div>' +
@@ -209,7 +142,7 @@
   volIn.value = vol;
   volIn.oninput = function () {
     vol = parseFloat(this.value); store('xm-vol', vol);
-    if (master) master.gain.value = vol * .5; if (fileAudio) fileAudio.volume = vol; if (liveAudio) liveAudio.volume = vol;
+    if (fileAudio) fileAudio.volume = vol; if (liveAudio) liveAudio.volume = vol;
   };
   fab.onclick = function () { fab.classList.remove('xm-pulse'); panel.classList.toggle('open'); };
   $('.xm-close').onclick = function () { panel.classList.remove('open'); };
@@ -224,20 +157,19 @@
   }
   function progress() {
     var tr = tracks[cur]; if (!tr) return;
-    if (tr.kind === 'box' && actx) bar.style.width = Math.min(100, (actx.currentTime - boxStart) / boxLen * 100) + '%';
-    else if (tr.kind === 'file' && fileAudio && fileAudio.duration) bar.style.width = (fileAudio.currentTime / fileAudio.duration * 100) + '%';
+    if (tr.kind === 'file' && fileAudio && fileAudio.duration) bar.style.width = (fileAudio.currentTime / fileAudio.duration * 100) + '%';
     else if (tr.kind === 'live') bar.style.width = '100%';
   }
   function render() {
     var html = '', last = '';
     tracks.forEach(function (tr, i) {
-      var g = tr.kind === 'live' ? 'Live radio' : tr.kind === 'file' ? 'Christmas songs' : 'Classic carols · music box';
+      var g = tr.kind === 'live' ? 'Live radio' : 'Christmas songs';
       if (g !== last) { html += '<div class="xm-group">' + g + '</div>'; last = g; }
       html += '<button class="xm-item' + (i === cur ? ' active' : '') + '" data-i="' + i + '"><span class="xm-ic">' + (i === cur && playing ? '♪' : tr.icon) + '</span><span><b>' +
         (tr.kind === 'live' ? '<span class="xm-live-dot"></span>' : '') + esc(tr.title) + '</b><small>' + esc(tr.sub) + '</small></span></button>';
     });
     list.innerHTML = html;
-    if (cur >= 0) { var t = tracks[cur]; setNow(t.title, t.sub); $('.xm-art').textContent = t.kind === 'live' ? '📻' : t.kind === 'file' ? '🎶' : '🔔'; }
+    if (cur >= 0) { var t = tracks[cur]; setNow(t.title, t.sub); $('.xm-art').textContent = t.kind === 'live' ? '📻' : '🎶'; }
   }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   list.onclick = function (e) { var b = e.target.closest('.xm-item'); if (b) play(+b.getAttribute('data-i')); };
