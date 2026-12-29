@@ -3,7 +3,7 @@
 
 [build]
   publish = "."
-  command = "npm install && node scripts/fetch-sister-news.js && node build.js"
+  command = "npm install && node scripts/fetch-sister-news.js && node scripts/build-directory.js && node build.js"
 
 # Sister station: spiritgh.com reads our latest headlines from this file in the browser
 [[headers]]

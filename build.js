@@ -83,10 +83,12 @@ const COLLECTIONS = {
   'worship-chart': {
     urlPath: 'worship-chart',
     label: 'International Christian Worship Chart',
+    noindex: true, // paused since Aug 2026; remove this line when weekly editions resume
   },
   'contemporary-chart': {
     urlPath: 'contemporary-chart',
     label: 'International Christian Contemporary Chart',
+    noindex: true, // paused since Aug 2026; remove this line when weekly editions resume
   },
 };
 
@@ -551,6 +553,7 @@ function buildCollection(collectionFolder, config) {
       ogImage: post.image,
       jsonLd: eventJsonLd || articleJsonLd,
       url: post.url,
+      noindex: config.noindex,
     });
 
     fs.writeFileSync(path.join(postDir, 'index.html'), html);
@@ -673,6 +676,7 @@ function buildCollection(collectionFolder, config) {
     bodyHtml: listBody,
     wide: true,
     url: `/${config.urlPath}/`,
+    noindex: config.noindex,
   });
 
   fs.mkdirSync(outDir, { recursive: true });
@@ -1744,6 +1748,7 @@ function buildSelfServiceAdvertPage() {
     description: "Promote your business on sunnygh.com — upload your own advert, pay online, and we'll place it on the homepage.",
     bodyHtml: body,
     url: '/self-service-advert/',
+    noindex: true,
   });
   fs.mkdirSync(path.join(ROOT, 'self-service-advert'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'self-service-advert', 'index.html'), html);
@@ -2600,7 +2605,14 @@ for (const page of STATIC_PAGES) {
 }
 
 // Generate sitemap.xml: static pages + every individual post
-const sitemapEntries = [...STATIC_PAGES, ...allPostUrls];
+// Pages marked noindex are left out: the sitemap should only list pages Google may show.
+function isNoindex(loc) {
+  let p = new URL(loc).pathname;
+  try { p = decodeURIComponent(p); } catch (e) {}
+  const f = path.join(ROOT, p.endsWith('/') ? p + 'index.html' : p);
+  return fs.existsSync(f) && /<meta name="robots" content="noindex/.test(fs.readFileSync(f, 'utf8'));
+}
+const sitemapEntries = [...STATIC_PAGES, ...allPostUrls].filter(e => !isNoindex(e.loc));
 // Sitemap URLs must be ASCII: percent-encode characters like en dashes (–) in slugs,
 // and escape & for XML. decodeURI first so already-encoded URLs aren't double-encoded.
 function sitemapLoc(u) {

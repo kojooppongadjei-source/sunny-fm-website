@@ -5,7 +5,7 @@ image: /assets/uploads/communicate.webp
 summary: When conversations turn into silence or shouting, God's Word offers a
   way back. Here's practical, scripture-anchored guidance for Ghanaian couples
   ready to rebuild communication in their marriage.
-category: undefined
+category: Marriage & Family
 ---
 Every marriage begins with talking — long phone calls, shared dreams whispered over jollof at a family gathering, promises exchanged before God and witnesses. But somewhere between school fees, in-law visits, church programs, and the daily grind of Accra traffic, many couples wake up one day to realize they are living as roommates rather than partners. The conversations have thinned out. What used to be easy has become work.
 
