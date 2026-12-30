@@ -10,6 +10,8 @@ tags:
   - Gospel Music
 ---
 
+*Photo: Impact City Church media team*
+
 *SunnyGH.com report on "When the Platform Becomes a Burden", written by Eugene Zuta*
 
 Ghanaian gospel musician and worship leader **Eugene Zuta** has urged his fellow music ministers to stop treating a yearly concert or live recording as proof of their calling.
