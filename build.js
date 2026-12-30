@@ -1417,6 +1417,9 @@ const CROSSOVER_LISTINGS = [
     start: '2026-12-31T18:00:00+00:00', free: true, ministers: ['Pastor Elvis Agyemang', 'Diana Hamilton', 'Piesie Esther', 'MOG', 'Uncle Ato', 'Joe Beecham'],
     note: 'The 31st night of the two-night Alpha Hour Convocation (first night Wednesday 30 December). Ministering: Diana Hamilton, Piesie Esther, MOG, Uncle Ato, Joe Beecham and others. Register on Pastor Agyemang\'s website.',
     url: 'https://elvisagyemang.org/' },
+  { church: 'Greater Love Revival Ministries International', city: 'Accra', area: 'Golden Gate International School, Adenta New Site, Accra',
+    start: '2026-12-31', ministers: ['Pastor Isaac H. Graceland'],
+    note: 'Crossover service with Pastor Isaac H. Graceland, head of the church.' },
   { church: 'Calvary Charismatic Centre (CCC)', city: 'Kumasi', area: 'Ayigya, Kumasi', time: '7:00 PM',
     start: '2026-12-31T19:00:00+00:00', free: true, note: '31st Watch Night Service. Online church also available.',
     url: 'https://ccckumasi.org/' },
@@ -1427,7 +1430,7 @@ function buildCrossoverPage() {
   const card = (l) => `
         <div style="border:1px solid var(--border);border-radius:14px;padding:18px;background:#fff;">
           <h3 style="margin:0 0 4px;font-size:18px;">${escapeHtml(l.church)}</h3>
-          <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">📍 ${escapeHtml(l.area)} · 🕖 ${escapeHtml(l.time)}, Thursday 31 December ${Y}${l.free ? ' · Free entry' : ''}</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">📍 ${escapeHtml(l.area)} · 🕖 ${l.time ? `${escapeHtml(l.time)}, ` : ''}Thursday 31 December ${Y}${l.time ? '' : ' (start time to be confirmed)'}${l.free ? ' · Free entry' : ''}</div>
           ${l.note ? `<p style="font-size:14.5px;color:#444;margin:0 0 8px;">${escapeHtml(l.note)}</p>` : ''}
           ${l.url ? `<a href="${l.url}" target="_blank" rel="noopener" style="font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;">Church website →</a>` : ''}
         </div>`;
@@ -1487,7 +1490,7 @@ ${faqs.map(([q, a]) => `      <p><strong>${escapeHtml(q)}</strong><br>${escapeHt
     '@graph': [
       ...CROSSOVER_LISTINGS.map(l => ({
         '@type': 'Event', name: `${l.church} — Crossover / Watch Night Service ${Y}`,
-        description: `${l.church}: 31st night watch night service in ${l.city} on Thursday 31 December ${Y}, starting at ${l.time}. ${l.note || ''}`.trim(),
+        description: `${l.church}: 31st night watch night service in ${l.city} on Thursday 31 December ${Y}${l.time ? `, starting at ${l.time}` : ''}. ${l.note || ''}`.trim(),
         image: [`https://sunnygh.com${l.image || CROSSOVER_IMAGE}`],
         // Watch night services run past midnight, so without an exact finish time they end on 1 January.
         startDate: l.start, endDate: l.end || `${NY}-01-01`,
