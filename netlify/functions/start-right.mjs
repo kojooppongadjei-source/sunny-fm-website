@@ -3,20 +3,20 @@
 //
 // Netlify environment variables:
 //   START_RIGHT_ADMIN_KEY            password for /start-right/admin (falls back to FAIR_ADMIN_KEY if not set)
-//   START_RIGHT_PAYSTACK_PUBLIC_KEY  Paystack public key (pk_live_...) of the account that receives ticket money
-//   START_RIGHT_PAYSTACK_SECRET_KEY  Paystack secret key (sk_live_...) of the same account
 //
-// TICKETS: set the prices (GH₵) to switch on online payment. While adult is null, people register without paying.
-// Online payment only shows when the prices AND both Paystack keys are set.
+// TICKETS: prices in GH₵. Payment is by RPay (*887*11#), outside the website. The team checks each
+// payment in RPay, then sets the registration to "paid" in /start-right/admin.
 
 import { getStore } from "@netlify/blobs";
 
 export const config = { path: "/api/start-right" };
 
 const TICKETS = {
-  adult: null,   // e.g. 200  — price per adult ticket in GH₵
-  junior: null,  // e.g. 50   — price per child for the Junior Edition (0 = free)
+  adult: 850,   // per person
+  junior: 400,  // per child, Junior Edition
 };
+
+const RPAY = { dial: "*887*11#", terminal: "29040" };
 
 const HEARD = ["Sunny 88.7 FM", "Sunny TV", "Facebook", "Instagram", "WhatsApp", "TikTok", "Church", "A friend", "Other"];
 
@@ -62,26 +62,16 @@ const newRef = () => "SR-" + Array.from({ length: 5 }, () => REF_CHARS[Math.floo
 const refKey = (r) => String(r).toUpperCase().replace(/\s+/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
 const active = (r) => r.status !== "cancelled";
 
-// ---- payments (Paystack). Kept separate so another gateway can replace it.
-const paystackReady = () =>
-  TICKETS.adult != null && !!process.env.START_RIGHT_PAYSTACK_PUBLIC_KEY && !!process.env.START_RIGHT_PAYSTACK_SECRET_KEY;
+// ---- payments
 const priceOf = (r) =>
   TICKETS.adult == null ? null : r.adults * TICKETS.adult + r.juniors * (TICKETS.junior || 0);
 const paidOf = (r) => (r.payments || []).reduce((n, p) => n + p.amount, 0);
 const amountOf = (r) => (r.amount != null ? r.amount : priceOf(r));
-const payEmail = (r) => r.email || r.phone.replace(/\D/g, "") + "@tickets.sunnygh.com";
-
-async function paystackVerify(reference) {
-  const res = await fetch("https://api.paystack.co/transaction/verify/" + encodeURIComponent(reference), {
-    headers: { Authorization: "Bearer " + process.env.START_RIGHT_PAYSTACK_SECRET_KEY },
-  });
-  return res.json();
-}
 
 function payInfo(r) {
   const amount = amountOf(r), paid = paidOf(r);
   return { ref: r.ref, name: r.name, adults: r.adults, juniors: r.juniors, status: r.status,
-    amount, paid, due: amount == null ? null : Math.max(0, amount - paid), email: payEmail(r) };
+    amount, paid, due: amount == null ? null : Math.max(0, amount - paid) };
 }
 
 function isAdmin(req) {
@@ -110,7 +100,7 @@ export default async (req) => {
       return json({
         open: settings.open !== false, heard: HEARD,
         tickets: TICKETS.adult == null ? null : TICKETS,
-        paystackKey: paystackReady() ? process.env.START_RIGHT_PAYSTACK_PUBLIC_KEY : null,
+        rpay: RPAY,
       });
     }
     if (action === "list") {
@@ -168,28 +158,6 @@ export default async (req) => {
     return json({ ok: true, ...payInfo(r) });
   }
 
-  // ---- confirm a Paystack payment
-  if (body.action === "verify") {
-    if (!paystackReady()) return json({ error: "Online payment is not open yet." }, 400);
-    const ref = clean(body.ref, 12), reference = clean(body.reference, 100);
-    const v = await paystackVerify(reference);
-    const d = v?.data;
-    if (!v?.status || d?.status !== "success") return json({ error: "Payment not confirmed by Paystack yet." }, 402);
-    if (d.currency !== "GHS" || d.metadata?.reg_ref !== ref) return json({ error: "This payment does not match the registration." }, 400);
-    const result = await mutate(s, (list) => {
-      const reg = list.find((x) => x.ref === ref);
-      if (!reg) return { error: "Registration not found.", status: 404 };
-      reg.payments = reg.payments || [];
-      if (reg.amount == null) reg.amount = priceOf(reg);
-      if (!reg.payments.some((p) => p.reference === reference))
-        reg.payments.push({ reference, amount: d.amount / 100, paidAt: d.paid_at, channel: d.channel });
-      if (reg.status !== "cancelled") reg.status = paidOf(reg) >= reg.amount ? "paid" : "part-paid";
-      return { reg };
-    });
-    if (result.error) return json({ error: result.error }, result.status || 400);
-    return json({ ok: true, ...payInfo(result.reg) });
-  }
-
   // ---- admin
   if (!isAdmin(req)) return json({ error: "Wrong admin key." }, 401);
 
@@ -200,6 +168,12 @@ export default async (req) => {
       const reg = list.find((x) => x.ref === body.ref);
       if (!reg) return { error: "Registration not found.", status: 404 };
       reg.status = body.status;
+      // Marking "paid" records the outstanding balance as received by RPay; going back undoes it.
+      if (reg.amount == null) reg.amount = priceOf(reg);
+      reg.payments = reg.payments || [];
+      if (body.status === "registered" || body.status === "part-paid") reg.payments = reg.payments.filter((p) => p.channel !== "rpay");
+      if (body.status === "paid" && paidOf(reg) < reg.amount)
+        reg.payments.push({ reference: "RPAY-" + reg.ref, amount: reg.amount - paidOf(reg), paidAt: new Date().toISOString(), channel: "rpay" });
       if (body.note !== undefined) reg.note = clean(body.note, 300);
       reg.updatedAt = new Date().toISOString();
       return { reg };

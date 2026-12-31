@@ -20,7 +20,7 @@
 {"@context":"https://schema.org","@type":"Event","name":"Start Right Conference 2027",
 "startDate":"2027-01-30T09:00:00+00:00","endDate":"2027-01-30","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
 "location":{"@type":"Place","name":"Accra City","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"}},
-"image":"https://sunnygh.com/assets/uploads/start-right-conference-2027.jpg","organizer":{"@type":"Organization","name":"Sunny 88.7 FM","url":"https://sunnygh.com"},
+"image":"https://sunnygh.com/assets/uploads/start-right-conference-2027.jpg","offers":[{"@type":"Offer","name":"Adult ticket","price":"850","priceCurrency":"GHS","url":"https://sunnygh.com/start-right/","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Junior ticket","price":"400","priceCurrency":"GHS","url":"https://sunnygh.com/start-right/","availability":"https://schema.org/InStock"}],"organizer":{"@type":"Organization","name":"Sunny 88.7 FM","url":"https://sunnygh.com"},
 "description":"Start the new year right. The Start Right Conference 2027 from Sunny 88.7 FM and Sunny TV, featuring the Start Right Junior Edition for children."}
 </script>
 <style>
@@ -91,6 +91,11 @@ input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0
 .prices{display:none;background:var(--cream);border-radius:12px;padding:16px 20px;margin:0 0 18px;font-weight:600}
 .total{display:none;margin-top:16px;font-size:18px;font-weight:700;color:var(--green)}
 .paybox{margin:18px 0 6px}
+.rpay{text-align:left;background:var(--cream);border-radius:12px;padding:18px 20px;margin:14px 0}
+.rpay h3,.done .rpay h3{font:700 18px var(--body);color:var(--green);margin:0 0 8px}
+.rpay ol{margin:0;padding-left:22px}
+.rpay li{padding:3px 0}
+.rpay p{margin:10px 0 0;font-size:15px;color:var(--muted)}
 .paid{display:inline-block;background:#E4F0E7;color:var(--green);font-weight:700;border-radius:999px;padding:6px 16px}
 .later{display:none;margin-top:28px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
 .later h3{margin:0 0 6px;font-size:20px}
@@ -139,7 +144,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div><dt>Date</dt><dd>Saturday 30 January 2027</dd></div>
       <div><dt>Time</dt><dd>9:00am</dd></div>
       <div><dt>Venue</dt><dd>Accra City</dd></div>
-      <div><dt>Featuring</dt><dd>Start Right Junior Edition</dd></div>
+      <div><dt>Tickets</dt><dd>Adult GH₵850<br>Junior GH₵400</dd></div>
     </dl>
   </div>
 </div>
@@ -151,9 +156,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p class="intro">Register once for yourself, your family or your group. You'll get a reference number to keep.</p>
       <ul class="points">
         <li><strong>Bring the children</strong><span>Count them under Junior Edition and they'll have their own programme on the day.</span></li>
-        <li><strong>Venue and lineup</strong><span>The full venue, speakers and ticket details will be announced on Sunny 88.7 FM and Sunny TV.</span></li>
+        <li><strong>What your ticket covers</strong><span>All sessions and the lunch buffet.</span></li>
+        <li><strong>Venue and lineup</strong><span>The full venue and speakers will be announced on Sunny 88.7 FM and Sunny TV.</span></li>
         <li><strong>Need help?</strong><span>Call or WhatsApp <a href="tel:+233545223324">054 522 3324</a>.</span></li>
       </ul>
+      <div class="rpay" id="howto">
+        <h3>How to pay with RPay</h3>
+        <ol>
+          <li>Dial <a href="tel:*887*11%23"><strong>*887*11#</strong></a></li>
+          <li>Enter terminal code <strong>29040</strong></li>
+          <li>Enter the total amount</li>
+          <li>Enter your full name as the reference. For Junior tickets, use the parent's full name.</li>
+          <li>Enter your PIN</li>
+        </ol>
+        <p>Buying more than one ticket? Make one payment for the total. Register first, so we can match your payment to your name.</p>
+      </div>
     </div>
 
     <div>
@@ -190,14 +207,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <p id="doneText"></p>
         <div class="ref" id="ref"></div>
         <div class="paybox" id="paybox"></div>
-        <p id="doneNote">Save this reference number. We'll be in touch with ticket and venue details. Keep listening to Sunny 88.7 FM.</p>
+        <p id="doneNote">Save this reference number. We'll be in touch with venue details. Keep listening to Sunny 88.7 FM.</p>
         <div class="btns" style="justify-content:center">
           <a class="btn btn-ghost" id="share" target="_blank" rel="noopener">Invite a friend on WhatsApp</a>
         </div>
       </div>
 
       <div class="later" id="later">
-        <h3>Already registered? Pay for your tickets</h3>
+        <h3>Already registered? Check what you owe</h3>
         <p class="hint" style="margin:0">Enter your reference number (it starts with SR-) and the phone number you registered with.</p>
         <div class="row">
           <div><label for="lref">Reference</label><input id="lref" placeholder="SR-XXXXX" autocapitalize="characters"></div>
@@ -233,6 +250,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 
 
+
 <!--STARCOM--><div style="max-width:1100px;margin:24px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.6;text-align:center;color:rgba(255,255,255,.55);">Sunny 88.7 FM is a Starcom Group station. Our sister station is <a href="https://spiritgh.com/?utm_source=sunnygh&utm_medium=sister&utm_campaign=starcom" style="color:#C8920A;font-weight:600;text-decoration:none;">Spirit 88.3 FM in Kumasi</a>.</div><!--/STARCOM-->
 <!--LEGAL--><div style="text-align:center;font-size:12px;opacity:.6;margin-top:14px;"><a href="/about/" style="color:inherit;">About Us</a> · <a href="/contact/" style="color:inherit;">Contact</a> · <a href="/privacy-policy/" style="color:inherit;">Privacy Policy</a> · <a href="/terms/" style="color:inherit;">Terms of Use</a></div><!--/LEGAL--></footer>
 
@@ -245,12 +263,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   for (var i = 0; i <= 20; i++) adults.add(new Option(String(i), i, i === 1, i === 1));
   for (var j = 0; j <= 10; j++) juniors.add(new Option(String(j), j));
 
-  var T = null, PK = null;
+  var T = null, R = null;
   function cedi(n){ return 'GH\u20b5' + Number(n).toLocaleString('en-GH', { maximumFractionDigits: 2 }); }
   function priceOf(a, j){ return T ? a * T.adult + j * (T.junior || 0) : null; }
   function showTotal(){
     var t = priceOf(Number(adults.value), Number(juniors.value)), el = document.getElementById('total');
-    if (t == null || !PK) { el.style.display = 'none'; return; }
+    if (t == null) { el.style.display = 'none'; return; }
     el.style.display = 'block'; el.textContent = 'Total: ' + cedi(t);
   }
   adults.onchange = juniors.onchange = showTotal;
@@ -258,63 +276,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   fetch(API + '?action=status').then(function(r){ return r.json(); }).then(function(d){
     (d.heard || []).forEach(function(h){ heard.add(new Option(h, h)); });
     if (d.open === false) { document.getElementById('closed').style.display = 'block'; btn.disabled = true; }
-    T = d.tickets; PK = d.paystackKey;
-    if (T && PK) {
+    T = d.tickets; R = d.rpay;
+    if (T) {
       var pr = document.getElementById('prices');
       pr.style.display = 'block';
       pr.textContent = 'Tickets: ' + cedi(T.adult) + ' per adult' + (T.junior ? ' \u00b7 ' + cedi(T.junior) + ' per child (Junior Edition)' : ' \u00b7 Junior Edition free');
-      btn.textContent = 'Register and pay';
       document.getElementById('later').style.display = 'block';
       showTotal();
     }
   }).catch(function(){});
 
-  // ---- Paystack (kept separate so another gateway can replace it)
-  var psLoaded = null;
-  function loadPaystack(){
-    if (psLoaded) return psLoaded;
-    psLoaded = new Promise(function(ok, fail){
-      var sc = document.createElement('script'); sc.src = 'https://js.paystack.co/v1/inline.js';
-      sc.onload = ok; sc.onerror = function(){ psLoaded = null; fail(new Error('Could not load Paystack. Check your connection and try again.')); };
-      document.head.appendChild(sc);
-    });
-    return psLoaded;
-  }
-  function pay(info, box){
-    box.querySelector('.msg') && (box.querySelector('.msg').textContent = '');
-    loadPaystack().then(function(){
-      PaystackPop.setup({
-        key: PK, email: info.email, amount: Math.round(info.due * 100), currency: 'GHS',
-        ref: info.ref + '-' + Date.now().toString(36).toUpperCase(),
-        metadata: { reg_ref: info.ref, custom_fields: [{ display_name: 'Registration', variable_name: 'reg_ref', value: info.ref }, { display_name: 'Name', variable_name: 'name', value: info.name }] },
-        callback: function(resp){
-          box.innerHTML = '<p>Confirming your payment\u2026</p>';
-          fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'verify', ref: info.ref, reference: resp.reference }) })
-            .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
-            .then(function(res){
-              if (!res.ok) throw new Error(res.j.error || 'We could not confirm the payment yet.');
-              renderPay(res.j, box);
-              if (window.gtag) gtag('event', 'purchase', { transaction_id: resp.reference, value: res.j.paid, currency: 'GHS', items: [{ item_name: 'Start Right 2027 tickets' }] });
-            })
-            .catch(function(err){ box.innerHTML = '<p class="msg">' + err.message + ' If money left your account, call 054 522 3324 with your reference ' + info.ref + '.</p>'; });
-        },
-        onClose: function(){}
-      }).openIframe();
-    }).catch(function(err){ box.innerHTML = '<p class="msg">' + err.message + '</p>'; });
-  }
+  // ---- RPay: paid by phone, then confirmed by the team in the admin page
   function renderPay(info, box){
     box.innerHTML = '';
-    if (!PK || info.amount == null) return;
+    if (!R || info.amount == null) return;
     if (info.due <= 0) { box.innerHTML = '<span class="paid">Paid in full: ' + cedi(info.paid) + '</span><p>Your tickets are confirmed. Show your reference ' + info.ref + ' at the entrance.</p>'; return; }
-    var b = document.createElement('button');
-    b.className = 'btn btn-primary'; b.type = 'button';
-    b.textContent = 'Pay ' + cedi(info.due) + ' now';
-    b.onclick = function(){ pay(info, box); };
-    box.appendChild(b);
-    var m = document.createElement('div'); m.className = 'msg'; box.appendChild(m);
-    var n = document.createElement('p'); n.className = 'hint';
-    n.textContent = 'Mobile Money or card, through Paystack. You can also pay later from this page with your reference and phone number.';
-    box.appendChild(n);
+    if (info.status === 'part-paid') { box.innerHTML = '<p>We have received part of your payment. Call or WhatsApp 054 522 3324 for your balance.</p>'; return; }
+    box.innerHTML = '<div class="rpay"><h3>Pay ' + cedi(info.due) + ' with RPay</h3><ol>' +
+      '<li>Dial <a href="tel:' + R.dial.replace('#', '%23') + '"><strong>' + R.dial + '</strong></a></li>' +
+      '<li>Enter terminal code <strong>' + R.terminal + '</strong></li>' +
+      '<li>Enter amount <strong>' + info.due + '</strong></li>' +
+      '<li>Enter this name as the reference: <strong class="payname"></strong></li>' +
+      '<li>Enter your PIN</li></ol>' +
+      '<p>Make one payment for all your tickets. Our team checks each payment before marking it as paid here.</p></div>';
+    box.querySelector('.payname').textContent = info.name;
   }
 
   document.getElementById('lgo').onclick = function(){
@@ -349,13 +334,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         document.getElementById('doneText').textContent = 'Thank you' + (j.name ? ', ' + j.name.split(' ')[0] : '') + '. Your place for ' + parts.join(' and ') + ' is reserved. Your reference:';
         document.getElementById('ref').textContent = j.ref;
         renderPay(j, document.getElementById('paybox'));
-        if (PK && j.due > 0) document.getElementById('doneNote').textContent = 'Save this reference number. Your place is held; pay now to confirm your tickets.';
+        if (R && j.due > 0) document.getElementById('doneNote').textContent = 'Save this reference number. Pay with RPay to confirm your tickets.';
         document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent('I just registered for the Start Right Conference 2027 with Sunny 88.7 FM, Saturday 30 January, 9am, Accra. Register here: https://sunnygh.com/start-right/');
         form.style.display = 'none';
         var done = document.getElementById('done'); done.style.display = 'block'; done.focus();
         if (window.gtag) gtag('event', 'start_right_register', { adults: j.adults, juniors: j.juniors });
       })
-      .catch(function(err){ msg.textContent = err.message; btn.disabled = false; btn.textContent = PK ? 'Register and pay' : 'Register'; });
+      .catch(function(err){ msg.textContent = err.message; btn.disabled = false; btn.textContent = 'Register'; });
   });
 })();
 </script>
