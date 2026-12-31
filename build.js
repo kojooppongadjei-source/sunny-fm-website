@@ -1916,6 +1916,32 @@ function injectChristmasTheme() {
   console.log(on ? `Christmas theme added to ${count} page(s).` : 'Christmas season over: theme removed.');
 }
 
+// Start Right Conference pop-up on public pages until the event, 30 Jan 2027.
+// After that the next build strips it out (popup.js also switches itself off in the browser).
+const START_RIGHT_END = Date.UTC(2027, 0, 30, 9);
+function injectStartRightPopup() {
+  const on = Date.now() < START_RIGHT_END;
+  const tag = `<!--SRPOP--><script src="/assets/start-right/popup.js?v=1" defer></script><!--/SRPOP-->`;
+  // Not on Start Right itself, staff pages, thank-you pages, legal pages, the app or the web design portfolio
+  const skip = new Set(['node_modules', '.git', 'admin', 'studio', '_includes', 'templates', 'netlify', 'assets', 'ads', 'start-right', 'thank-you', 'app', 'web', 'privacy-policy', 'terms']);
+  let count = 0;
+  (function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (skip.has(entry.name)) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) { walk(full); continue; }
+      if (!entry.name.endsWith('.html')) continue;
+      let html = fs.readFileSync(full, 'utf8');
+      if (!html.includes('</head>')) continue;
+      const before = html;
+      html = html.replace(/<!--SRPOP-->[\s\S]*?<!--\/SRPOP-->\n?/g, '');
+      if (on) { html = html.replace('</head>', tag + '\n</head>'); count++; }
+      if (html !== before) fs.writeFileSync(full, html);
+    }
+  })(ROOT);
+  console.log(on ? `Start Right pop-up added to ${count} page(s).` : 'Start Right is over: pop-up removed.');
+}
+
 // SEO + legal basics on every page, including hand-built ones:
 //  - share image fallback (WhatsApp/Facebook show the Sunny logo instead of nothing)
 //  - absolute og:image URLs, og:type, og:site_name, og:url and a Twitter/X card
@@ -2570,6 +2596,7 @@ STATIC_PAGES.push(...require('./scripts/build-bookshop')(ROOT));
 injectStarcomFooterLine();
 injectSeoAndLegal();
 injectChristmasTheme();
+injectStartRightPopup();
 (function injectCrossoverLinkOnEvents() {
   const f = path.join(ROOT, 'events', 'index.html');
   if (!fs.existsSync(f)) return;
