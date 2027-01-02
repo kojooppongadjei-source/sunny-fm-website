@@ -2,7 +2,7 @@
 title: "Sunny Top 10 Gospel Countdown – Week Ending January 2, 2027"
 seo_title: "Sunny Top 10 Gospel Countdown — Hottest New Ghana Gospel Songs (Week Ending Jan 2, 2027)"
 date: 2027-01-02T09:00:00.000+00:00
-image: /assets/uploads/sunny-gospel-top-10-cover.jpg
+image: /assets/uploads/okokroko-joe-mettle-kweku-teye.jpg
 summary: >
   Joe Mettle and Kweku Teye's "Okokroko" is the first No. 1 of 2027. Queen
   Florence has the highest new entry with "Otumfuo Nyankopon", straight in at
@@ -28,5 +28,7 @@ Queen Florence has the highest new entry, straight in at No. 4 with "Otumfuo Nya
 | 10 | Great Change (Nsesaeɛ Kɛseɛ) | Piesie Esther | ⬇ 8 |
 
 *This chart counts new Ghanaian gospel songs released since January 2026. It is an estimate based on weekly growth on YouTube, Spotify and Audiomack.*
+
+*Photo: still from the official "Okokroko" video, Joe Mettle.*
 
 Listen to the Sunny Top 10 Gospel Countdown on **Sunny 88.7 FM**, **Spirit 88.3 FM** and **Shaft FM**, or [stream live](/listen-live/) on sunnygh.com.
